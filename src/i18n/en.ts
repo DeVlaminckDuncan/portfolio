@@ -65,7 +65,7 @@ export const en = {
     },
     planning: {
       title: "New planning screens for Optimus",
-      text: "I designed and built these to replace the old FileMaker screens. Both demos below are small versions made for this site, with made-up projects and people. Drag things around, or tap a job and then tap where it should go. On a phone, scroll the tables sideways.",
+      text: "I designed and built these to replace the old FileMaker screens. Both demos below are small versions made for this site, with made-up projects and people. Drag things around, or tap a job and then tap where it should go. On a phone, hold a job for a moment before you drag it, and swipe to scroll the tables.",
     },
     tools: {
       title: "AI and internal tools at Team Solutions",
@@ -201,7 +201,7 @@ export const en = {
       planning:
         "Later I often had three or more agents running at once, each on its own GitHub issue. That showed me how much the result depends on the plan, the review and the tests.",
       focus:
-        "Now I prefer one issue at a time. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
+        "Now I mostly work on one issue at a time, or two or three when they’re small. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
     },
     valuesTitle: "What I care about",
     values: {
@@ -230,7 +230,7 @@ export const en = {
     title: "ERP by day, apps in both stores.",
     optimus: {
       when: "Team Solutions, Ternat. 2023 to now",
-      text: "New planning screens, AI that reads invoices and order confirmations, new FileMaker features, a customer rollout and the move to Azure.",
+      text: "New planning screens, AI that reads invoices and order confirmations, new FileMaker features, setups for new customers and the move to Azure.",
       link: "See my work on Optimus",
     },
     mvEvents: {
@@ -260,7 +260,7 @@ export const en = {
     builtWith: "FileMaker, JavaScript, HTML and CSS, OpenAI API, SQL, Azure",
     tasksTitle: "What I do on it",
     tasksText:
-      "Optimus is the work of a whole team. I’ve worked in nearly every part of it, but most of my work is in Operations: projects, helpdesk, maintenance, jobs, time registration and the planning around them. Some other modules I’ve barely touched.",
+      "Optimus is the work of a whole team. I’ve worked in nearly every part of it and know almost all of its modules well. I know Operations best: projects, helpdesk, maintenance, jobs, time registration and the planning around them.",
     tasks: {
       planning: {
         title: "Planning screens",
@@ -271,8 +271,8 @@ export const en = {
         text: "I keep the FileMaker side moving too: new features, improvements and bug fixes across the platform.",
       },
       customer: {
-        title: "A new customer live",
-        text: "I rolled Optimus out for a new customer: setup, data import, Peppol e-invoicing, quotations and print layouts.",
+        title: "Setting up new customers",
+        text: "I’ve worked on the Optimus setup of several customers. I mostly do the initial setup of the server, the application and what goes with them. When asked, I also import data or customise the application.",
       },
       azure: {
         title: "The move to Azure",

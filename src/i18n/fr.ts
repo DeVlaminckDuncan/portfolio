@@ -70,7 +70,7 @@ export const fr: Copy = {
     },
     planning: {
       title: "De nouveaux écrans de planning pour Optimus",
-      text: "J’ai conçu et développé ces écrans pour remplacer les anciens écrans FileMaker. Les deux démos ci-dessous sont de petites versions faites pour ce site, avec des projets et des personnes fictifs. Faites glisser les éléments, ou touchez un job puis l’endroit où le placer. Sur un téléphone, faites défiler les tableaux horizontalement.",
+      text: "J’ai conçu et développé ces écrans pour remplacer les anciens écrans FileMaker. Les deux démos ci-dessous sont de petites versions faites pour ce site, avec des projets et des personnes fictifs. Faites glisser les éléments, ou touchez un job puis l’endroit où le placer. Sur un téléphone, maintenez le doigt sur un job avant de le faire glisser, et balayez pour faire défiler les tableaux.",
     },
     tools: {
       title: "IA et outils internes chez Team Solutions",
@@ -206,7 +206,7 @@ export const fr: Copy = {
       planning:
         "Plus tard, j’avais souvent trois agents ou plus en parallèle, chacun sur sa propre issue GitHub. J’ai alors vu à quel point le résultat dépend du plan, de la relecture et des tests.",
       focus:
-        "Aujourd’hui, je préfère une seule issue à la fois. Je la planifie, je laisse un agent la développer, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
+        "Aujourd’hui, je travaille le plus souvent sur une seule issue à la fois, ou sur deux ou trois si elles sont petites. Je fais un plan, je laisse un agent le réaliser, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
     },
     valuesTitle: "Ce qui compte pour moi",
     values: {
@@ -236,7 +236,7 @@ export const fr: Copy = {
     title: "L’ERP le jour, des apps dans les deux stores.",
     optimus: {
       when: "Team Solutions, Ternat. Depuis 2023",
-      text: "De nouveaux écrans de planning, une IA qui lit les factures et les confirmations de commande, de nouvelles fonctionnalités FileMaker, un déploiement chez un client et le passage à Azure.",
+      text: "De nouveaux écrans de planning, une IA qui lit les factures et les confirmations de commande, de nouvelles fonctionnalités FileMaker, la mise en place chez de nouveaux clients et le passage à Azure.",
       link: "Voir mon travail sur Optimus",
     },
     mvEvents: {
@@ -266,7 +266,7 @@ export const fr: Copy = {
     builtWith: "FileMaker, JavaScript, HTML et CSS, API OpenAI, SQL, Azure",
     tasksTitle: "Ce que j’y fais",
     tasksText:
-      "Optimus est le travail de toute une équipe. J’ai travaillé dans presque toutes ses parties, mais surtout dans Operations\u00a0: projets, helpdesk, entretiens, jobs, enregistrement du temps et le planning qui les relie. J’ai à peine touché à certains autres modules.",
+      "Optimus est le travail de toute une équipe. J’ai travaillé dans presque toutes ses parties et je connais bien presque tous ses modules. Celui que je connais le mieux est Operations\u00a0: projets, helpdesk, entretiens, jobs, enregistrement du temps et le planning qui les relie.",
     tasks: {
       planning: {
         title: "Écrans de planning",
@@ -277,8 +277,8 @@ export const fr: Copy = {
         text: "Je fais aussi avancer la partie FileMaker\u00a0: nouvelles fonctionnalités, améliorations et corrections de bugs dans toute la plateforme.",
       },
       customer: {
-        title: "Un nouveau client en production",
-        text: "J’ai déployé Optimus chez un nouveau client\u00a0: configuration, import de données, facturation électronique via Peppol, devis et mises en page d’impression.",
+        title: "La mise en place chez de nouveaux clients",
+        text: "J’ai participé à la mise en place d’Optimus chez plusieurs clients. Je m’occupe surtout de l’installation initiale du serveur, de l’application et de ce qui va avec. Sur demande, j’importe aussi des données ou j’adapte l’application.",
       },
       azure: {
         title: "Le passage à Azure",

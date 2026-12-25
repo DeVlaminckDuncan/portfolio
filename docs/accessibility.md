@@ -52,6 +52,9 @@ Automated checks do not replace manual review. For accessibility passes, verify:
   and focus returns to the button that opened it;
 - both planning demos work without dragging: tap a job and then a cell, or focus a
   job and press an arrow key. Enter on a skill plans it on Tuesday;
+- on a phone, hold a job and drag it in both demos. Swiping must still scroll the page,
+  and holding must not select text. Check this on a real iPhone, because the browser
+  tests only send real touches in Chromium;
 - the line under each demo announces what changed, in the language of the page;
 - each page has one `h1`, followed by headings in order.
 

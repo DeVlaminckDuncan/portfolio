@@ -68,7 +68,7 @@ export const nl: Copy = {
     planning: {
       // The soft hyphen lets the long word break on a phone.
       title: "Nieuwe plannings\u00adschermen voor Optimus",
-      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wil, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon scrol je zijwaarts door de tabellen.",
+      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wil, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon hou je een job even vast voor je ze versleept, en veeg je om door de tabellen te scrollen.",
     },
     tools: {
       title: "AI en interne tools bij Team Solutions",
@@ -204,7 +204,7 @@ export const nl: Copy = {
       planning:
         "Later had ik vaak drie of meer agents tegelijk aan het werk, elk aan een eigen GitHub-issue. Toen zag ik hoe hard het resultaat afhangt van het plan, de review en de tests.",
       focus:
-        "Nu werk ik liever aan één issue tegelijk. Ik plan het, laat een agent het bouwen, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
+        "Nu werk ik meestal aan één issue tegelijk, of aan twee of drie als ze klein zijn. Ik maak een plan, laat een agent het uitvoeren, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
     },
     valuesTitle: "Wat ik belangrijk vind",
     values: {
@@ -234,7 +234,7 @@ export const nl: Copy = {
     title: "Overdag ERP, en apps in beide stores.",
     optimus: {
       when: "Team Solutions, Ternat. 2023 tot nu",
-      text: "Nieuwe planningsschermen, AI die facturen en orderbevestigingen leest, nieuwe FileMaker-functies, een uitrol bij een klant en de overstap naar Azure.",
+      text: "Nieuwe planningsschermen, AI die facturen en orderbevestigingen leest, nieuwe FileMaker-functies, de opstart van nieuwe klanten en de overstap naar Azure.",
       link: "Bekijk mijn werk aan Optimus",
     },
     mvEvents: {
@@ -264,7 +264,7 @@ export const nl: Copy = {
     builtWith: "FileMaker, JavaScript, HTML en CSS, OpenAI API, SQL, Azure",
     tasksTitle: "Wat ik eraan doe",
     tasksText:
-      "Optimus is het werk van een heel team. Ik heb in bijna elk onderdeel gewerkt, maar het meeste van mijn werk zit in Operations: projecten, helpdesk, onderhoud, jobs, tijdsregistratie en de planning errond. Aan sommige andere modules heb ik amper gewerkt.",
+      "Optimus is het werk van een heel team. Ik heb in bijna elk onderdeel gewerkt en ken bijna alle modules goed. Operations ken ik het best: projecten, helpdesk, onderhoud, jobs, tijdsregistratie en de planning errond.",
     tasks: {
       planning: {
         title: "Planningsschermen",
@@ -275,8 +275,8 @@ export const nl: Copy = {
         text: "Ik werk ook verder aan de FileMaker-kant: nieuwe functies, verbeteringen en bugfixes in het hele platform.",
       },
       customer: {
-        title: "Een nieuwe klant live",
-        text: "Ik heb Optimus uitgerold bij een nieuwe klant: configuratie, data-import, e-facturatie via Peppol, offertes en afdruklay-outs.",
+        title: "Nieuwe klanten opstarten",
+        text: "Ik heb bij verschillende klanten meegewerkt aan de opstart van Optimus. Meestal zorg ik voor de eerste installatie van de server, de applicatie en wat erbij hoort. Als het gevraagd wordt, importeer ik ook data of pas ik de applicatie aan.",
       },
       azure: {
         title: "De overstap naar Azure",
