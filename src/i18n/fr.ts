@@ -278,7 +278,7 @@ export const fr: Copy = {
       },
       customer: {
         title: "La mise en place chez de nouveaux clients",
-        text: "J’ai participé à la mise en place d’Optimus chez plusieurs clients. Je m’occupe surtout de l’installation initiale du serveur, de l’application et de ce qui va avec. Sur demande, j’importe aussi des données ou j’adapte l’application.",
+        text: "J’ai participé à la mise en place d’Optimus chez plusieurs clients. Je m’occupe surtout de l’installation initiale du serveur, de l’application et de ce qui va avec. Sur demande, j’importe aussi des données ou j’adapte l’application. J’ai mis en place la facturation électronique via Peppol pour un grand nombre de nos clients.",
       },
       azure: {
         title: "Le passage à Azure",

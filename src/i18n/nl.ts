@@ -276,7 +276,7 @@ export const nl: Copy = {
       },
       customer: {
         title: "Nieuwe klanten opstarten",
-        text: "Ik heb bij verschillende klanten meegewerkt aan de opstart van Optimus. Meestal zorg ik voor de eerste installatie van de server, de applicatie en wat erbij hoort. Als het gevraagd wordt, importeer ik ook data of pas ik de applicatie aan.",
+        text: "Ik heb bij verschillende klanten meegewerkt aan de opstart van Optimus. Meestal zorg ik voor de eerste installatie van de server, de applicatie en wat erbij hoort. Als het gevraagd wordt, importeer ik ook data of pas ik de applicatie aan. Voor veel van onze klanten heb ik e-facturatie via Peppol opgezet.",
       },
       azure: {
         title: "De overstap naar Azure",

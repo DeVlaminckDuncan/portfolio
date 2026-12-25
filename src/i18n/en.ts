@@ -272,7 +272,7 @@ export const en = {
       },
       customer: {
         title: "Setting up new customers",
-        text: "I’ve worked on the Optimus setup of several customers. I mostly do the initial setup of the server, the application and what goes with them. When asked, I also import data or customise the application.",
+        text: "I’ve worked on the Optimus setup of several customers. I mostly do the initial setup of the server, the application and what goes with them. When asked, I also import data or customise the application. I’ve set up Peppol e-invoicing for many of our customers.",
       },
       azure: {
         title: "The move to Azure",
