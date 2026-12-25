@@ -349,7 +349,26 @@ export const en = {
     role: "Web and mobile developer",
     where: "Codifly, Aalst",
     when: "2021 to 2022",
-    tasksTitle: "What I worked on",
+    projectsTitle: "Four of the projects",
+    projects: {
+      staffing: {
+        title: "Staff planning app",
+        text: "Temporary workers use it to give their availability and clock in. I worked on the React Native app for iOS and Android, including its push notifications.",
+      },
+      access: {
+        title: "Smart access app",
+        text: "People open doors with their phone and share access with others. I worked on the React Native app and the API behind it.",
+      },
+      roadside: {
+        title: "Roadside assistance tool",
+        text: "Dispatchers send out tow trucks and see every update live. I worked on the web app, the API and the PDF documents.",
+      },
+      vehicles: {
+        title: "Vehicle reservations for a city",
+        text: "City staff book a vehicle online. I worked on the reservation screens and the API.",
+      },
+    },
+    tasksTitle: "What I did there",
     tasks: {
       apps: {
         title: "Web and mobile apps",
@@ -364,7 +383,7 @@ export const en = {
         text: "Finding bugs, fixing them, and deploying the result.",
       },
     },
-    note: "The projects belong to Codifly’s clients, so I don’t show them here.",
+    note: "The projects belong to Codifly’s clients, so I describe them without names.",
     visit: "Visit codifly.be",
   },
 
