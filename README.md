@@ -76,7 +76,8 @@ has its own page in `src/pages/[...locale]/projects/`, with its links and tech s
 English is at `/`, Dutch at `/nl/` and French at `/fr/`. One set of pages in
 `src/pages/[...locale]/` renders all three, with copy from `src/i18n/en.ts`, `nl.ts` and
 `fr.ts`. The type of `en.ts` applies to the other two, so the build fails when a
-translation is missing. The CV is only available in English.
+translation is missing. Each language has its own CV in `public/cv/`, listed in
+`src/data/cv.ts`. Change all three when the CV changes.
 
 To add a language, add a copy file, list it in `src/i18n/index.ts` and `astro.config.mjs`,
 add its home page to the script budgets in `scripts/performance-audit.mjs` and its folder to
@@ -118,9 +119,8 @@ verification steps are documented in [`docs/deployment.md`](docs/deployment.md).
 - SEO metadata and JSON-LD structured data are generated from shared profile
   and project content.
 - The repository currently has no blog, CMS, backend, authentication, or
-  deployment adapter. Cloudflare Web Analytics is available as a
-  production-only build-time integration when the Pages environment provides its
-  public token.
+  deployment adapter. Cloudflare adds its Web Analytics script to the
+  production domain, so the repository has no analytics code.
 - Documentation should stay useful for both humans and coding agents. Rules for
   coding agents are in [`AGENTS.md`](AGENTS.md).
 - Do not include private client, employer-sensitive, or non-public project

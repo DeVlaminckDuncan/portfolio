@@ -28,7 +28,7 @@ The site is in English, Belgian Dutch and Belgian French. The copy is in `src/i1
 
 - **External hosts.** The Content Security Policy in `public/_headers` applies only on Cloudflare, so a blocked script, font, image or embed still works in local development. Self-host the asset, or add its host to the policy in the same change.
 - **Client-side JavaScript.** `scripts/performance-audit.mjs` fails any route that exceeds its script budget, which is a few kilobytes at most. Build with HTML and CSS first. When a feature needs more, raise the budget in the same pull request and give the reason.
-- **Analytics.** `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` belongs only in the Cloudflare production environment. Setting it locally makes the audits measure the analytics script.
+- **Analytics.** Cloudflare adds the Web Analytics script to pages on `duncandevlaminck.be`. Don't add one to the repository, or visits are counted twice.
 - **File names.** Duncan works on Windows and CI runs on Linux. Match the case of existing paths exactly.
 
 ## Writing

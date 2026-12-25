@@ -7,11 +7,20 @@ const projectRoutes = [
 ] as const;
 const routes = ["/", "/projects/", ...projectRoutes, "/about/", "/contact/"] as const;
 const languages = [
-  { prefix: "", lang: "en", navigation: "Main" },
-  { prefix: "/nl", lang: "nl-BE", navigation: "Hoofdnavigatie" },
-  { prefix: "/fr", lang: "fr-BE", navigation: "Navigation principale" },
+  { prefix: "", lang: "en", navigation: "Main", cv: "CV-Duncan-De-Vlaminck-EN.pdf" },
+  {
+    prefix: "/nl",
+    lang: "nl-BE",
+    navigation: "Hoofdnavigatie",
+    cv: "CV-Duncan-De-Vlaminck-NL.pdf",
+  },
+  {
+    prefix: "/fr",
+    lang: "fr-BE",
+    navigation: "Navigation principale",
+    cv: "CV-Duncan-De-Vlaminck-FR.pdf",
+  },
 ] as const;
-const cvHref = "/cv/CV-Duncan-De-Vlaminck-EN.pdf";
 
 const mainNavigation = (page: Page, name = "Main") => page.getByRole("navigation", { name });
 const demo = (page: Page, id: "project-planning" | "job-planning") =>
@@ -190,7 +199,7 @@ test.describe("languages", () => {
     await root.locator('[data-job="j13"]').click();
     await root.locator('[data-cell="KHA:3"]').click();
     await expect(root.locator("[data-note]")).toHaveText(
-      "HEL218 est planifiée pour Karim Haddad, mer. 31/03, mais un congé est prévu ce jour-là.",
+      "HEL218 est planifié pour Karim Haddad, mer. 31/03, mais un congé est prévu ce jour-là.",
     );
   });
 });
@@ -208,17 +217,24 @@ test.describe("contact", () => {
       "href",
       "https://www.linkedin.com/in/duncandv",
     );
-    const cv = main.getByRole("link", { name: "Download my CV" });
-    await expect(cv).toHaveAttribute("href", cvHref);
-    await expect(cv).toHaveAttribute("download", "CV-Duncan-De-Vlaminck-EN.pdf");
+    await expect(main.getByRole("link", { name: "Download my CV" })).toBeVisible();
     await expect(page.locator("form")).toHaveCount(0);
   });
 
-  test("the CV is served as a PDF", async ({ request }) => {
-    const response = await request.get(cvHref);
-    expect(response.ok()).toBe(true);
-    expect(response.headers()["content-type"]).toContain("application/pdf");
-  });
+  for (const { prefix, lang, cv } of languages) {
+    test(`the ${lang} pages offer the CV in that language as a PDF`, async ({ page, request }) => {
+      for (const route of ["/", "/about/", "/contact/"]) {
+        await page.goto(`${prefix}${route}`);
+        const link = page.getByRole("main").locator('a[href^="/cv/"]');
+        await expect(link).toHaveAttribute("href", `/cv/${cv}`);
+        await expect(link).toHaveAttribute("download", cv);
+      }
+
+      const response = await request.get(`/cv/${cv}`);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()["content-type"]).toContain("application/pdf");
+    });
+  }
 });
 
 test.describe("Optimus screens", () => {

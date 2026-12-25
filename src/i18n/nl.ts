@@ -8,7 +8,7 @@ export const nl: Copy = {
     src: "/og/portfolio-preview-nl.png",
     alt: "Ik ben Duncan, een software engineer die bouwt met AI. Portret van Duncan De Vlaminck op een oranje achtergrond.",
   },
-  downloadCv: "Download mijn Engelse cv",
+  downloadCv: "Download mijn cv",
   portraitAlt: "Portret van Duncan De Vlaminck",
 
   header: {
@@ -68,7 +68,7 @@ export const nl: Copy = {
     planning: {
       // The soft hyphen lets the long word break on a phone.
       title: "Nieuwe plannings\u00adschermen voor Optimus",
-      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wilt, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon scrol je zijwaarts door de tabellen.",
+      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wil, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon scrol je zijwaarts door de tabellen.",
     },
     tools: {
       title: "AI en interne tools bij Team Solutions",
@@ -169,7 +169,7 @@ export const nl: Copy = {
       thatsWhy: {
         when: "2021",
         title: "Stage, That’s Why",
-        text: "Flutter en React Native vergeleken door in allebei een webshopapp te bouwen.",
+        text: "Flutter en React Native vergeleken door met beide een webshopapp te bouwen.",
       },
       howest: {
         when: "2018 tot 2021",
@@ -208,11 +208,11 @@ export const nl: Copy = {
   contact: {
     seoTitle: "Contact | Duncan De Vlaminck",
     seoDescription:
-      "Mail Duncan De Vlaminck of maak contact op LinkedIn. Staat open voor nieuwe kansen, in het Nederlands, Engels of Frans.",
+      "Mail Duncan De Vlaminck of neem contact op via LinkedIn. Staat open voor nieuwe kansen, in het Nederlands, Engels of Frans.",
     title: "Laten we praten.",
     lead: "Ik sta open voor nieuwe kansen. Via e-mail bereik je me het snelst, in het Nederlands, Engels of Frans.",
     email: "E-mail",
-    cv: "Cv, pdf in het Engels",
+    cv: "Cv, pdf in het Nederlands",
     downloadCv: "Download mijn cv",
     place: "Geraardsbergen, België",
   },
@@ -292,7 +292,7 @@ export const nl: Copy = {
     fields: "Uitgelezen velden",
     subject: "Orderbevestiging",
     greeting: "Beste klant,",
-    thanks: "Bedankt voor je bestelling bij",
+    thanks: "Bedankt voor uw bestelling bij",
     supplier: "Mertens Pompen",
     pump: "4 x Circulatiepomp CP-32",
     pumpPrice: "€ 212,50 per stuk",
@@ -301,14 +301,14 @@ export const nl: Copy = {
     gasketPrice: "€ 6,80 per stuk",
     deliveryBefore: "We leveren op",
     deliveryDate: "donderdag 1 april 2027",
-    deliveryAfter: "in je atelier.",
+    deliveryAfter: "in uw atelier.",
     total: "Totaal exclusief btw:",
     totalPrice: "€ 918,00",
   },
 
   mvEventsPage: {
     logoAlt: "Logo van M&V Events",
-    title: "Een spaarkaart die je niet kunt verliezen",
+    title: "Een spaarkaart die je niet kan verliezen",
     lead: "M&V Events organiseert kampen, sportdagen, workshops en gezinsactiviteiten. Kinderen sparen er punten. De app vervangt de papieren kaart, dus de punten zitten altijd in de broekzak van een ouder.",
     stepsTitle: "Scannen, sparen, kiezen",
     steps: {
@@ -322,7 +322,7 @@ export const nl: Copy = {
       },
       products: {
         title: "Kies een beloning",
-        text: "Met punten koop je producten in de shop, en de bestelling kun je volgen in de app.",
+        text: "Met punten koop je producten in de shop, en de bestelling kan je volgen in de app.",
       },
     },
     partTitle: "Mijn aandeel",
@@ -378,7 +378,7 @@ export const nl: Copy = {
       title: "Projectplanning",
       windowTitle: "Projectplanning",
       hint: "Sleep eens een gele job naar een andere dag.",
-      text: "Eén rij per project, met de uren per kwalificatie: gebudgetteerd (B), gerealiseerd (R), opgepland (OGP) en nog op te plannen (OTP). Verplaats een job naar een andere dag, of sleep een kwalificatie naar een dag om een nieuwe job te plannen, en de cijfers volgen.",
+      text: "Eén rij per project, met de uren per kwalificatie: gebudgetteerd (B), gerealiseerd (R), open gepland (OGP) en nog te plannen (OTP). Verplaats een job naar een andere dag, of sleep een kwalificatie naar een dag om een nieuwe job te plannen, en de cijfers volgen.",
       filter: "Filter projecten",
       placeholder: "Probeer: kliniek",
     },
@@ -410,10 +410,10 @@ export const nl: Copy = {
     },
     week: "Week 13",
     noDayYet: "week 13, nog geen dag",
-    status: { open: "Open", done: "Uitgevoerd", cancelled: "Geannuleerd" },
-    jobLabel: { open: "Open job", done: "Uitgevoerde job", cancelled: "Geannuleerde job" },
+    status: { open: "Open", done: "Gedaan", cancelled: "Geannuleerd" },
+    jobLabel: { open: "Open job", done: "Job gedaan", cancelled: "Geannuleerde job" },
     locked: {
-      done: "Die job is uitgevoerd, dus die blijft staan.",
+      done: "Die job is gedaan, dus die blijft staan.",
       cancelled: "Die job is geannuleerd, dus die blijft staan.",
     },
     selected: "Geselecteerd. Kies nu een dag in het rooster.",
@@ -427,8 +427,8 @@ export const nl: Copy = {
       budgeted: { short: "B", long: "Gebudgetteerde uren" },
       realised: { short: "R", long: "Gerealiseerde uren" },
       percent: { short: "% R", long: "Gerealiseerd, procent van het budget" },
-      planned: { short: "OGP", long: "Opgeplande uren" },
-      toPlan: { short: "OTP", long: "Nog op te plannen uren" },
+      planned: { short: "OGP", long: "Open geplande uren" },
+      toPlan: { short: "OTP", long: "Nog te plannen uren" },
     },
     total: "Totaal",
     hoursPerDay: "Uren per dag",
@@ -437,7 +437,7 @@ export const nl: Copy = {
     planSkillAfter: " voor {project}. Uren: ",
     noSkillOnProject: "{project} heeft geen {skill}-werk, dus de job blijft staan.",
     moved: "{skill}-job verplaatst naar {project}, {day}.",
-    otherProject: "Een kwalificatie kun je alleen op haar eigen project plannen.",
+    otherProject: "Een kwalificatie kan je alleen op haar eigen project plannen.",
     added: "Nieuwe {skill}-job van {hours} uur voor {project}, {day}.",
 
     techniciansHeading: "Techniekers",
@@ -465,7 +465,7 @@ export const nl: Copy = {
       mainBoard: "Hoofdbord",
       lighting: "Verlichting, verdieping 1",
       doorEntry: "Defecte parlofoon",
-      chargingPoints: "Laadpunten",
+      chargingPoints: "Laadpalen",
       airUnit: "Luchtgroep",
       ductwork: "Luchtkanalen",
       yearlyService: "Jaarlijks onderhoud",

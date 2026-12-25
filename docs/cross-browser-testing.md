@@ -52,7 +52,7 @@ The Playwright suite verifies, in every browser project:
 - the language switcher, the links between translations and the demo messages in Dutch
   and French;
 - the email, LinkedIn and CV links on the Contact page, and that it has no form;
-- the CV is served as a PDF;
+- each language offers its own CV, served as a PDF;
 - the Optimus theme switch, larger view and extracted fields;
 - both planning demos: tapping, arrow keys, filters, locked jobs and warnings.
   Dragging with a mouse is tested at desktop size only.

@@ -4,14 +4,15 @@ import { Image } from 'astro:assets';
 import portrait from '../../assets/duncan-de-vlaminck.jpg';
 import Button from '../../components/Button.astro';
 import DetailList from '../../components/DetailList.astro';
-import { cvFileName, cvHref } from '../../data/cv';
+import { getCv } from '../../data/cv';
 import { codifly, mvEvents, optimus, projectPath } from '../../data/projects';
 import { getLocalePaths, useLocale } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const getStaticPaths = getLocalePaths;
 
-const { copy, href } = useLocale(Astro.currentLocale);
+const { locale, copy, href } = useLocale(Astro.currentLocale);
+const cv = getCv(locale);
 const { about } = copy;
 const { teamSolutions, thatsWhy, howest, school } = about.history;
 const history = [
@@ -39,7 +40,7 @@ const history = [
       <div class="hero__text">
         <h1 class="h1">{about.title}</h1>
         <p class="lead">{about.lead}</p>
-        <Button href={cvHref} download={cvFileName}>{copy.downloadCv}</Button>
+        <Button href={cv.href} download={cv.fileName}>{copy.downloadCv}</Button>
       </div>
     </div>
   </section>

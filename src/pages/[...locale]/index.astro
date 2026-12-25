@@ -10,7 +10,7 @@ import OptimusGo from '../../components/OptimusGo.astro';
 import OptimusHome from '../../components/OptimusHome.astro';
 import Phone from '../../components/Phone.astro';
 import Timeline from '../../components/Timeline.astro';
-import { cvFileName, cvHref } from '../../data/cv';
+import { getCv } from '../../data/cv';
 import { mvEvents, optimus, projectPath, storeLinks } from '../../data/projects';
 import PlanningDemos from '../../demos/planning/PlanningDemos.astro';
 import { getLocalePaths, useLocale } from '../../i18n';
@@ -19,7 +19,8 @@ import { createJsonLdGraph, createPersonJsonLd } from '../../utils/structuredDat
 
 export const getStaticPaths = getLocalePaths;
 
-const { copy, href } = useLocale(Astro.currentLocale);
+const { locale, copy, href } = useLocale(Astro.currentLocale);
+const cv = getCv(locale);
 const { home, mvScreens } = copy;
 const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro.url)]);
 ---
@@ -36,7 +37,7 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
         <p class="lead">{home.lead}</p>
         <div class="actions">
           <Button href="#work">{home.seeWork}</Button>
-          <Button href={cvHref} variant="light" download={cvFileName}>{copy.downloadCv}</Button>
+          <Button href={cv.href} variant="light" download={cv.fileName}>{copy.downloadCv}</Button>
         </div>
       </div>
       <div class="hero__portrait">

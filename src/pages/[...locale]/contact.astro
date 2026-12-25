@@ -1,17 +1,19 @@
 ---
 
-import { cvFileName, cvHref } from '../../data/cv';
+import { getCv } from '../../data/cv';
 import { emailHref, siteProfile } from '../../data/siteProfile';
 import { getLocalePaths, useLocale } from '../../i18n';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export const getStaticPaths = getLocalePaths;
 
-const { contact } = useLocale(Astro.currentLocale).copy;
+const { locale, copy } = useLocale(Astro.currentLocale);
+const { contact } = copy;
+const cv = getCv(locale);
 const options = [
   { label: contact.email, text: siteProfile.email, href: emailHref },
   { label: 'LinkedIn', text: 'linkedin.com/in/duncandv', href: siteProfile.linkedIn },
-  { label: contact.cv, text: contact.downloadCv, href: cvHref, download: cvFileName },
+  { label: contact.cv, text: contact.downloadCv, href: cv.href, download: cv.fileName },
 ];
 ---
 
