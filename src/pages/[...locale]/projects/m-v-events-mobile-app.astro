@@ -1,0 +1,125 @@
+---
+
+import { Image } from 'astro:assets';
+import logo from '../../../assets/logo-mv-events.png';
+import cardsScreen from '../../../assets/mv-events-cards.png';
+import productsScreen from '../../../assets/mv-events-products.png';
+import scanScreen from '../../../assets/mv-events-scan.png';
+import Button from '../../../components/Button.astro';
+import DetailList from '../../../components/DetailList.astro';
+import NextProject from '../../../components/NextProject.astro';
+import Phone from '../../../components/Phone.astro';
+import { codifly, mvEvents, storeLinks } from '../../../data/projects';
+import { getLocalePaths, useLocale } from '../../../i18n';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { mvEventsPage, mvScreens } = useLocale(Astro.currentLocale).copy;
+const steps = [
+  { ...mvEventsPage.steps.scan, image: scanScreen, alt: mvScreens.scan },
+  { ...mvEventsPage.steps.cards, image: cardsScreen, alt: mvScreens.cards },
+  { ...mvEventsPage.steps.products, image: productsScreen, alt: mvScreens.products },
+];
+---
+
+<ProjectLayout project={mvEvents} tone="charcoal">
+  <section data-tone="charcoal">
+    <div class="wrap hero">
+      <div class="hero__text">
+        <h1 class="h1">{mvEventsPage.title}</h1>
+        <p class="lead">{mvEventsPage.lead}</p>
+        <div class="actions">
+          <Button href={storeLinks.mvEventsGooglePlay} variant="mv-events">Google Play</Button>
+          <Button href={storeLinks.mvEventsAppStore} variant="mv-events">App Store</Button>
+          <a class="link" href="https://mv-events.be/">mv-events.be</a>
+        </div>
+      </div>
+      <Image class="logo" src={logo} alt={mvEventsPage.logoAlt} loading="eager" />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2">{mvEventsPage.stepsTitle}</h2>
+    <ol>
+      {
+        steps.map((step) => (
+          <li>
+            <div class="screen">
+              <Phone src={step.image} alt={step.alt} />
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section data-tone="grey">
+    <div class="wrap section">
+      <h2 class="h2 list-heading">{mvEventsPage.partTitle}</h2>
+      <DetailList items={Object.values(mvEventsPage.part)} />
+    </div>
+  </section>
+
+  <NextProject project={codifly} />
+</ProjectLayout>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 4.5rem;
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .hero__text {
+    min-width: min(100%, 18.75rem);
+    flex: 1 1 30rem;
+  }
+
+  h1 {
+    color: var(--color-mv-yellow);
+    font-size: clamp(2.625rem, 6.6vw, 6.125rem);
+  }
+
+  .lead {
+    max-width: 35rem;
+    margin-block: 1.625rem;
+  }
+
+  .logo {
+    width: min(70%, 17.5rem);
+    flex: none;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 3rem 2.5rem;
+    margin-top: 3rem;
+  }
+
+  li {
+    max-width: 22.5rem;
+    flex: 1 1 15.5rem;
+  }
+
+  .screen {
+    max-width: 16.875rem;
+  }
+
+  h3 {
+    margin: 1.5rem 0 0.375rem;
+    font-size: var(--text-row);
+    line-height: 1.2;
+  }
+
+  .list-heading {
+    margin-bottom: var(--heading-gap);
+  }
+</style>

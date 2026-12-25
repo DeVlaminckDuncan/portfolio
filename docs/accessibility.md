@@ -19,6 +19,8 @@ output from `bun run build`.
 | `/projects/m-v-events-mobile-app/` | 100 |
 | `/projects/optimus-erp-platform/` | 100 |
 
+The audit covers the Dutch and French versions of these routes too.
+
 ## Audit Command
 
 Run the repeatable accessibility audit from the repository root:
@@ -50,7 +52,7 @@ Automated checks do not replace manual review. For accessibility passes, verify:
   and focus returns to the button that opened it;
 - both planning demos work without dragging: tap a job and then a cell, or focus a
   job and press an arrow key. Enter on a skill plans it on Tuesday;
-- the line under each demo announces what changed;
+- the line under each demo announces what changed, in the language of the page;
 - each page has one `h1`, followed by headings in order.
 
 ## Contrast

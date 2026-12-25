@@ -1,14 +1,18 @@
 ---
+
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import logoCodifly from '../../assets/logo-codifly.png';
-import logoThatsWhy from '../../assets/logo-thats-why.png';
-import cardsScreen from '../../assets/mv-events-cards.png';
-import productsScreen from '../../assets/mv-events-products.png';
-import optimusScreen from '../../assets/optimus-home-blue.png';
-import Phone from '../../components/Phone.astro';
-import { codifly, mvEvents, optimus, projectPath } from '../../data/projects';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import logoCodifly from '../../../assets/logo-codifly.png';
+import logoThatsWhy from '../../../assets/logo-thats-why.png';
+import cardsScreen from '../../../assets/mv-events-cards.png';
+import productsScreen from '../../../assets/mv-events-products.png';
+import optimusScreen from '../../../assets/optimus-home-blue.png';
+import Phone from '../../../components/Phone.astro';
+import { codifly, mvEvents, optimus, projectPath } from '../../../data/projects';
+import { getLocalePaths, useLocale } from '../../../i18n';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
 
 interface WorkItem {
   title: string;
@@ -17,62 +21,54 @@ interface WorkItem {
   href: string;
   link: string;
   color: string;
-  logo?: ImageMetadata;
+  picture: 'desktop' | 'phones' | ImageMetadata;
 }
 
-const work: WorkItem[] = [
+const { copy, href } = useLocale(Astro.currentLocale);
+const { projects, work } = copy;
+const items: WorkItem[] = [
   {
-    title: optimus.title,
-    when: 'Team Solutions, Ternat. 2023 to now',
-    text: 'New planning screens, AI that reads invoices and order confirmations, new FileMaker features, a customer rollout and the move to Azure.',
+    ...work.optimus,
+    title: projects.optimus.title,
     href: projectPath(optimus),
-    link: 'See my work on Optimus',
     color: 'var(--color-optimus)',
+    picture: 'desktop',
   },
   {
-    title: mvEvents.title,
-    when: 'Mobile app. 2022 to now',
-    text: 'A savings card for families. They scan QR codes at activities, collect points and swap them for rewards. Built with React Native.',
+    ...work.mvEvents,
+    title: projects.mvEvents.title,
     href: projectPath(mvEvents),
-    link: 'See the M&V Events app',
     color: 'var(--color-mv-charcoal)',
+    picture: 'phones',
   },
   {
-    title: codifly.title,
-    when: 'Codifly, Aalst. 2021 to 2022',
-    text: 'Client work in React and React Native, with APIs in Node.js, Koa.js and GraphQL behind it.',
+    ...work.codifly,
+    title: projects.codifly.title,
     href: projectPath(codifly),
-    link: 'See my work at Codifly',
     color: 'var(--color-codifly)',
-    logo: logoCodifly,
+    picture: logoCodifly,
   },
   {
-    title: 'Flutter or React Native?',
-    when: 'Internship at That’s Why, Wevelgem. 2021',
-    text: 'I built the same web shop app in both frameworks and compared them. I also did technical analysis and joined code reviews.',
+    ...work.thatsWhy,
     href: '/about/',
-    link: 'More about how I got here',
     color: 'var(--color-thats-why)',
-    logo: logoThatsWhy,
+    picture: logoThatsWhy,
   },
 ];
 ---
 
-<BaseLayout
-  title="Work | Duncan De Vlaminck"
-  description="Projects by Duncan De Vlaminck: the Optimus ERP at Team Solutions, the M&V Events app, client work at Codifly and an internship at That’s Why."
->
+<BaseLayout title={work.seoTitle} description={work.seoDescription}>
   <section data-tone="orange">
-    <div class="wrap hero"><h1 class="h1">ERP by day, apps in both stores.</h1></div>
+    <div class="wrap hero"><h1 class="h1">{work.title}</h1></div>
   </section>
 
   <div class="wrap list">
     {
-      work.map((item) => (
+      items.map((item) => (
         <article>
           <div class="panel" style={`background: ${item.color}`}>
-            {item.logo && <Image class="logo" src={item.logo} alt="" />}
-            {item.title === optimus.title && (
+            {typeof item.picture === 'object' && <Image class="logo" src={item.picture} alt="" />}
+            {item.picture === 'desktop' && (
               <Image
                 class="desktop"
                 src={optimusScreen}
@@ -82,7 +78,7 @@ const work: WorkItem[] = [
                 loading="eager"
               />
             )}
-            {item.title === mvEvents.title && (
+            {item.picture === 'phones' && (
               <span class="phones">
                 <Phone src={cardsScreen} alt="" />
                 <Phone src={productsScreen} alt="" />
@@ -93,7 +89,7 @@ const work: WorkItem[] = [
             <h2 class="h3">{item.title}</h2>
             <p class="meta">{item.when}</p>
             <p class="text">{item.text}</p>
-            <a class="link" href={item.href} data-astro-prefetch>
+            <a class="link" href={href(item.href)} data-astro-prefetch>
               {item.link}
             </a>
           </div>

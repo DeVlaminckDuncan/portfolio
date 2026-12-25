@@ -1,11 +1,22 @@
 ---
 
+
+
+import { useLocale } from '../../i18n';
 import DemoFrame from './DemoFrame.astro';
 import { initialProjectJobs, initialTechnicianJobs } from './model';
 import { renderProjectGrid, renderTechnicianGrid, renderUnassigned, type TechnicianView } from './render';
 
-const projectGrid = renderProjectGrid({ jobs: initialProjectJobs, filter: '', activeProject: 2 });
+const { planning: copy, planningDemos } = useLocale(Astro.currentLocale).copy;
+const { week, projects, jobs } = planningDemos;
+const projectGrid = renderProjectGrid({
+  copy,
+  jobs: initialProjectJobs,
+  filter: '',
+  activeProject: 2,
+});
 const technicianView: TechnicianView = {
+  copy,
   jobs: initialTechnicianJobs,
   filter: '',
   skill: 'All',
@@ -17,41 +28,34 @@ const skills = ['All', 'ELE', 'HVAC', 'SAN'];
 <div class="demos">
   <DemoFrame
     id="project-planning"
-    title="Project planning"
-    windowTitle="Project planning"
-    hint="Try dragging a yellow job to another day."
+    title={projects.title}
+    windowTitle={projects.windowTitle}
+    text={projects.text}
+    hint={projects.hint}
   >
-    <Fragment slot="description">
-      One row per project, with the hours for each skill: budgeted (B), realised (R), planned (OP)
-      and still to plan (OTP). Move a job to another day, or drag a skill onto a day to plan a new
-      one, and the numbers follow.
-    </Fragment>
     <div class="plan-toolbar">
-      <span class="plan-week">Week 13, 2027</span>
-      <label>Filter projects <input type="search" placeholder="Try: clinic" data-filter /></label>
+      <span class="plan-week">{week}</span>
+      <label>{projects.filter} <input type="search" placeholder={projects.placeholder} data-filter /></label>
     </div>
     <div class="plan-scroll" data-grid set:html={projectGrid} />
   </DemoFrame>
 
   <DemoFrame
     id="job-planning"
-    title="Job planning"
-    windowTitle="Project job planning"
-    hint="Try giving an unassigned job to a technician."
+    title={jobs.title}
+    windowTitle={jobs.windowTitle}
+    text={jobs.text}
+    hint={jobs.hint}
   >
-    <Fragment slot="description">
-      The same week for each technician. The bar shows how full a day is: green below 6 hours,
-      yellow up to 8, red above that.
-    </Fragment>
     <div class="plan-columns">
       <div class="plan-main">
         <div class="plan-toolbar plan-toolbar--dark">
-          <span class="plan-week">Week 13, 2027</span>
-          <div class="plan-choice" role="group" aria-label="Show on each job">
-            <button type="button" aria-pressed="false" data-pill="start">Start</button>
-            <button type="button" aria-pressed="true" data-pill="hours">Hours</button>
+          <span class="plan-week">{week}</span>
+          <div class="plan-choice" role="group" aria-label={jobs.pill}>
+            <button type="button" aria-pressed="false" data-pill="start">{jobs.start}</button>
+            <button type="button" aria-pressed="true" data-pill="hours">{jobs.hours}</button>
           </div>
-          <div class="plan-choice" role="group" aria-label="Filter by skill">
+          <div class="plan-choice" role="group" aria-label={jobs.skills}>
             {
               skills.map((skill) => (
                 <button
@@ -59,12 +63,12 @@ const skills = ['All', 'ELE', 'HVAC', 'SAN'];
                   aria-pressed={skill === 'All' ? 'true' : 'false'}
                   data-skill-filter={skill}
                 >
-                  {skill}
+                  {skill === 'All' ? jobs.allSkills : skill}
                 </button>
               ))
             }
           </div>
-          <label>Search jobs <input type="search" data-filter /></label>
+          <label>{jobs.search} <input type="search" data-filter /></label>
         </div>
         <div class="plan-scroll" data-grid set:html={renderTechnicianGrid(technicianView)} />
       </div>
@@ -77,6 +81,13 @@ const skills = ['All', 'ELE', 'HVAC', 'SAN'];
     </div>
   </DemoFrame>
 </div>
+
+<script
+  is:inline
+  type="application/json"
+  data-planning-copy
+  set:html={JSON.stringify(copy).replace(/</g, '\\u003c')}
+/>
 
 <script>
   import './client';

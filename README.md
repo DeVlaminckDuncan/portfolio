@@ -56,6 +56,7 @@ apm install --frozen
 │   ├── components/
 │   ├── data/
 │   ├── demos/
+│   ├── i18n/
 │   ├── layouts/
 │   ├── pages/
 │   └── styles/
@@ -67,8 +68,19 @@ apm install --frozen
 Astro exposes routes from `src/pages/`. Shared page shells belong in
 `src/layouts/`, reusable UI belongs in `src/components/`, global styles belong
 in `src/styles/`, and the planning demos live in `src/demos/planning/`. Each project
-has its own page in `src/pages/projects/`, with its metadata in
+has its own page in `src/pages/[...locale]/projects/`, with its links and tech stack in
 `src/data/projects.ts`.
+
+## Languages
+
+English is at `/`, Dutch at `/nl/` and French at `/fr/`. One set of pages in
+`src/pages/[...locale]/` renders all three, with copy from `src/i18n/en.ts`, `nl.ts` and
+`fr.ts`. The type of `en.ts` applies to the other two, so the build fails when a
+translation is missing. The CV is only available in English.
+
+To add a language, add a copy file, list it in `src/i18n/index.ts` and `astro.config.mjs`,
+add its home page to the script budgets in `scripts/performance-audit.mjs` and its folder to
+`scripts/validate-json-ld.mjs`, and make a sharing image.
 
 ## Development Commands
 

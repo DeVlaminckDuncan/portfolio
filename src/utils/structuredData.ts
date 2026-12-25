@@ -1,5 +1,7 @@
 import { type Project, projectPath } from "../data/projects";
 import { siteProfile } from "../data/siteProfile";
+import { type Locale, localePath, useLocale } from "../i18n";
+import { en } from "../i18n/en";
 
 export type JsonLdNode = Record<string, unknown>;
 export type JsonLdInput = JsonLdNode | JsonLdNode[];
@@ -15,31 +17,34 @@ export const createJsonLdGraph = (nodes: JsonLdNode[]): JsonLdNode => ({
   "@graph": nodes,
 });
 
+/** The same person on every page, so this stays the same in every language. */
 export const createPersonJsonLd = (siteUrl: string | URL): JsonLdNode => ({
   "@type": "Person",
   "@id": getPersonId(siteUrl),
   name: siteProfile.name,
   jobTitle: siteProfile.jobTitle,
   url: toAbsoluteUrl("/", siteUrl),
-  image: toAbsoluteUrl(siteProfile.image.src, siteUrl),
+  image: toAbsoluteUrl(en.socialImage.src, siteUrl),
   sameAs: [siteProfile.linkedIn],
   knowsAbout: [...siteProfile.knowsAbout],
 });
 
 export const createProjectCreativeWorkJsonLd = (
   project: Project,
+  locale: Locale,
   siteUrl: string | URL,
 ): JsonLdNode => {
-  const projectUrl = toAbsoluteUrl(projectPath(project), siteUrl);
+  const { copy } = useLocale(locale);
+  const projectUrl = toAbsoluteUrl(localePath(locale, projectPath(project)), siteUrl);
 
   return {
     "@type": "CreativeWork",
     "@id": `${projectUrl}#creative-work`,
-    name: project.title,
-    description: project.seoDescription,
+    name: copy.projects[project.key].title,
+    description: copy.projects[project.key].seoDescription,
     url: projectUrl,
     mainEntityOfPage: projectUrl,
-    image: toAbsoluteUrl(siteProfile.image.src, siteUrl),
+    image: toAbsoluteUrl(copy.socialImage.src, siteUrl),
     author: {
       "@id": getPersonId(siteUrl),
       "@type": "Person",
@@ -58,8 +63,8 @@ export const serializeJsonLd = (structuredData: JsonLdInput) =>
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
 
-export const createProjectGraph = (project: Project, siteUrl: string | URL) =>
+export const createProjectGraph = (project: Project, locale: Locale, siteUrl: string | URL) =>
   createJsonLdGraph([
     createPersonJsonLd(siteUrl),
-    createProjectCreativeWorkJsonLd(project, siteUrl),
+    createProjectCreativeWorkJsonLd(project, locale, siteUrl),
   ]);

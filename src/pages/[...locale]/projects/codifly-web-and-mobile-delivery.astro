@@ -1,0 +1,70 @@
+---
+
+import { Image } from 'astro:assets';
+import logo from '../../../assets/logo-codifly.png';
+import DetailList from '../../../components/DetailList.astro';
+import NextProject from '../../../components/NextProject.astro';
+import ProjectFacts from '../../../components/ProjectFacts.astro';
+import { codifly, optimus } from '../../../data/projects';
+import { getLocalePaths, useLocale } from '../../../i18n';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { codiflyPage } = useLocale(Astro.currentLocale).copy;
+---
+
+<ProjectLayout project={codifly} tone="blue">
+  <section data-tone="blue">
+    <div class="wrap hero">
+      <Image class="logo" src={logo} alt="Codifly" loading="eager" />
+      <h1 class="h1">{codiflyPage.title}</h1>
+      <p class="lead">{codiflyPage.lead}</p>
+      <ProjectFacts
+        position={codiflyPage.role}
+        where={codiflyPage.where}
+        when={codiflyPage.when}
+        builtWith="React, React Native, Node.js, Koa.js, GraphQL, Apollo"
+      />
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2 list-heading">{codiflyPage.tasksTitle}</h2>
+    <DetailList items={Object.values(codiflyPage.tasks)} />
+    <div class="note">
+      <p>{codiflyPage.note}</p>
+      <a class="link" href="https://codifly.be/en">{codiflyPage.visit}</a>
+    </div>
+  </section>
+
+  <NextProject project={optimus} />
+</ProjectLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .logo {
+    width: clamp(11.875rem, 22vw, 18.75rem);
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  h1 {
+    max-width: 65.625rem;
+  }
+
+  .lead {
+    margin-block: 1.75rem clamp(2.25rem, 5vw, 3.75rem);
+  }
+
+  .list-heading {
+    margin-bottom: var(--heading-gap);
+  }
+
+  .note {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-black);
+  }
+</style>

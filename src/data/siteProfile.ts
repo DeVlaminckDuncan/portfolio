@@ -4,9 +4,8 @@ export const siteProfile = {
   url: "https://duncandevlaminck.be/",
   email: "duncandv123@gmail.com",
   linkedIn: "https://www.linkedin.com/in/duncandv",
+  /** Every language has its own sharing image, listed in `src/i18n/`. */
   image: {
-    src: "/og/portfolio-preview.png",
-    alt: "I’m Duncan, a software engineer who ships with AI. Portrait of Duncan De Vlaminck on an orange background.",
     width: 1200,
     height: 630,
   },

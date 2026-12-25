@@ -20,6 +20,10 @@ Scripts ending in `:ci` test the existing `dist/`, so build before you run one.
 
 When you change `scripts/check-case-collisions.mjs`, also run `node --test tests/check-case-collisions.test.mjs`. CI skips that test.
 
+## Languages
+
+The site is in English, Belgian Dutch and Belgian French. The copy is in `src/i18n/`, and `en.ts` sets the shape. Change all three files when you change copy. A missing translation fails the type check, an outdated one doesn't. Pages in `src/pages/[...locale]/` render every language, so build internal links with `href` from `useLocale`.
+
 ## Constraints that fail late
 
 - **External hosts.** The Content Security Policy in `public/_headers` applies only on Cloudflare, so a blocked script, font, image or embed still works in local development. Self-host the asset, or add its host to the policy in the same change.

@@ -46,9 +46,11 @@ bun run test:cross-browser:ci
 
 The Playwright suite verifies, in every browser project:
 
-- each page has one visible `h1` and the main navigation, with no console errors,
+- each page, in every language, has one visible `h1` and the main navigation, with no console errors,
   broken images or horizontal overflow;
 - the main navigation and the links on the Work page;
+- the language switcher, the links between translations and the demo messages in Dutch
+  and French;
 - the email, LinkedIn and CV links on the Contact page, and that it has no form;
 - the CV is served as a PDF;
 - the Optimus theme switch, larger view and extracted fields;

@@ -10,5 +10,13 @@ export default defineConfig({
     prefetchAll: false,
     defaultStrategy: "hover",
   },
-  integrations: [sitemap()],
+  i18n: {
+    defaultLocale: "en",
+    locales: ["en", "nl", "fr"],
+  },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", nl: "nl-BE", fr: "fr-BE" } },
+    }),
+  ],
 });

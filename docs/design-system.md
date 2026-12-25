@@ -63,7 +63,8 @@ a white background.
 
 The demos are in `src/demos/planning/`. `model.ts` has the data and rules,
 `render.ts` the HTML, `board.ts` dragging, tapping and keys, and `client.ts` connects
-them. All projects, people and hours are made up. Keep it that way.
+them. The words come from `planning` in `src/i18n/`. All projects, people and hours are
+made up. Keep it that way.
 
 Yellow is an open job, green is done and dark green is cancelled, as in Optimus. The
 dark green is `#008000`, slightly darker than in Optimus, so white text is readable.
@@ -71,5 +72,5 @@ Done and cancelled jobs can't be moved.
 
 ## Sharing image
 
-`public/og/portfolio-preview.png` is 1200 by 630 pixels, with the home page heading and
-portrait. Replace it when the heading changes.
+The images in `public/og/` are 1200 by 630 pixels, with the home page heading and portrait.
+There is one for each language. Replace them when the heading changes.

@@ -1,26 +1,24 @@
 ---
-import { cvFileName, cvHref } from '../data/cv';
-import { emailHref, siteProfile } from '../data/siteProfile';
-import BaseLayout from '../layouts/BaseLayout.astro';
 
+import { cvFileName, cvHref } from '../../data/cv';
+import { emailHref, siteProfile } from '../../data/siteProfile';
+import { getLocalePaths, useLocale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { contact } = useLocale(Astro.currentLocale).copy;
 const options = [
-  { label: 'Email', text: siteProfile.email, href: emailHref },
+  { label: contact.email, text: siteProfile.email, href: emailHref },
   { label: 'LinkedIn', text: 'linkedin.com/in/duncandv', href: siteProfile.linkedIn },
-  { label: 'CV, PDF in English', text: 'Download my CV', href: cvHref, download: cvFileName },
+  { label: contact.cv, text: contact.downloadCv, href: cvHref, download: cvFileName },
 ];
 ---
 
-<BaseLayout
-  title="Contact | Duncan De Vlaminck"
-  description="Email Duncan De Vlaminck or connect on LinkedIn. Open to new opportunities, in Dutch, English or French."
-  filled
->
+<BaseLayout title={contact.seoTitle} description={contact.seoDescription} filled>
   <div class="wrap contact">
-    <h1 class="h1">Let’s talk.</h1>
-    <p class="lead">
-      I’m open to new opportunities. Email is the quickest way to reach me, in Dutch, English or
-      French.
-    </p>
+    <h1 class="h1">{contact.title}</h1>
+    <p class="lead">{contact.lead}</p>
     <ul>
       {
         options.map(({ label, text, href, download }) => (
@@ -33,7 +31,7 @@ const options = [
         ))
       }
     </ul>
-    <p class="place">Geraardsbergen, Belgium</p>
+    <p class="place">{contact.place}</p>
   </div>
 </BaseLayout>
 
@@ -43,7 +41,7 @@ const options = [
   }
 
   h1 {
-    font-size: clamp(3.5rem, 12.5vw, 11.5rem);
+    font-size: clamp(min(3.5rem, 16vw), 12.5vw, 11.5rem);
   }
 
   .lead {

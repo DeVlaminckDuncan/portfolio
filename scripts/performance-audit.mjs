@@ -18,8 +18,8 @@ const distDir = join(projectRoot, "dist");
 const reportsDir = join(projectRoot, ".lighthouse");
 const performanceThreshold = 90;
 const defaultScriptBudget = 1_500;
-// The home page also runs the two planning demos.
-const scriptBudgets = { "/": 8_000 };
+// The home page also runs the two planning demos, in every language.
+const scriptBudgets = { "/": 8_000, "/nl/": 8_000, "/fr/": 8_000 };
 const host = "127.0.0.1";
 const bunCommand = "bun";
 

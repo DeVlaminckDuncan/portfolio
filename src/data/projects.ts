@@ -1,9 +1,10 @@
+import type { Copy } from "../i18n";
+
+/** What a project has in every language. Its title and description are in `src/i18n/`. */
 export interface Project {
-  /** Last part of the URL, /projects/<id>/ */
+  key: keyof Copy["projects"];
+  /** Last part of the English URL, /projects/<id>/ */
   id: string;
-  title: string;
-  seoTitle: string;
-  seoDescription: string;
   techStack: string[];
   links: string[];
 }
@@ -19,33 +20,25 @@ export const storeLinks = {
 } as const;
 
 export const optimus: Project = {
+  key: "optimus",
   id: "optimus-erp-platform",
-  title: "Optimus ERP",
-  seoTitle: "Optimus ERP | Duncan De Vlaminck",
-  seoDescription:
-    "My work on Optimus, the ERP platform by Team Solutions: planning screens, AI that reads invoices and order confirmations, FileMaker features and the move to Azure.",
   techStack: ["FileMaker", "JavaScript", "HTML", "CSS", "OpenAI API", "SQL", "Azure"],
   links: ["https://teamsolutions.be/"],
 };
 
 export const mvEvents: Project = {
+  key: "mvEvents",
   id: "m-v-events-mobile-app",
-  title: "M&V Events app",
-  seoTitle: "M&V Events app | Duncan De Vlaminck",
-  seoDescription:
-    "A React Native app for M&V Events. Families scan QR codes at activities, collect points and swap them for rewards. On Google Play and the App Store.",
   techStack: ["React Native", "Expo", "TypeScript", "GraphQL", "Apollo Client", "REST APIs", "JWT"],
   links: ["https://mv-events.be/", storeLinks.mvEventsGooglePlay, storeLinks.mvEventsAppStore],
 };
 
 export const codifly: Project = {
+  key: "codifly",
   id: "codifly-web-and-mobile-delivery",
-  title: "Web and mobile at Codifly",
-  seoTitle: "Web and mobile at Codifly | Duncan De Vlaminck",
-  seoDescription:
-    "Client projects at Codifly in 2021 and 2022: web and mobile apps in React and React Native, with APIs in Node.js, Koa.js and GraphQL.",
   techStack: ["React", "React Native", "Node.js", "Koa.js", "GraphQL", "Apollo"],
   links: ["https://codifly.be/en"],
 };
 
+/** English address. Translate it with `href` from `useLocale`. */
 export const projectPath = (project: Project) => `/projects/${project.id}/`;

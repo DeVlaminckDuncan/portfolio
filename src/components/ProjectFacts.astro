@@ -1,4 +1,7 @@
 ---
+
+import { useLocale } from '../i18n';
+
 interface Props {
   position: string;
   where: string;
@@ -7,11 +10,12 @@ interface Props {
 }
 
 const { position, where, when, builtWith } = Astro.props;
+const { projectFacts } = useLocale(Astro.currentLocale).copy;
 const facts = [
-  ["Role", position],
-  ['Where', where],
-  ['When', when],
-  ['Built with', builtWith],
+  [projectFacts.role, position],
+  [projectFacts.where, where],
+  [projectFacts.when, when],
+  [projectFacts.builtWith, builtWith],
 ];
 ---
 

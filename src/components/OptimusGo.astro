@@ -1,32 +1,34 @@
 ---
+
 import goConnect from '../assets/optimus-go-connect.png';
 import goField from '../assets/optimus-go-field.png';
 import goTime from '../assets/optimus-go-time.png';
 import { storeLinks } from '../data/projects';
+import { useLocale } from '../i18n';
 import Phone from './Phone.astro';
 
+const { optimusGo } = useLocale(Astro.currentLocale).copy;
 const apps = [
   {
+    ...optimusGo.field,
     name: 'Go Field',
-    text: 'For technicians on site: their jobs, helpdesks, maintenance and sites.',
     image: goField,
-    alt: 'Go Field home screen with jobs, helpdesks, maintenance and sites',
     googlePlay: storeLinks.goFieldGooglePlay,
     appStore: storeLinks.goFieldAppStore,
   },
   {
+    ...optimusGo.time,
     name: 'Go Time',
-    text: 'For clocking in and out, and checking the hours worked.',
     image: goTime,
-    alt: 'Go Time app with a calendar and clocked hours',
     googlePlay: storeLinks.goTimeGooglePlay,
+    appStore: undefined,
   },
   {
+    ...optimusGo.connect,
     name: 'Go Connect',
-    text: 'For customers: messages and helpdesk requests about their sites.',
     image: goConnect,
-    alt: 'Go Connect home screen with messages and helpdesks',
     googlePlay: storeLinks.goConnectGooglePlay,
+    appStore: undefined,
   },
 ];
 ---
@@ -35,9 +37,9 @@ const apps = [
   <div class="split intro">
     <h3 class="h3">Optimus Go</h3>
     <p class="text">
-      Three phone apps that go with Optimus. My part in them was small, but they show how far the
-      platform reaches. All three are on <a href={storeLinks.optimusGooglePlay}>Google Play</a>, and
-      Go Field is in the App Store too.
+      {optimusGo.intro.before}<a href={storeLinks.optimusGooglePlay}>{optimusGo.intro.link}</a>{
+        optimusGo.intro.after
+      }
     </p>
   </div>
   <ul>

@@ -1,10 +1,14 @@
 ---
+
 /** A made-up order confirmation. Choosing a field marks the words it was read from. */
+import { useLocale } from '../i18n';
+
+const { email } = useLocale(Astro.currentLocale).copy;
 const fields = [
   { id: 'reference', value: '"OC-20418"' },
-  { id: 'supplier', value: '"Mertens Pumps"' },
+  { id: 'supplier', value: `"${email.supplier}"` },
   { id: 'lines[0]', value: '{ "item": "CP-32", "qty": 4 }' },
-  { id: 'lines[1]', value: '{ "item": "Gasket 32", "qty": 10 }' },
+  { id: 'lines[1]', value: `{ "item": "${email.gasketItem}", "qty": 10 }` },
   { id: 'deliveryDate', value: '"2027-04-01"' },
   { id: 'totalExclVat', value: '918.00' },
 ];
@@ -12,19 +16,19 @@ const fields = [
 
 <div class="email-to-erp">
   <div class="email">
-    <p>Order confirmation <mark>OC-20418</mark></p>
-    <p>Dear customer,<br />Thank you for your order with <mark>Mertens Pumps</mark>.</p>
+    <p>{email.subject} <mark>OC-20418</mark></p>
+    <p>{email.greeting}<br />{email.thanks} <mark>{email.supplier}</mark>.</p>
     <p>
-      <mark>4 x Circulation pump CP-32</mark> € 212.50 each<br />
-      <mark>10 x Gasket set 32 mm</mark> € 6.80 each
+      <mark>{email.pump}</mark> {email.pumpPrice}<br />
+      <mark>{email.gasket}</mark> {email.gasketPrice}
     </p>
     <p>
-      We deliver on <mark>Thursday 1 April 2027</mark> to your workshop.<br />
-      Total excluding VAT: <mark>€ 918.00</mark>
+      {email.deliveryBefore} <mark>{email.deliveryDate}</mark> {email.deliveryAfter}<br />
+      {email.total} <mark>{email.totalPrice}</mark>
     </p>
   </div>
   <fieldset data-tone="black">
-    <legend class="sr-only">Extracted fields</legend>
+    <legend class="sr-only">{email.fields}</legend>
     {
       fields.map(({ id, value }, index) => (
         <label>

@@ -1,9 +1,11 @@
 ---
+
 import '../styles/global.css';
 import archivoUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import SEOHead from '../components/SEOHead.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { useLocale } from '../i18n';
 import type { JsonLdInput } from '../utils/structuredData';
 
 interface Props {
@@ -17,11 +19,12 @@ interface Props {
 }
 
 const { title, description, tone = 'orange', filled = false, structuredData } = Astro.props;
+const { copy } = useLocale(Astro.currentLocale);
 const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={copy.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,7 +41,7 @@ const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYT
     }
   </head>
   <body data-tone={filled ? tone : undefined}>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{copy.header.skipLink}</a>
     <SiteHeader tone={tone} />
     <main id="main-content" tabindex="-1">
       <slot />

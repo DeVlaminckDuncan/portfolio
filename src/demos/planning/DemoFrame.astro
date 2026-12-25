@@ -1,30 +1,35 @@
 ---
 
+
+
+import { useLocale } from '../../i18n';
 import './planning.css';
 
 interface Props {
   id: 'project-planning' | 'job-planning';
   title: string;
   windowTitle: string;
+  text: string;
   hint: string;
 }
 
-const { id, title, windowTitle, hint } = Astro.props;
+const { id, title, windowTitle, text, hint } = Astro.props;
+const { planning, planningDemos } = useLocale(Astro.currentLocale).copy;
 ---
 
 <div data-demo={id}>
   <div class="wrap split intro">
     <h3 class="h3">{title}</h3>
-    <p><slot name="description" /></p>
+    <p>{text}</p>
   </div>
   <div class="frame">
     <div class="plan-window" data-board>
       <div class="plan-titlebar">
         <span>{windowTitle}</span>
-        <ul class="plan-legend" aria-label="Job colours">
-          <li class="is-open">Open</li>
-          <li class="is-done">Done</li>
-          <li class="is-cancelled">Cancelled</li>
+        <ul class="plan-legend" aria-label={planningDemos.legend}>
+          <li class="is-open">{planning.status.open}</li>
+          <li class="is-done">{planning.status.done}</li>
+          <li class="is-cancelled">{planning.status.cancelled}</li>
         </ul>
       </div>
       <slot />
