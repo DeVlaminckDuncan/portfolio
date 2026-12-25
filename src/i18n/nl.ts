@@ -352,7 +352,26 @@ export const nl: Copy = {
     role: "Web- en mobiel ontwikkelaar",
     where: "Codifly, Aalst",
     when: "2021 tot 2022",
-    tasksTitle: "Waar ik aan werkte",
+    projectsTitle: "Vier van de projecten",
+    projects: {
+      staffing: {
+        title: "App voor personeelsplanning",
+        text: "Tijdelijke medewerkers geven er hun beschikbaarheid in door en klokken ermee in. Ik werkte aan de React Native-app voor iOS en Android, ook aan de pushmeldingen.",
+      },
+      access: {
+        title: "App voor slimme toegang",
+        text: "Mensen openen deuren met hun gsm en delen de toegang met anderen. Ik werkte aan de React Native-app en de API erachter.",
+      },
+      roadside: {
+        title: "Tool voor pechverhelping",
+        text: "Dispatchers sturen takelwagens uit en zien elke update live. Ik werkte aan de webapp, de API en de pdf-documenten.",
+      },
+      vehicles: {
+        title: "Voertuigreservaties voor een stad",
+        text: "Stadsmedewerkers reserveren online een voertuig. Ik werkte aan de reservatieschermen en de API.",
+      },
+    },
+    tasksTitle: "Wat ik er deed",
     tasks: {
       apps: {
         title: "Web- en mobiele apps",
@@ -367,7 +386,7 @@ export const nl: Copy = {
         text: "Bugs zoeken, ze oplossen en het resultaat deployen.",
       },
     },
-    note: "De projecten zijn van de klanten van Codifly, dus ik toon ze hier niet.",
+    note: "De projecten zijn van klanten van Codifly, dus ik beschrijf ze zonder namen.",
     visit: "Bezoek codifly.be",
   },
 

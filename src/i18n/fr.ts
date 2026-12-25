@@ -354,6 +354,25 @@ export const fr: Copy = {
     role: "Développement web et mobile",
     where: "Codifly, Alost",
     when: "De 2021 à 2022",
+    projectsTitle: "Quatre de ces projets",
+    projects: {
+      staffing: {
+        title: "Application de planning du personnel",
+        text: "Le personnel temporaire y indique ses disponibilités et y pointe ses heures. J’ai travaillé sur l’application React Native pour iOS et Android, y compris les notifications push.",
+      },
+      access: {
+        title: "Application d’accès intelligent",
+        text: "On ouvre des portes avec son téléphone et on partage l’accès avec d’autres personnes. J’ai travaillé sur l’application React Native et sur son API.",
+      },
+      roadside: {
+        title: "Outil de dépannage routier",
+        text: "Les dispatchers envoient des dépanneuses et voient chaque mise à jour en direct. J’ai travaillé sur l’application web, l’API et les documents PDF.",
+      },
+      vehicles: {
+        title: "Réservation de véhicules pour une ville",
+        text: "Le personnel de la ville réserve un véhicule en ligne. J’ai travaillé sur les écrans de réservation et sur l’API.",
+      },
+    },
     tasksTitle: "Ce que j’y ai fait",
     tasks: {
       apps: {
@@ -369,7 +388,7 @@ export const fr: Copy = {
         text: "Trouver les bugs, les corriger et déployer le résultat.",
       },
     },
-    note: "Les projets appartiennent aux clients de Codifly, je ne les montre donc pas ici.",
+    note: "Les projets appartiennent aux clients de Codifly, je les décris donc sans les nommer.",
     visit: "Visiter codifly.be",
   },
 
