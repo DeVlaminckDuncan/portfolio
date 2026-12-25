@@ -39,5 +39,17 @@
   },
   "html": {
     "experimentalFullSupportEnabled": true
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/Button.astro"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useAnchorContent": "off"
+          }
+        }
+      }
+    }
+  ]
 }

@@ -1,0 +1,47 @@
+---
+interface Props {
+  position: string;
+  where: string;
+  when: string;
+  builtWith: string;
+}
+
+const { position, where, when, builtWith } = Astro.props;
+const facts = [
+  ["Role", position],
+  ['Where', where],
+  ['When', when],
+  ['Built with', builtWith],
+];
+---
+
+<dl>
+  {
+    facts.map(([term, value]) => (
+      <div>
+        <dt>{term}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    padding-top: 1.375rem;
+    border-top: 1px solid rgb(255 255 255 / 45%);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
+  }
+
+  dt {
+    font-size: var(--text-small);
+  }
+
+  dd {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+</style>

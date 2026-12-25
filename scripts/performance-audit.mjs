@@ -17,7 +17,9 @@ const projectRoot = process.cwd();
 const distDir = join(projectRoot, "dist");
 const reportsDir = join(projectRoot, ".lighthouse");
 const performanceThreshold = 90;
-const scriptTransferSizeThreshold = 1_500;
+const defaultScriptBudget = 1_500;
+// The home page also runs the two planning demos.
+const scriptBudgets = { "/": 8_000 };
 const host = "127.0.0.1";
 const bunCommand = "bun";
 
@@ -310,9 +312,10 @@ const main = async () => {
         );
       }
 
-      if (result.scriptTransferSize > scriptTransferSizeThreshold) {
+      const scriptBudget = scriptBudgets[result.route] ?? defaultScriptBudget;
+      if (result.scriptTransferSize > scriptBudget) {
         routeFailures.push(
-          `${result.route} transferred ${result.scriptTransferSize} bytes of client-side JavaScript, above the ${scriptTransferSizeThreshold}-byte runtime budget.`,
+          `${result.route} transferred ${result.scriptTransferSize} bytes of client-side JavaScript, above the ${scriptBudget}-byte runtime budget.`,
         );
       }
 

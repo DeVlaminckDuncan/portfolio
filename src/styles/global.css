@@ -1,178 +1,245 @@
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+}
+
+/* Arial scaled to Archivo's proportions, so text barely moves when Archivo arrives. */
+@font-face {
+  font-family: "Archivo Fallback";
+  size-adjust: 101%;
+  src: local("Arial"), local("Liberation Sans");
+}
+
 :root {
   color-scheme: light;
-  --color-page: #f7f8fa;
-  --color-surface: #ffffff;
-  --color-text: #17202a;
-  --color-text-muted: #53606c;
-  --color-border: #d8e0e7;
-  --color-accent: #1f4f5f;
-  --color-accent-foreground: #ffffff;
-  --color-focus: #2f7d8f;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --color-page: #101418;
-    --color-surface: #171d22;
-    --color-text: #edf2f7;
-    --color-text-muted: #b4c0ca;
-    --color-border: #2c3842;
-    --color-accent: #8fc9d8;
-    --color-accent-foreground: #0d171b;
-    --color-focus: #9bd6e5;
-  }
-}
+  /* Site */
+  --color-orange: #ff6a3c;
+  --color-black: #0d0d0d;
+  --color-white: #ffffff;
+  --color-grey: #f1f1f1;
+  --color-muted: #4d4d4d;
+  --color-focus: #007bff;
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-page: #101418;
-  --color-surface: #171d22;
-  --color-text: #edf2f7;
-  --color-text-muted: #b4c0ca;
-  --color-border: #2c3842;
-  --color-accent: #8fc9d8;
-  --color-accent-foreground: #0d171b;
-  --color-focus: #9bd6e5;
-}
+  /* Companies. Use these only in the timeline and on the company's own section or page. */
+  --color-optimus: #7bb5d5;
+  --color-mv-yellow: #ebbe00;
+  --color-mv-charcoal: #292929;
+  --color-codifly: #0a78f2;
+  --color-codifly-dark: #0a5fc4;
+  --color-thats-why: #2c1654;
 
-:root {
-  --font-family-sans:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-base: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.25rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-3xl: 2rem;
-  --font-size-4xl: 2.5rem;
-  --line-height-tight: 1.15;
-  --line-height-snug: 1.35;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.65;
-  --font-weight-regular: 400;
-  --font-weight-medium: 500;
-  --font-weight-semibold: 650;
-  --font-weight-bold: 750;
+  --font-sans: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 
-  --space-0: 0;
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-20: 5rem;
+  --text-small: 1rem;
+  --text-body: 1.125rem;
+  --text-lead: 1.25rem;
+  --text-row: 1.5rem;
+  --text-h3: clamp(1.75rem, 3vw, 2.625rem);
+  --text-h2: clamp(2.375rem, 5vw, 4.5rem);
+  --text-h1: clamp(2.625rem, 7vw, 6.5rem);
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-
-  --container-readable: 44rem;
-  --container-page: 64rem;
-  --section-spacing: var(--space-16);
-
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-normal);
-  color: var(--color-text);
-  background: var(--color-page);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :root {
-    scroll-behavior: smooth;
-  }
+  --page-width: 80rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(3.5rem, 7vw, 6.5rem);
+  --heading-gap: 2.5rem;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
-  overflow-x: clip;
+  display: flex;
   min-width: 320px;
   min-height: 100vh;
+  flex-direction: column;
   margin: 0;
-  background: var(--color-page);
-  color: var(--color-text);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-normal);
-  /* Use optimizeSpeed to prevent TBT issues from optimizeLegibility defaults on large text */
-  text-rendering: optimizeSpeed;
+  overflow-x: clip;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
 }
 
-img,
-picture,
-svg,
-video {
+main {
+  flex: 1;
+}
+
+img {
   display: block;
   max-width: 100%;
-}
-
-a {
-  color: inherit;
-  text-decoration-color: var(--color-border);
-  text-underline-offset: 0.18em;
-}
-
-a:hover {
-  color: var(--color-accent);
-  text-decoration-color: currentColor;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 3px;
+  height: auto;
 }
 
 h1,
 h2,
 h3,
-p {
-  margin-block-start: 0;
+h4,
+p,
+dl,
+dd {
+  margin: 0;
 }
 
-h1,
-h2,
-h3 {
-  line-height: var(--line-height-tight);
-  font-weight: var(--font-weight-bold);
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-h1 {
-  max-width: var(--container-readable);
-  margin-block-end: var(--space-4);
-  font-size: var(--font-size-4xl);
+a {
+  color: inherit;
+  text-underline-offset: 0.28em;
 }
 
-p {
-  max-width: var(--container-readable);
-  margin-block-end: var(--space-4);
-  color: var(--color-text-muted);
+a:hover {
+  text-decoration-thickness: 3px;
 }
 
-@media (max-width: 48rem) {
-  :root {
-    --font-size-4xl: 2rem;
-    --section-spacing: var(--space-12);
-  }
+button,
+input {
+  font: inherit;
 }
 
-/* Utility classes */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Backgrounds. The blue focus ring is hard to see on colours, so each gets its own. */
+[data-tone="orange"] {
+  --color-focus: var(--color-black);
+  background: var(--color-orange);
+}
+
+[data-tone="grey"] {
+  background: var(--color-grey);
+}
+
+[data-tone="black"],
+[data-tone="charcoal"],
+[data-tone="blue"] {
+  --color-focus: #ffffff;
+  color: var(--color-white);
+}
+
+[data-tone="black"] {
+  background: var(--color-black);
+}
+
+[data-tone="charcoal"] {
+  background: var(--color-mv-charcoal);
+}
+
+[data-tone="blue"] {
+  background: var(--color-codifly-dark);
+}
+
+/* Layout */
+.wrap {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 4.5rem;
+}
+
+.split > * {
+  flex: 1 1 24rem;
+  min-width: min(100%, 17rem);
+}
+
+/* Type */
+.h1,
+.h2,
+.h3 {
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: var(--text-h1);
+}
+
+.h2 {
+  max-width: 56rem;
+  font-size: var(--text-h2);
+}
+
+.h3 {
+  font-size: var(--text-h3);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.lead {
+  max-width: 38rem;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.text {
+  max-width: 39rem;
+}
+
+.meta {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+}
+
+.link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
+  padding: 0;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  border: 0;
+  clip-path: inset(50%);
   white-space: nowrap;
-  border-width: 0;
 }

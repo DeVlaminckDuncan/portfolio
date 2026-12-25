@@ -1,7 +1,5 @@
-import type { CollectionEntry } from "astro:content";
+import { type Project, projectPath } from "../data/projects";
 import { siteProfile } from "../data/siteProfile";
-
-type Project = CollectionEntry<"projects">;
 
 export type JsonLdNode = Record<string, unknown>;
 export type JsonLdInput = JsonLdNode | JsonLdNode[];
@@ -24,7 +22,7 @@ export const createPersonJsonLd = (siteUrl: string | URL): JsonLdNode => ({
   jobTitle: siteProfile.jobTitle,
   url: toAbsoluteUrl("/", siteUrl),
   image: toAbsoluteUrl(siteProfile.image.src, siteUrl),
-  sameAs: [...siteProfile.sameAs],
+  sameAs: [siteProfile.linkedIn],
   knowsAbout: [...siteProfile.knowsAbout],
 });
 
@@ -32,14 +30,13 @@ export const createProjectCreativeWorkJsonLd = (
   project: Project,
   siteUrl: string | URL,
 ): JsonLdNode => {
-  const projectUrl = toAbsoluteUrl(`/projects/${project.id}/`, siteUrl);
-  const links = project.data.links?.map((link) => link.href).filter((href) => href.length > 0);
+  const projectUrl = toAbsoluteUrl(projectPath(project), siteUrl);
 
   return {
     "@type": "CreativeWork",
     "@id": `${projectUrl}#creative-work`,
-    name: project.data.title,
-    description: project.data.seoDescription ?? project.data.description,
+    name: project.title,
+    description: project.seoDescription,
     url: projectUrl,
     mainEntityOfPage: projectUrl,
     image: toAbsoluteUrl(siteProfile.image.src, siteUrl),
@@ -48,8 +45,8 @@ export const createProjectCreativeWorkJsonLd = (
       "@type": "Person",
       name: siteProfile.name,
     },
-    keywords: project.data.techStack,
-    ...(links && links.length > 0 ? { sameAs: links } : {}),
+    keywords: project.techStack,
+    ...(project.links.length > 0 ? { sameAs: project.links } : {}),
   };
 };
 
@@ -60,3 +57,9 @@ export const serializeJsonLd = (structuredData: JsonLdInput) =>
     .replace(/&/g, "\\u0026")
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
+
+export const createProjectGraph = (project: Project, siteUrl: string | URL) =>
+  createJsonLdGraph([
+    createPersonJsonLd(siteUrl),
+    createProjectCreativeWorkJsonLd(project, siteUrl),
+  ]);

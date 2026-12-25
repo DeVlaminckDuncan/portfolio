@@ -1,4 +1,5 @@
 ---
+import { siteProfile } from '../data/siteProfile';
 import type { JsonLdInput } from '../utils/structuredData';
 import { serializeJsonLd } from '../utils/structuredData';
 
@@ -17,20 +18,15 @@ interface Props {
   structuredData?: JsonLdInput;
 }
 
-const siteName = 'Duncan De Vlaminck';
-const defaultDescription = 'Personal software engineering portfolio.';
-const defaultImage: SEOImage = {
-  src: '/og/portfolio-preview.png',
-  alt: 'Duncan De Vlaminck software engineering portfolio preview',
-  width: 1200,
-  height: 630,
-};
+const siteName = siteProfile.name;
+const defaultDescription =
+  'Duncan De Vlaminck is a software engineer who builds ERP, web and mobile software, and ships with AI.';
 
 const {
   title = siteName,
   description = defaultDescription,
   ogType = 'website',
-  image = defaultImage,
+  image = siteProfile.image,
   structuredData,
 } = Astro.props;
 

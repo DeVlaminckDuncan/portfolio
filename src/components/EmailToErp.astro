@@ -1,0 +1,123 @@
+---
+/** A made-up order confirmation. Choosing a field marks the words it was read from. */
+const fields = [
+  { id: 'reference', value: '"OC-20418"' },
+  { id: 'supplier', value: '"Mertens Pumps"' },
+  { id: 'lines[0]', value: '{ "item": "CP-32", "qty": 4 }' },
+  { id: 'lines[1]', value: '{ "item": "Gasket 32", "qty": 10 }' },
+  { id: 'deliveryDate', value: '"2027-04-01"' },
+  { id: 'totalExclVat', value: '918.00' },
+];
+---
+
+<div class="email-to-erp">
+  <div class="email">
+    <p>Order confirmation <mark>OC-20418</mark></p>
+    <p>Dear customer,<br />Thank you for your order with <mark>Mertens Pumps</mark>.</p>
+    <p>
+      <mark>4 x Circulation pump CP-32</mark> € 212.50 each<br />
+      <mark>10 x Gasket set 32 mm</mark> € 6.80 each
+    </p>
+    <p>
+      We deliver on <mark>Thursday 1 April 2027</mark> to your workshop.<br />
+      Total excluding VAT: <mark>€ 918.00</mark>
+    </p>
+  </div>
+  <fieldset data-tone="black">
+    <legend class="sr-only">Extracted fields</legend>
+    {
+      fields.map(({ id, value }, index) => (
+        <label>
+          <input class="sr-only" type="radio" name="erp-field" checked={index === 0} />
+          <span class="field">
+            <span class="name">{id}</span> <span class="value">{value}</span>
+          </span>
+        </label>
+      ))
+    }
+  </fieldset>
+</div>
+
+<style>
+  .email-to-erp {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+  }
+
+  .email,
+  fieldset {
+    min-width: min(100%, 17.5rem);
+    flex: 1 1 26rem;
+  }
+
+  .email {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    background: var(--color-white);
+    line-height: 1.75;
+  }
+
+  .email p + p {
+    margin-top: 1.5rem;
+  }
+
+  mark {
+    padding-block: 3px;
+    background: #e6f1f7;
+    box-decoration-break: clone;
+    color: inherit;
+  }
+
+  /* Fields and marks are in the same order. */
+  .email-to-erp:has(label:nth-of-type(1) :checked) p:nth-child(1) mark,
+  .email-to-erp:has(label:nth-of-type(2) :checked) p:nth-child(2) mark,
+  .email-to-erp:has(label:nth-of-type(3) :checked) p:nth-child(3) mark:first-of-type,
+  .email-to-erp:has(label:nth-of-type(4) :checked) p:nth-child(3) mark:last-of-type,
+  .email-to-erp:has(label:nth-of-type(5) :checked) p:nth-child(4) mark:first-of-type,
+  .email-to-erp:has(label:nth-of-type(6) :checked) p:nth-child(4) mark:last-of-type {
+    background: var(--color-optimus);
+  }
+
+  fieldset {
+    margin: 0;
+    padding: clamp(0.75rem, 2vw, 1.75rem);
+    border: 0;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .field {
+    display: flex;
+    min-height: 3rem;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .name {
+    flex: 0 0 8.5rem;
+  }
+
+  .value {
+    flex: 1 1 12rem;
+  }
+
+  :checked + .field {
+    background: var(--color-optimus);
+    color: var(--color-black);
+  }
+
+  :focus-visible + .field {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+  }
+</style>

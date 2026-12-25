@@ -2,20 +2,23 @@ export const siteProfile = {
   name: "Duncan De Vlaminck",
   jobTitle: "Software Engineer",
   url: "https://duncandevlaminck.be/",
-  sameAs: ["https://www.linkedin.com/in/duncandv"],
+  email: "duncandv123@gmail.com",
+  linkedIn: "https://www.linkedin.com/in/duncandv",
   image: {
     src: "/og/portfolio-preview.png",
-    alt: "Duncan De Vlaminck software engineering portfolio preview",
+    alt: "I’m Duncan, a software engineer who ships with AI. Portrait of Duncan De Vlaminck on an orange background.",
     width: 1200,
     height: 630,
   },
   knowsAbout: [
     "ERP systems",
-    "FileMaker platforms",
+    "FileMaker",
     "Web interfaces",
-    "Mobile delivery",
+    "React Native",
     "APIs and data",
-    "AI workflows",
+    "AI automation",
     "Agentic coding",
   ],
 } as const;
+
+export const emailHref = `mailto:${siteProfile.email}`;

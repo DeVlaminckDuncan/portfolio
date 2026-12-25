@@ -3,15 +3,15 @@
 Personal software engineering portfolio built with Astro and TypeScript.
 
 This repository contains the static-first foundation for Duncan De Vlaminck's
-software engineering portfolio. The site includes Home, About, Projects,
-project detail, and Contact pages, with structured project content, SEO
+software engineering portfolio. The site includes Home, Work, project, About and
+Contact pages, two interactive planning demos, SEO
 metadata, structured data, accessibility checks, cross-browser smoke tests, and
 Cloudflare Pages deployment documentation.
 
 ## Tech Stack
 
 - **Astro 6** provides the static site framework and file-based routing from
-  `src/pages/`, plus content collections for project entries.
+  `src/pages/`.
 - **TypeScript** uses Astro's strict configuration so components and content can
   grow with type checking from the start.
 - **Bun 1.3.9** is the package manager and script runner for local development
@@ -45,8 +45,10 @@ URL in the terminal after `bun run dev` starts.
 /
 ├── public/
 ├── src/
+│   ├── assets/
 │   ├── components/
-│   ├── content/
+│   ├── data/
+│   ├── demos/
 │   ├── layouts/
 │   ├── pages/
 │   └── styles/
@@ -57,7 +59,9 @@ URL in the terminal after `bun run dev` starts.
 
 Astro exposes routes from `src/pages/`. Shared page shells belong in
 `src/layouts/`, reusable UI belongs in `src/components/`, global styles belong
-in `src/styles/`, and structured project content lives in `src/content/`.
+in `src/styles/`, and the planning demos live in `src/demos/planning/`. Each project
+has its own page in `src/pages/projects/`, with its metadata in
+`src/data/projects.ts`.
 
 ## Development Commands
 

@@ -1,86 +1,46 @@
 ---
 interface Props {
   href: string;
-  variant?: 'primary' | 'secondary';
-  target?: string;
-  rel?: string;
-  download?: string | boolean;
-  ariaLabel?: string;
-  class?: string;
+  variant?: 'dark' | 'light' | 'mv-events';
+  download?: string;
 }
 
-const {
-  href,
-  variant = 'primary',
-  target,
-  rel,
-  download,
-  ariaLabel,
-  class: className,
-  ...rest
-} = Astro.props as Props;
-
-const safeRel =
-  target === '_blank'
-    ? [...new Set([...(rel?.split(/\s+/) ?? []), 'noopener', 'noreferrer'])]
-        .filter(Boolean)
-        .join(' ')
-    : rel;
-
-const isExternal = target === '_blank';
+const { href, variant = 'dark', download } = Astro.props;
 ---
 
-<a
-  class:list={['button', `button--${variant}`, className]}
-  href={href}
-  target={target}
-  rel={safeRel}
-  download={download}
-  aria-label={ariaLabel}
-  {...rest}
->
-  <slot />
-  {isExternal && <span class="sr-only"> (opens in new tab)</span>}
+<a class:list={['button', `button--${variant}`]} href={href} download={download}>
+  <span><slot /></span>
 </a>
 
 <style>
   .button {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 3.25rem;
     align-items: center;
-    justify-content: center;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-snug);
-    padding: var(--space-3) var(--space-5);
-    text-align: center;
+    padding-inline: 1.625rem;
+    font-weight: 600;
     text-decoration: none;
-    transition:
-      background-color 160ms ease,
-      border-color 160ms ease,
-      color 160ms ease;
   }
 
-  .button--primary {
-    background: var(--color-accent);
-    color: var(--color-accent-foreground);
+  .button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
-  .button--primary:hover {
-    background: var(--color-text);
-    color: var(--color-accent-foreground);
+  .button--dark {
+    background: var(--color-black);
+    color: var(--color-white);
   }
 
-  .button--secondary {
-    border-color: var(--color-border);
-    background: var(--color-surface);
-    color: var(--color-accent);
+  .button--light {
+    background: var(--color-white);
+    color: var(--color-black);
   }
 
-  .button--secondary:hover {
-    border-color: var(--color-accent);
-    color: var(--color-text);
+  .button--mv-events {
+    border-radius: 8px;
+    background: var(--color-mv-yellow);
+    color: var(--color-mv-charcoal);
+    font-weight: 700;
   }
 </style>

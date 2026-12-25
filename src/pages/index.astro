@@ -1,121 +1,228 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../assets/duncan-de-vlaminck.jpg';
+import cardsScreen from '../assets/mv-events-cards.png';
+import productsScreen from '../assets/mv-events-products.png';
 import Button from '../components/Button.astro';
-import Section from '../components/Section.astro';
+import DetailList from '../components/DetailList.astro';
+import OptimusGo from '../components/OptimusGo.astro';
+import OptimusHome from '../components/OptimusHome.astro';
+import Phone from '../components/Phone.astro';
+import Timeline from '../components/Timeline.astro';
 import { cvFileName, cvHref } from '../data/cv';
+import { mvEvents, optimus, projectPath, storeLinks } from '../data/projects';
+import PlanningDemos from '../demos/planning/PlanningDemos.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { createJsonLdGraph, createPersonJsonLd } from '../utils/structuredData';
-
-const focusAreas = [
-  {
-    title: 'ERP systems',
-    description:
-      'ERP modules, integrations, planning flows, and process-heavy business tooling for service and project-based organizations.',
-  },
-  {
-    title: 'FileMaker platforms',
-    description:
-      'Maintainable FileMaker apps with scripts, data models, web viewers, and HTML/CSS/JavaScript interfaces.',
-  },
-  {
-    title: 'AI workflows',
-    description:
-      'OpenAI-powered workflows for email classification, invoice and order confirmation processing, and structured data extraction.',
-  },
-  {
-    title: 'Agentic coding',
-    description:
-      'Development workflows using ChatGPT, Codex, and OpenCode for structured project setup, implementation, review, and verification.',
-  },
-];
 
 const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro.url)]);
 ---
 
 <BaseLayout
-  title="Duncan De Vlaminck | Software Engineering Portfolio"
-  description="Software engineering portfolio focused on ERP systems, FileMaker platforms, web interfaces, AI workflows, and agentic coding."
+  title="Duncan De Vlaminck | Software Engineer"
+  description="Software engineer in Belgium who builds ERP, web and mobile software, and ships with AI. Try the planning demos and see the work."
   structuredData={structuredData}
 >
-  <Section
-    heading="Duncan De Vlaminck"
-    headingLevel={1}
-    description="Software engineer building ERP systems, FileMaker platforms, web interfaces, AI workflows, and agentic coding processes."
-    class="hero"
-  >
-    <p class="hero__pitch">
-      I build business software across ERP systems, FileMaker platforms, and web
-      interfaces, with a current focus on practical AI workflows and agentic
-      coding processes that improve delivery and developer productivity.
-    </p>
-
-    <div class="hero__actions">
-      <Button href="/projects/" data-astro-prefetch="viewport">View projects</Button>
-      <Button href={cvHref} variant="secondary" download={cvFileName}>
-        Download CV
-      </Button>
+  <section class="hero" data-tone="orange">
+    <div class="wrap hero__inner">
+      <div class="hero__text">
+        <h1 class="h1">I’m Duncan, a software engineer who ships with AI.</h1>
+        <p class="lead">
+          About five years of building ERP, web and mobile software. Right now I build planning
+          tools and AI automation for Optimus, the ERP platform by Team Solutions.
+        </p>
+        <div class="actions">
+          <Button href="#work">See my work</Button>
+          <Button href={cvHref} variant="light" download={cvFileName}>Download CV</Button>
+        </div>
+      </div>
+      <div class="hero__portrait">
+        <Image
+          src={portrait}
+          alt="Portrait of Duncan De Vlaminck"
+          widths={[360, 540, 720, 1024]}
+          sizes="(max-width: 60rem) 92vw, 540px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <Section
-    heading="Focus areas"
-    description="Balanced engineering work across business systems, durable application platforms, and modern delivery workflows."
-  >
-    <div class="focus-grid">
-      {
-        focusAreas.map((area) => (
-          <article class="focus-card">
-            <h3>{area.title}</h3>
-            <p>{area.description}</p>
-          </article>
-        ))
-      }
+  <Timeline />
+
+  <section id="work" data-tone="black">
+    <div class="wrap section">
+      <OptimusHome>
+        <h2 class="h2">Optimus, the ERP I work on</h2>
+        <p class="text after-heading">
+          Service and project companies run their whole business in it, from the first quotation to
+          the last invoice. At Team Solutions I build new features and rebuild old FileMaker screens
+          with JavaScript. I’m also helping move our customers’ applications from our own Belgian
+          infrastructure to Azure.
+        </p>
+        <a class="link" href={projectPath(optimus)} data-astro-prefetch>
+          Read more about my work on Optimus
+        </a>
+      </OptimusHome>
     </div>
-  </Section>
+  </section>
+
+  <section class="section" id="planning" data-tone="grey">
+    <div class="wrap planning-intro">
+      <h2 class="h2">New planning screens for Optimus</h2>
+      <p class="text after-heading">
+        I designed and built these to replace the old FileMaker screens. Both demos below are small
+        versions made for this site, with made-up projects and people. Drag things around, or tap a
+        job and then tap where it should go. On a phone, scroll the tables sideways.
+      </p>
+    </div>
+    <PlanningDemos />
+
+    <div class="wrap section tools">
+      <h3 class="h3">AI and internal tools at Team Solutions</h3>
+      <DetailList
+        headingLevel={4}
+        items={[
+          {
+            title: 'Documents to ERP data',
+            text: 'Incoming emails are classified. Invoices and order confirmations become structured ERP data, using the OpenAI API and JSON schemas.',
+          },
+          {
+            title: 'FileMaker analyzer',
+            text: 'An internal web tool that compares FileMaker applications, with an MCP server. Built with Go, Next.js and PostgreSQL.',
+          },
+          {
+            title: 'Optimus On-Call',
+            text: 'An internal Grok bot I set up for first- and second-line support.',
+          },
+        ]}
+      />
+    </div>
+    <OptimusGo />
+  </section>
+
+  <section class="wrap mv-events">
+    <div class="mv-events__screens">
+      <Phone src={cardsScreen} alt="Savings card with points in the M&V Events app" />
+      <Phone src={productsScreen} alt="Rewards shop in the M&V Events app" />
+    </div>
+    <div class="mv-events__text">
+      <h2 class="h2">M&amp;V Events, in both app stores</h2>
+      <p class="text after-heading">
+        Families collect points by scanning QR codes at activities, then swap them for rewards. I
+        build the app in React Native and TypeScript, and keep it running on Google Play and the App
+        Store.
+      </p>
+      <div class="actions">
+        <Button href={storeLinks.mvEventsGooglePlay} variant="mv-events">Google Play</Button>
+        <Button href={storeLinks.mvEventsAppStore} variant="mv-events">App Store</Button>
+        <a class="link" href="https://mv-events.be/">mv-events.be</a>
+      </div>
+      <a class="link" href={projectPath(mvEvents)} data-astro-prefetch>Read more about the app</a>
+    </div>
+  </section>
+
+  <section data-tone="orange">
+    <div class="wrap section split">
+      <h2 class="h2">I plan and review. Agents type.</h2>
+      <p class="lead">
+        Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents
+        build it, mostly in Claude Code. I read the result, test it, and send it back until it’s
+        right.
+      </p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .hero__pitch {
-    margin-block-end: var(--space-6);
-    color: var(--color-text);
-    font-size: var(--font-size-lg);
-    line-height: var(--line-height-relaxed);
+  .hero {
+    overflow: hidden;
   }
 
-  .hero__actions {
+  .hero__inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-4);
+    align-items: flex-end;
+    gap: 0 1.5rem;
   }
 
-  .focus-grid {
+  .hero__text {
+    position: relative;
+    z-index: 1;
+    min-width: min(100%, 18.75rem);
+    flex: 5 1 32.5rem;
+    padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(1.75rem, 4vw, 3.75rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.625rem, 6.1vw, 5.5rem);
+  }
+
+  .hero .lead {
+    max-width: 33.75rem;
+    margin-block: 1.625rem;
+    line-height: 1.45;
+  }
+
+  .hero__portrait {
+    min-width: min(100%, 18.75rem);
+    flex: 4 1 21.25rem;
+  }
+
+  /* The photo has a white background. Multiply turns that white into the orange behind it. */
+  .hero__portrait img {
+    width: 108%;
+    max-width: none;
+    margin-left: -4%;
+    aspect-ratio: 1 / 0.98;
+    mix-blend-mode: multiply;
+    object-fit: cover;
+    object-position: bottom;
+  }
+
+  .after-heading {
+    margin-block: 1.5rem;
+  }
+
+  .planning-intro {
+    padding-bottom: clamp(1rem, 3vw, 3rem);
+  }
+
+  .tools .h3 {
+    margin-bottom: 2rem;
+  }
+
+  .mv-events {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    /* The rows run upwards here, so start is the bottom edge. */
+    align-items: flex-start;
+    gap: 2.5rem 4.5rem;
+    padding-top: var(--section-space);
+  }
+
+  .mv-events__screens {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-4);
+    min-width: min(100%, 18.75rem);
+    max-height: 33.75rem;
+    flex: 1 1 28.75rem;
+    overflow: hidden;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .focus-card {
-    display: grid;
-    align-content: start;
-    gap: var(--space-3);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    padding: var(--space-6);
+  .mv-events__screens > :global(:first-child) {
+    margin-top: 3.75rem;
   }
 
-  .focus-card h3 {
-    margin: 0;
-    font-size: var(--font-size-xl);
+  .mv-events__text {
+    align-self: center;
+    flex: 1 1 23.75rem;
+    padding-bottom: clamp(2.5rem, 6vw, 6rem);
   }
 
-  .focus-card p {
-    margin: 0;
-  }
-
-  @media (max-width: 48rem) {
-    .focus-grid {
-      grid-template-columns: 1fr;
-    }
+  .mv-events__text > .link {
+    margin-top: 0.875rem;
   }
 </style>
