@@ -269,7 +269,104 @@ test.describe("Optimus screens", () => {
   });
 });
 
+test.describe("planning demos on a phone", () => {
+  test.use({ viewport: { width: 390, height: 664 } });
+
+  test("both start at the first day with jobs and keep the message in view", async ({ page }) => {
+    await page.goto("/");
+    for (const [id, job] of [
+      ["project-planning", "c2"],
+      ["job-planning", "j2"],
+    ] as const) {
+      const root = demo(page, id);
+      await root.locator("[data-filter]").scrollIntoViewIfNeeded();
+      await expect(root.locator(".plan-day.is-today")).toBeInViewport({ ratio: 0.9 });
+      await root.locator(`[data-job="${job}"]`).click();
+      await expect(root.locator("[data-note]")).toHaveText("Selected. Now pick a day in the grid.");
+      await expect(root.locator("[data-note]")).toBeInViewport({ ratio: 1 });
+    }
+  });
+});
+
+test.describe("dragging with a finger", () => {
+  test.beforeEach(async ({ page, browserName, isMobile }) => {
+    test.skip(browserName !== "chromium" || !isMobile, "Only Chromium can send real touches.");
+    await page.goto("/");
+    await demo(page, "project-planning").locator("[data-filter]").scrollIntoViewIfNeeded();
+  });
+
+  const touch = async (page: Page) => {
+    const session = await page.context().newCDPSession(page);
+    return (type: "touchStart" | "touchMove" | "touchEnd", x = 0, y = 0) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+  };
+  const middle = async (page: Page, selector: string) => {
+    const box = await page.locator(selector).boundingBox();
+    if (!box) throw new Error(`${selector} is not on the page.`);
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  test("holding a job and moving it to another day drags it", async ({ page }) => {
+    const send = await touch(page);
+    const from = await middle(page, '[data-job="c2"]');
+    const to = await middle(page, '[data-cell="1:2"]');
+    const pageScroll = await page.evaluate(() => window.scrollY);
+
+    await send("touchStart", from.x, from.y);
+    await expect(page.locator(".plan-ghost")).toBeVisible();
+    await send("touchMove", from.x, from.y + 20);
+    await send("touchMove", to.x, to.y);
+    await send("touchEnd");
+
+    await expect(page.locator('[data-cell="1:2"] [data-job="c2"]')).toBeVisible();
+    await expect(page.locator(".plan-ghost, .is-selected")).toHaveCount(0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
+  });
+
+  test("holding a job at the edge scrolls to the next days", async ({ page }) => {
+    const send = await touch(page);
+    const grid = demo(page, "project-planning").locator("[data-grid]");
+    const from = await middle(page, '[data-job="c2"]');
+    const before = await grid.evaluate((element) => element.scrollLeft);
+
+    await send("touchStart", from.x, from.y);
+    await expect(page.locator(".plan-ghost")).toBeVisible();
+    await send("touchMove", from.x + 20, from.y);
+    await send("touchMove", 370, from.y);
+    await expect
+      .poll(() => grid.evaluate((element) => element.scrollLeft))
+      .toBeGreaterThan(before + 100);
+    await send("touchEnd");
+    await expect(page.locator(".plan-ghost")).toHaveCount(0);
+  });
+
+  test("a swipe that starts on a job scrolls and leaves the job", async ({ page }) => {
+    const send = await touch(page);
+    const from = await middle(page, '[data-job="c2"]');
+    const before = await page.evaluate(() => window.scrollY);
+
+    await send("touchStart", from.x, from.y);
+    for (let step = 1; step <= 6; step++) await send("touchMove", from.x, from.y - step * 25);
+    await send("touchEnd");
+
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before + 50);
+    await expect(page.locator('[data-cell="1:3"] [data-job="c2"]')).toHaveCount(1);
+    await expect(page.locator(".plan-ghost, .is-selected")).toHaveCount(0);
+  });
+});
+
 test.describe("project planning demo", () => {
+  test("holding a job does not select its text", async ({ page }) => {
+    const job = page.locator('[data-job="c2"]');
+    const selection = await job.evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("-webkit-user-select"),
+    );
+    expect(selection).toBe("none");
+  });
+
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
   });

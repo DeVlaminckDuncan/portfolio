@@ -56,16 +56,16 @@ export const en = {
     seoDescription:
       "Software engineer in Belgium who builds ERP, web and mobile software, and ships with AI. Try the planning demos and see the work.",
     title: "I’m Duncan, a software engineer who ships with AI.",
-    lead: "About five years of building ERP, web and mobile software. Right now I build planning tools and AI automation for Optimus, the ERP platform by Team Solutions.",
+    lead: "About five years of building ERP, web and mobile software. Right now I build planning tools and AI automation for Optimus, the ERP platform by Team Solutions, which has around 1,000 users.",
     seeWork: "See my work",
     optimus: {
       title: "Optimus, the ERP I work on",
-      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
+      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. Around 20 customers use it, with about 1,000 users between them. Many of those are technicians on the mobile apps. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
       link: "Read more about my work on Optimus",
     },
     planning: {
       title: "New planning screens for Optimus",
-      text: "I designed and built these to replace the old FileMaker screens. Both demos below are small versions made for this site, with made-up projects and people. Drag things around, or tap a job and then tap where it should go. On a phone, scroll the tables sideways.",
+      text: "I designed and built these to replace the old FileMaker screens. Both demos below are small versions made for this site, with made-up projects and people. Drag things around, or tap a job and then tap where it should go. On a phone, hold a job for a moment before you drag it, and swipe to scroll the tables.",
     },
     tools: {
       title: "AI and internal tools at Team Solutions",
@@ -92,6 +92,7 @@ export const en = {
     agents: {
       title: "I plan and review. Agents type.",
       text: "Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents build it, mostly in Claude Code. I read the result, test it, and send it back until it’s right.",
+      link: "What AI agents taught me",
     },
   },
 
@@ -119,7 +120,7 @@ export const en = {
   optimusGo: {
     intro: {
       before:
-        "Three phone apps that go with Optimus. My part in them was small, but they show how far the platform reaches. All three are on ",
+        "Three phone apps that go with Optimus. I worked on their development for a few months in 2023, and got several customers’ Optimus applications ready for them. All three are on ",
       link: "Google Play",
       after: ", and Go Field is in the App Store too.",
     },
@@ -193,6 +194,15 @@ export const en = {
         text: "OpenAI API, JSON schemas, Claude Code, Claude Design, Cursor, Codex, OpenCode",
       },
     },
+    aiTitle: "What AI agents taught me",
+    ai: {
+      checking:
+        "The first models I coded with could be wrong and sound completely sure. Careful prompts helped a little. I learned to check what they told me before I used it.",
+      planning:
+        "Later I often had three or more agents running at once, each on its own GitHub issue. That showed me how much the result depends on the plan, the review and the tests.",
+      focus:
+        "Now I mostly work on one issue at a time, or two or three when they’re small. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
+    },
     valuesTitle: "What I care about",
     values: {
       people: "I want to know how people do their work before I change the screen they do it on.",
@@ -220,7 +230,7 @@ export const en = {
     title: "ERP by day, apps in both stores.",
     optimus: {
       when: "Team Solutions, Ternat. 2023 to now",
-      text: "New planning screens, AI that reads invoices and order confirmations, new FileMaker features, a customer rollout and the move to Azure.",
+      text: "New planning screens, AI that reads invoices and order confirmations, new FileMaker features, setups for new customers and the move to Azure.",
       link: "See my work on Optimus",
     },
     mvEvents: {
@@ -249,6 +259,8 @@ export const en = {
     when: "2023 to now",
     builtWith: "FileMaker, JavaScript, HTML and CSS, OpenAI API, SQL, Azure",
     tasksTitle: "What I do on it",
+    tasksText:
+      "Optimus is the work of a whole team. I’ve worked in nearly every part of it and know almost all of its modules well. I know Operations best: projects, helpdesk, maintenance, jobs, time registration and the planning around them.",
     tasks: {
       planning: {
         title: "Planning screens",
@@ -259,8 +271,8 @@ export const en = {
         text: "I keep the FileMaker side moving too: new features, improvements and bug fixes across the platform.",
       },
       customer: {
-        title: "A new customer live",
-        text: "I rolled Optimus out for a new customer: setup, data import, Peppol e-invoicing, quotations and print layouts.",
+        title: "Setting up new customers",
+        text: "I’ve worked on the Optimus setup of several customers. I mostly do the initial setup of the server, the application and what goes with them. When asked, I also import data or customise the application. I’ve set up Peppol e-invoicing for many of our customers.",
       },
       azure: {
         title: "The move to Azure",
@@ -394,7 +406,7 @@ export const en = {
     projects: {
       title: "Project planning",
       windowTitle: "Project planning",
-      hint: "Try dragging a yellow job to another day.",
+      hint: "Drag a yellow job to another day, or tap it and then tap a day.",
       text: "One row per project, with the hours for each skill: budgeted (B), realised (R), planned (OP) and still to plan (OTP). Move a job to another day, or drag a skill onto a day to plan a new one, and the numbers follow.",
       filter: "Filter projects",
       placeholder: "Try: clinic",
@@ -402,7 +414,7 @@ export const en = {
     jobs: {
       title: "Job planning",
       windowTitle: "Project job planning",
-      hint: "Try giving an unassigned job to a technician.",
+      hint: "Drag an unassigned job to a technician, or tap it and then tap a day.",
       text: "The same week for each technician. The bar shows how full a day is: green below 6 hours, yellow up to 8, red above that.",
       pill: "Show on each job",
       start: "Start",

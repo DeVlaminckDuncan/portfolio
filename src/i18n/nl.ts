@@ -58,17 +58,17 @@ export const nl: Copy = {
     seoDescription:
       "Software engineer in België die ERP-, web- en mobiele software bouwt met AI. Probeer de planningsdemo’s en bekijk het werk.",
     title: "Ik ben Duncan, een software engineer die bouwt met AI.",
-    lead: "Ik bouw al ongeveer vijf jaar ERP-, web- en mobiele software. Op dit moment maak ik planningstools en AI-automatisering voor Optimus, het ERP-platform van Team Solutions.",
+    lead: "Ik bouw al ongeveer vijf jaar ERP-, web- en mobiele software. Op dit moment maak ik planningstools en AI-automatisering voor Optimus, het ERP-platform van Team Solutions, met ongeveer 1.000 gebruikers.",
     seeWork: "Bekijk mijn werk",
     optimus: {
       title: "Optimus, het ERP waaraan ik werk",
-      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
+      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Een twintigtal klanten werkt ermee, samen goed voor ongeveer 1.000 gebruikers. Veel van hen zijn techniekers die de mobiele apps gebruiken. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
       link: "Lees meer over mijn werk aan Optimus",
     },
     planning: {
       // The soft hyphen lets the long word break on a phone.
       title: "Nieuwe plannings\u00adschermen voor Optimus",
-      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wil, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon scrol je zijwaarts door de tabellen.",
+      text: "Ik heb deze schermen ontworpen en gebouwd om de oude FileMaker-schermen te vervangen. De twee demo’s hieronder zijn kleine versies voor deze site, met verzonnen projecten en mensen. Versleep wat je wil, of tik op een job en daarna op de plaats waar die moet komen. Op een telefoon hou je een job even vast voor je ze versleept, en veeg je om door de tabellen te scrollen.",
     },
     tools: {
       title: "AI en interne tools bij Team Solutions",
@@ -95,6 +95,7 @@ export const nl: Copy = {
     agents: {
       title: "Ik plan en controleer. Agents typen.",
       text: "Elke wijziging begint met een geschreven plan en duidelijke regels in AGENTS.md. Agents met skills voeren ze uit, meestal in Claude Code. Ik lees het resultaat na, test het en stuur het terug tot het goed is.",
+      link: "Wat AI-agents me geleerd hebben",
     },
   },
 
@@ -122,7 +123,7 @@ export const nl: Copy = {
   optimusGo: {
     intro: {
       before:
-        "Drie telefoonapps die bij Optimus horen. Mijn aandeel erin was klein, maar ze tonen hoe ver het platform reikt. Ze staan alle drie op ",
+        "Drie telefoonapps die bij Optimus horen. In 2023 heb ik er enkele maanden aan meegebouwd, en ik heb de Optimus-applicaties van verschillende klanten ervoor klaargemaakt. Ze staan alle drie op ",
       link: "Google Play",
       after: ", en Go Field staat ook in de App Store.",
     },
@@ -196,6 +197,15 @@ export const nl: Copy = {
         text: "OpenAI API, JSON-schema’s, Claude Code, Claude Design, Cursor, Codex, OpenCode",
       },
     },
+    aiTitle: "Wat AI-agents me geleerd hebben",
+    ai: {
+      checking:
+        "De eerste modellen waarmee ik programmeerde, konden fout zijn en toch heel zeker klinken. Zorgvuldige prompts hielpen een beetje. Ik leerde om na te kijken wat ze zeiden voor ik het gebruikte.",
+      planning:
+        "Later had ik vaak drie of meer agents tegelijk aan het werk, elk aan een eigen GitHub-issue. Toen zag ik hoe hard het resultaat afhangt van het plan, de review en de tests.",
+      focus:
+        "Nu werk ik meestal aan één issue tegelijk, of aan twee of drie als ze klein zijn. Ik maak een plan, laat een agent het uitvoeren, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
+    },
     valuesTitle: "Wat ik belangrijk vind",
     values: {
       people:
@@ -224,7 +234,7 @@ export const nl: Copy = {
     title: "Overdag ERP, en apps in beide stores.",
     optimus: {
       when: "Team Solutions, Ternat. 2023 tot nu",
-      text: "Nieuwe planningsschermen, AI die facturen en orderbevestigingen leest, nieuwe FileMaker-functies, een uitrol bij een klant en de overstap naar Azure.",
+      text: "Nieuwe planningsschermen, AI die facturen en orderbevestigingen leest, nieuwe FileMaker-functies, de opstart van nieuwe klanten en de overstap naar Azure.",
       link: "Bekijk mijn werk aan Optimus",
     },
     mvEvents: {
@@ -253,6 +263,8 @@ export const nl: Copy = {
     when: "2023 tot nu",
     builtWith: "FileMaker, JavaScript, HTML en CSS, OpenAI API, SQL, Azure",
     tasksTitle: "Wat ik eraan doe",
+    tasksText:
+      "Optimus is het werk van een heel team. Ik heb in bijna elk onderdeel gewerkt en ken bijna alle modules goed. Operations ken ik het best: projecten, helpdesk, onderhoud, jobs, tijdsregistratie en de planning errond.",
     tasks: {
       planning: {
         title: "Planningsschermen",
@@ -263,8 +275,8 @@ export const nl: Copy = {
         text: "Ik werk ook verder aan de FileMaker-kant: nieuwe functies, verbeteringen en bugfixes in het hele platform.",
       },
       customer: {
-        title: "Een nieuwe klant live",
-        text: "Ik heb Optimus uitgerold bij een nieuwe klant: configuratie, data-import, e-facturatie via Peppol, offertes en afdruklay-outs.",
+        title: "Nieuwe klanten opstarten",
+        text: "Ik heb bij verschillende klanten meegewerkt aan de opstart van Optimus. Meestal zorg ik voor de eerste installatie van de server, de applicatie en wat erbij hoort. Als het gevraagd wordt, importeer ik ook data of pas ik de applicatie aan. Voor veel van onze klanten heb ik e-facturatie via Peppol opgezet.",
       },
       azure: {
         title: "De overstap naar Azure",
@@ -396,7 +408,7 @@ export const nl: Copy = {
     projects: {
       title: "Projectplanning",
       windowTitle: "Projectplanning",
-      hint: "Sleep eens een gele job naar een andere dag.",
+      hint: "Sleep een gele job naar een andere dag, of tik erop en tik daarna op een dag.",
       text: "Eén rij per project, met de uren per kwalificatie: gebudgetteerd (B), gerealiseerd (R), open gepland (OGP) en nog te plannen (OTP). Verplaats een job naar een andere dag, of sleep een kwalificatie naar een dag om een nieuwe job te plannen, en de cijfers volgen.",
       filter: "Filter projecten",
       placeholder: "Probeer: kliniek",
@@ -404,7 +416,7 @@ export const nl: Copy = {
     jobs: {
       title: "Jobplanning",
       windowTitle: "Projectjobplanning",
-      hint: "Geef eens een niet-toegewezen job aan een technieker.",
+      hint: "Sleep een niet-toegewezen job naar een technieker, of tik erop en tik daarna op een dag.",
       text: "Dezelfde week per technieker. De balk toont hoe vol een dag zit: groen onder 6 uur, geel tot en met 8, rood daarboven.",
       pill: "Tonen op elke job",
       start: "Start",

@@ -61,16 +61,16 @@ export const fr: Copy = {
     seoDescription:
       "Software engineer en Belgique\u00a0: logiciels ERP, web et mobiles, développés avec l’IA. Essayez les démos de planning et découvrez les projets.",
     title: "Je suis Duncan, software engineer, et je développe avec l’IA.",
-    lead: "Je développe des logiciels ERP, web et mobiles depuis environ cinq ans. En ce moment, je crée des outils de planning et des automatisations par IA pour Optimus, la plateforme ERP de Team Solutions.",
+    lead: "Je développe des logiciels ERP, web et mobiles depuis environ cinq ans. En ce moment, je crée des outils de planning et des automatisations par IA pour Optimus, la plateforme ERP de Team Solutions, qui compte environ 1\u00a0000 utilisateurs.",
     seeWork: "Voir mes projets",
     optimus: {
       title: "Optimus, l’ERP sur lequel je travaille",
-      text: "Des entreprises de services et de projets y gèrent toute leur activité, du premier devis à la dernière facture. Chez Team Solutions, je développe de nouvelles fonctionnalités et je refais d’anciens écrans FileMaker en JavaScript. Je participe aussi à la migration des applications de nos clients de notre propre infrastructure belge vers Azure.",
+      text: "Des entreprises de services et de projets y gèrent toute leur activité, du premier devis à la dernière facture. Une vingtaine de clients l’utilisent, soit environ 1\u00a0000 utilisateurs, dont beaucoup de techniciens sur les applications mobiles. Chez Team Solutions, je développe de nouvelles fonctionnalités et je refais d’anciens écrans FileMaker en JavaScript. Je participe aussi à la migration des applications de nos clients de notre propre infrastructure belge vers Azure.",
       link: "En savoir plus sur mon travail sur Optimus",
     },
     planning: {
       title: "De nouveaux écrans de planning pour Optimus",
-      text: "J’ai conçu et développé ces écrans pour remplacer les anciens écrans FileMaker. Les deux démos ci-dessous sont de petites versions faites pour ce site, avec des projets et des personnes fictifs. Faites glisser les éléments, ou touchez un job puis l’endroit où la placer. Sur un téléphone, faites défiler les tableaux horizontalement.",
+      text: "J’ai conçu et développé ces écrans pour remplacer les anciens écrans FileMaker. Les deux démos ci-dessous sont de petites versions faites pour ce site, avec des projets et des personnes fictifs. Faites glisser les éléments, ou touchez un job puis l’endroit où le placer. Sur un téléphone, maintenez le doigt sur un job avant de le faire glisser, et balayez pour faire défiler les tableaux.",
     },
     tools: {
       title: "IA et outils internes chez Team Solutions",
@@ -97,6 +97,7 @@ export const fr: Copy = {
     agents: {
       title: "Je planifie et je relis. Les agents tapent.",
       text: "Chaque modification commence par un plan écrit et des règles claires dans AGENTS.md. Des agents équipés de skills la réalisent, le plus souvent dans Claude Code. Je lis le résultat, je le teste et je le renvoie jusqu’à ce qu’il soit bon.",
+      link: "Ce que les agents IA m’ont appris",
     },
   },
 
@@ -124,7 +125,7 @@ export const fr: Copy = {
   optimusGo: {
     intro: {
       before:
-        "Trois applications mobiles qui complètent Optimus. Ma contribution était limitée, mais elles montrent jusqu’où va la plateforme. Toutes les trois sont sur ",
+        "Trois applications mobiles qui complètent Optimus. J’ai participé à leur développement pendant quelques mois en 2023, et j’ai préparé les applications Optimus de plusieurs clients à leur utilisation. Toutes les trois sont sur ",
       link: "Google Play",
       after: ", et Go Field est aussi dans l’App Store.",
     },
@@ -198,6 +199,15 @@ export const fr: Copy = {
         text: "API OpenAI, schémas JSON, Claude Code, Claude Design, Cursor, Codex, OpenCode",
       },
     },
+    aiTitle: "Ce que les agents IA m’ont appris",
+    ai: {
+      checking:
+        "Les premiers modèles avec lesquels j’ai programmé pouvaient se tromper tout en paraissant sûrs d’eux. Des prompts soignés aidaient un peu. J’ai appris à vérifier ce qu’ils disaient avant de m’en servir.",
+      planning:
+        "Plus tard, j’avais souvent trois agents ou plus en parallèle, chacun sur sa propre issue GitHub. J’ai alors vu à quel point le résultat dépend du plan, de la relecture et des tests.",
+      focus:
+        "Aujourd’hui, je travaille le plus souvent sur une seule issue à la fois, ou sur deux ou trois si elles sont petites. Je fais un plan, je laisse un agent le réaliser, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
+    },
     valuesTitle: "Ce qui compte pour moi",
     values: {
       people:
@@ -226,7 +236,7 @@ export const fr: Copy = {
     title: "L’ERP le jour, des apps dans les deux stores.",
     optimus: {
       when: "Team Solutions, Ternat. Depuis 2023",
-      text: "De nouveaux écrans de planning, une IA qui lit les factures et les confirmations de commande, de nouvelles fonctionnalités FileMaker, un déploiement chez un client et le passage à Azure.",
+      text: "De nouveaux écrans de planning, une IA qui lit les factures et les confirmations de commande, de nouvelles fonctionnalités FileMaker, la mise en place chez de nouveaux clients et le passage à Azure.",
       link: "Voir mon travail sur Optimus",
     },
     mvEvents: {
@@ -255,6 +265,8 @@ export const fr: Copy = {
     when: "Depuis 2023",
     builtWith: "FileMaker, JavaScript, HTML et CSS, API OpenAI, SQL, Azure",
     tasksTitle: "Ce que j’y fais",
+    tasksText:
+      "Optimus est le travail de toute une équipe. J’ai travaillé dans presque toutes ses parties et je connais bien presque tous ses modules. Celui que je connais le mieux est Operations\u00a0: projets, helpdesk, entretiens, jobs, enregistrement du temps et le planning qui les relie.",
     tasks: {
       planning: {
         title: "Écrans de planning",
@@ -265,8 +277,8 @@ export const fr: Copy = {
         text: "Je fais aussi avancer la partie FileMaker\u00a0: nouvelles fonctionnalités, améliorations et corrections de bugs dans toute la plateforme.",
       },
       customer: {
-        title: "Un nouveau client en production",
-        text: "J’ai déployé Optimus chez un nouveau client\u00a0: configuration, import de données, facturation électronique via Peppol, devis et mises en page d’impression.",
+        title: "La mise en place chez de nouveaux clients",
+        text: "J’ai participé à la mise en place d’Optimus chez plusieurs clients. Je m’occupe surtout de l’installation initiale du serveur, de l’application et de ce qui va avec. Sur demande, j’importe aussi des données ou j’adapte l’application. J’ai mis en place la facturation électronique via Peppol pour un grand nombre de nos clients.",
       },
       azure: {
         title: "Le passage à Azure",
@@ -398,7 +410,7 @@ export const fr: Copy = {
     projects: {
       title: "Planning des projets",
       windowTitle: "Planning des projets",
-      hint: "Essayez de faire glisser un job jaune vers un autre jour.",
+      hint: "Faites glisser un job jaune vers un autre jour, ou touchez-le puis touchez un jour.",
       text: "Une ligne par projet, avec les heures par qualification\u00a0: budgétées (B), réalisées (R), planifiées mais encore ouvertes (OP) et encore à planifier (OTP). Déplacez un job vers un autre jour, ou faites glisser une qualification sur un jour pour en planifier un nouveau, et les chiffres suivent.",
       filter: "Filtrer les projets",
       placeholder: "Ex.\u00a0: clinique",
@@ -406,7 +418,7 @@ export const fr: Copy = {
     jobs: {
       title: "Planning des jobs",
       windowTitle: "Planning des jobs",
-      hint: "Essayez de confier un job non attribué à un technicien.",
+      hint: "Faites glisser un job non attribué vers un technicien, ou touchez-le puis touchez un jour.",
       text: "La même semaine, par technicien. La barre montre à quel point une journée est remplie\u00a0: vert sous 6 heures, jaune jusqu’à 8, rouge au-delà.",
       pill: "Afficher sur chaque job",
       start: "Début",
