@@ -39,6 +39,13 @@ bun run dev
 The development server runs from the repository root. Astro prints the local
 URL in the terminal after `bun run dev` starts.
 
+Coding agents use the skills listed in `apm.yml`. To install them, get the
+[APM CLI](https://microsoft.github.io/apm/getting-started/installation/) and run:
+
+```sh
+apm install --frozen
+```
+
 ## Project Structure
 
 ```text
@@ -102,8 +109,7 @@ verification steps are documented in [`docs/deployment.md`](docs/deployment.md).
   deployment adapter. Cloudflare Web Analytics is available as a
   production-only build-time integration when the Pages environment provides its
   public token.
-- Documentation should stay useful for both humans and coding agents. If an
-  agent workflow document such as `AGENTS.md` is added later, link it from this
-  README.
+- Documentation should stay useful for both humans and coding agents. Rules for
+  coding agents are in [`AGENTS.md`](AGENTS.md).
 - Do not include private client, employer-sensitive, or non-public project
   details in this repository documentation.
