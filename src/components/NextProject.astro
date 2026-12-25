@@ -1,0 +1,38 @@
+---
+import { type Project, projectPath } from '../data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<nav data-tone="orange" aria-label="Next project">
+  <a class="wrap" href={projectPath(project)} data-astro-prefetch>
+    <span>Next project</span>
+    <strong class="h3">{project.title}</strong>
+  </a>
+</nav>
+
+<style>
+  a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    text-decoration: none;
+  }
+
+  strong {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover strong {
+    text-decoration-thickness: 7px;
+  }
+</style>

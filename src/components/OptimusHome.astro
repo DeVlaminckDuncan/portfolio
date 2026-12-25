@@ -1,0 +1,205 @@
+---
+/** Text beside the Optimus home screen, with a theme switch and a larger view. Use it once per page. */
+import { Image } from 'astro:assets';
+import blackTheme from '../assets/optimus-home-black.png';
+import blueTheme from '../assets/optimus-home-blue.png';
+
+interface Props {
+  theme?: 'black' | 'blue';
+}
+
+const { theme = 'black' } = Astro.props;
+const screens = [
+  { id: 'black', label: 'Black theme', src: blackTheme },
+  { id: 'blue', label: 'Blue theme', src: blueTheme },
+] as const;
+const alt = 'Optimus home screen with sales, operations, supply chain, HR, office and finance menus';
+---
+
+<div class="optimus-home">
+  <div class="text">
+    <slot />
+    <div class="controls">
+      <fieldset>
+        <legend class="sr-only">Optimus theme</legend>
+        {
+          screens.map(({ id, label }) => (
+            <label>
+              <input
+                class="sr-only"
+                type="radio"
+                name="optimus-theme"
+                value={id}
+                checked={id === theme}
+              />
+              <span>{label}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <button class="link" type="button" data-open-screens>View larger</button>
+    </div>
+  </div>
+  <button class="screen" type="button" aria-label="View the Optimus home screen larger" data-open-screens>
+    {
+      screens.map(({ id, label, src }) => (
+        <Image
+          class={`screen-${id}`}
+          src={src}
+          alt={`${alt}, ${label.toLowerCase()}`}
+          widths={[480, 720, 1065]}
+          sizes="(max-width: 64rem) 92vw, 680px"
+        />
+      ))
+    }
+  </button>
+
+  <dialog aria-label="Optimus home screen, larger" data-screens>
+    <form method="dialog"><button type="submit">Close</button></form>
+    {
+      screens.map(({ id, label, src }) => (
+        <Image class={`screen-${id}`} src={src} alt={`${alt}, ${label.toLowerCase()}`} />
+      ))
+    }
+  </dialog>
+</div>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-screens]');
+
+  for (const button of document.querySelectorAll('[data-open-screens]')) {
+    button.addEventListener('click', () => dialog?.showModal());
+  }
+
+  dialog?.addEventListener('click', () => dialog.close());
+</script>
+
+<style>
+  .optimus-home {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.5rem 4.5rem;
+  }
+
+  .text {
+    flex: 1 1 21rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 2rem;
+  }
+
+  fieldset {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  fieldset label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  fieldset label + label {
+    margin-left: -1px;
+  }
+
+  fieldset span {
+    display: flex;
+    min-height: 2.875rem;
+    align-items: center;
+    padding-inline: 1.25rem;
+    border: 1px solid var(--color-white);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  input:checked + span {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+
+  input[value='blue']:checked + span {
+    background: var(--color-optimus);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .link {
+    font-size: var(--text-small);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .screen {
+    min-width: min(100%, 18.75rem);
+    flex: 2 1 32.5rem;
+    cursor: zoom-in;
+  }
+
+  .screen img {
+    width: 100%;
+  }
+
+  dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0 0 1.5rem;
+    border: 0;
+    background: rgb(13 13 13 / 94%);
+    cursor: zoom-out;
+  }
+
+  dialog::backdrop {
+    background: none;
+  }
+
+  dialog .screen-black,
+  dialog .screen-blue {
+    width: 94vw;
+    min-width: 62.5rem;
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  dialog button {
+    position: sticky;
+    left: 0.75rem;
+    min-height: 2.875rem;
+    margin: 0.75rem;
+    padding-inline: 1.25rem;
+    background: var(--color-white);
+    color: var(--color-black);
+    font-weight: 600;
+  }
+
+  dialog form {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+  }
+
+  .optimus-home:has([value='black']:checked) .screen-blue,
+  .optimus-home:has([value='blue']:checked) .screen-black {
+    display: none;
+  }
+</style>

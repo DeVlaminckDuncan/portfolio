@@ -44,19 +44,16 @@ bun run test:cross-browser:ci
 
 ## Coverage
 
-The Playwright smoke suite verifies:
+The Playwright suite verifies, in every browser project:
 
-- homepage, About, projects list, contact, and all project detail pages
-  discovered from the projects list;
-- one visible `h1`, visible main content, and reachable primary navigation on
-  each page (desktop shows links inline; mobile opens the hamburger menu first);
-- no console errors, page errors, or horizontal layout overflow in each browser
-  project, including with the mobile menu open and closed;
-- primary navigation between Projects, About, and Contact, including the mobile
-  hamburger open/close and Escape-to-close flow;
-- project-card navigation to a detail page and the Back to projects link;
-- contact page email, LinkedIn, and CV link attributes;
-- the static CV PDF returns a successful PDF response.
+- each page has one visible `h1` and the main navigation, with no console errors,
+  broken images or horizontal overflow;
+- the main navigation and the links on the Work page;
+- the email, LinkedIn and CV links on the Contact page, and that it has no form;
+- the CV is served as a PDF;
+- the Optimus theme switch, larger view and extracted fields;
+- both planning demos: tapping, arrow keys, filters, locked jobs and warnings.
+  Dragging with a mouse is tested at desktop size only.
 
 ## Issue #23 Outcome
 

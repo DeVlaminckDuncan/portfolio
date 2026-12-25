@@ -1,369 +1,270 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-const staticRoutes = ["/", "/about/", "/projects/", "/contact/"] as const;
+const projectRoutes = [
+  "/projects/optimus-erp-platform/",
+  "/projects/m-v-events-mobile-app/",
+  "/projects/codifly-web-and-mobile-delivery/",
+] as const;
+const routes = ["/", "/projects/", ...projectRoutes, "/about/", "/contact/"] as const;
 const cvHref = "/cv/CV-Duncan-De-Vlaminck-EN.pdf";
-const themeStorageKey = "portfolio-theme";
 
-const attachClientErrorTracking = (page: Page) => {
-  const clientErrors: string[] = [];
+const mainNavigation = (page: Page) => page.getByRole("navigation", { name: "Main" });
+const demo = (page: Page, id: "project-planning" | "job-planning") =>
+  page.locator(`[data-demo="${id}"]`);
 
-  page.on("console", (message) => {
-    if (message.type() === "error") {
-      clientErrors.push(message.text());
-    }
-  });
+const dragTo = async (page: Page, from: string, to: string) => {
+  const source = page.locator(from);
+  await source.scrollIntoViewIfNeeded();
+  const start = await source.boundingBox();
+  const end = await page.locator(to).boundingBox();
+  if (!start || !end) throw new Error("Expected both ends of the drag to be on the page.");
 
-  page.on("pageerror", (error) => {
-    clientErrors.push(error.message);
-  });
-
-  return clientErrors;
+  await page.mouse.move(start.x + 12, start.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 30, start.y + 20);
+  await page.mouse.move(end.x + end.width / 2, end.y + end.height / 2, { steps: 4 });
+  await page.mouse.up();
 };
 
-const expectNoHorizontalOverflow = async (page: Page, path: string) => {
-  const hasHorizontalOverflow = await page.evaluate(() => {
-    const documentWidth = document.documentElement.scrollWidth;
-    const viewportWidth = document.documentElement.clientWidth;
-    const bodyWidth = document.body.scrollWidth;
+test.describe("page health", () => {
+  for (const route of routes) {
+    test(`${route} renders without errors, broken images or horizontal overflow`, async ({
+      page,
+    }) => {
+      const errors: string[] = [];
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      page.on("pageerror", (error) => errors.push(error.message));
 
-    return documentWidth > viewportWidth + 1 || bodyWidth > viewportWidth + 1;
-  });
+      await page.goto(route);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1")).toBeVisible();
+      await expect(mainNavigation(page)).toBeVisible();
 
-  expect(hasHorizontalOverflow, `${path} should not overflow horizontally`).toBe(false);
-};
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `${route} should not overflow horizontally`).toBeLessThanOrEqual(1);
 
-const openPrimaryNavigationIfCollapsed = async (page: Page) => {
-  const menuToggle = page.locator("[data-nav-toggle]");
+      await page.evaluate(() => {
+        for (const image of document.images) image.loading = "eager";
+      });
+      await expect
+        .poll(() =>
+          page.evaluate(() =>
+            [...document.images]
+              .filter((image) => image.offsetParent !== null && image.naturalWidth === 0)
+              .map((image) => image.src),
+          ),
+        )
+        .toEqual([]);
 
-  if (await menuToggle.isVisible()) {
-    const expanded = await menuToggle.getAttribute("aria-expanded");
-
-    if (expanded !== "true") {
-      await menuToggle.click();
-    }
-  }
-
-  await expect(page.locator("nav[aria-label='Primary navigation']")).toBeVisible();
-};
-
-const expectHealthyPage = async (page: Page, path: string) => {
-  const clientErrors = attachClientErrorTracking(page);
-
-  await page.goto(path);
-  await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator("h1")).toHaveCount(1);
-  await expect(page.locator("main")).toBeVisible();
-  await expect(page.locator("[data-theme-toggle]")).toBeVisible();
-
-  const menuToggle = page.locator("[data-nav-toggle]");
-  const primaryNav = page.locator("nav[aria-label='Primary navigation']");
-
-  if (await menuToggle.isVisible()) {
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
-    await expect(primaryNav).toBeHidden();
-    await openPrimaryNavigationIfCollapsed(page);
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-  } else {
-    await expect(primaryNav).toBeVisible();
-  }
-
-  await expectNoHorizontalOverflow(page, path);
-  expect(clientErrors, `${path} should not emit console or page errors`).toEqual([]);
-};
-
-const expectCssToken = async (page: Page, token: string, expectedValue: string) => {
-  await expect
-    .poll(() =>
-      page.evaluate(
-        (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
-        token,
-      ),
-    )
-    .toBe(expectedValue);
-};
-
-const clickLocatorCenter = async (page: Page, locator: Locator) => {
-  const box = await locator.boundingBox();
-  expect(box).not.toBeNull();
-
-  if (!box) {
-    throw new Error("Expected locator to have a clickable bounding box.");
-  }
-
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-};
-
-test.describe("portfolio route health", () => {
-  for (const route of staticRoutes) {
-    test(`${route} renders without browser errors or horizontal overflow`, async ({ page }) => {
-      await expectHealthyPage(page, route);
+      expect(errors).toEqual([]);
     });
   }
+});
 
-  test("every project detail discovered from the project list renders cleanly", async ({
-    page,
-  }) => {
-    await expectHealthyPage(page, "/projects/");
+test.describe("getting around", () => {
+  test("internal links are prefetched", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("a[data-astro-prefetch]")).not.toHaveCount(0);
 
-    const projectLinks = await page.locator(".project-card__title a").evaluateAll((links) =>
-      links
-        .map((link) => link.getAttribute("href"))
-        .filter((href): href is string => href?.startsWith("/projects/") === true)
-        .filter((href) => href !== "/projects/")
-        .sort(),
+    const scripts = await page.evaluate(() =>
+      Promise.all(
+        [...document.querySelectorAll<HTMLScriptElement>('script[type="module"][src]')].map(
+          async ({ src }) => (await fetch(src)).text(),
+        ),
+      ),
     );
+    expect(scripts.some((script) => script.includes("astroPrefetch"))).toBe(true);
+  });
 
-    expect(projectLinks.length).toBeGreaterThan(0);
+  test("the main navigation reaches every section", async ({ page }) => {
+    await page.goto("/");
 
-    for (const projectLink of projectLinks) {
-      await expectHealthyPage(page, projectLink);
-      await expect(page.getByRole("link", { name: "Back to projects" })).toHaveAttribute(
-        "href",
-        "/projects/",
+    for (const [name, path] of [
+      ["Work", "/projects/"],
+      ["About", "/about/"],
+      ["Contact", "/contact/"],
+    ]) {
+      await mainNavigation(page).getByRole("link", { name }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(mainNavigation(page).getByRole("link", { name })).toHaveAttribute(
+        "aria-current",
+        "page",
       );
     }
+  });
+
+  test("the work page links to every project", async ({ page }) => {
+    await page.goto("/projects/");
+    for (const route of projectRoutes) {
+      await expect(page.locator(`main a[href="${route}"]`)).toHaveCount(1);
+    }
+
+    await page.getByRole("link", { name: "See the M&V Events app" }).click();
+    await expect(page).toHaveURL(/\/projects\/m-v-events-mobile-app\/$/);
   });
 });
 
-test.describe("portfolio user flows", () => {
-  test("marked internal links have an emitted Astro prefetch runtime", async ({ page }) => {
-    await page.goto("/");
-
-    await expect(page.locator("a[data-astro-prefetch]")).not.toHaveCount(0);
-
-    const moduleScriptBodies = await page.evaluate(async () => {
-      const scriptSources = Array.from(
-        document.querySelectorAll<HTMLScriptElement>('script[type="module"][src]'),
-        (script) => script.src,
-      );
-
-      return Promise.all(
-        scriptSources.map(async (scriptSource) => {
-          const response = await fetch(scriptSource);
-          return response.ok ? response.text() : "";
-        }),
-      );
-    });
-
-    expect(
-      moduleScriptBodies.some(
-        (scriptBody) =>
-          scriptBody.includes("astroPrefetch") && scriptBody.includes('rel="prefetch"'),
-      ),
-    ).toBe(true);
-  });
-
-  test("primary navigation reaches the main site sections", async ({ page }) => {
-    await page.goto("/");
-    await openPrimaryNavigationIfCollapsed(page);
-
-    await page
-      .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", {
-        name: "Projects",
-      })
-      .click();
-    await expect(page).toHaveURL(/\/projects\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
-
-    await openPrimaryNavigationIfCollapsed(page);
-    await page
-      .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", {
-        name: "About",
-      })
-      .click();
-    await expect(page).toHaveURL(/\/about\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "About" })).toBeVisible();
-
-    await openPrimaryNavigationIfCollapsed(page);
-    await page
-      .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", {
-        name: "Contact",
-      })
-      .click();
-    await expect(page).toHaveURL(/\/contact\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();
-  });
-
-  test("mobile navigation opens, closes with Escape, and does not overflow", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
-
-    const menuToggle = page.locator("[data-nav-toggle]");
-    const primaryNav = page.locator("nav[aria-label='Primary navigation']");
-
-    await expect(menuToggle).toBeVisible();
-    await expect(menuToggle).toHaveAttribute("aria-label", "Open menu");
-    await expect(primaryNav).toBeHidden();
-    await expectNoHorizontalOverflow(page, "/");
-
-    await menuToggle.click();
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(menuToggle).toHaveAttribute("aria-label", "Close menu");
-    await expect(primaryNav).toBeVisible();
-    await expect(primaryNav.getByRole("link").first()).toBeFocused();
-    await expectNoHorizontalOverflow(page, "/");
-
-    await page.keyboard.press("Escape");
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
-    await expect(menuToggle).toHaveAttribute("aria-label", "Open menu");
-    await expect(primaryNav).toBeHidden();
-    await expect(menuToggle).toBeFocused();
-    await expectNoHorizontalOverflow(page, "/");
-  });
-
-  test("project cards open detail pages and detail pages return to the list", async ({ page }) => {
-    await page.goto("/projects/");
-
-    const firstProject = page.locator(".project-card__title a").first();
-    const projectHref = await firstProject.getAttribute("href");
-    expect(projectHref).toMatch(/^\/projects\/[^/]+\/$/);
-
-    await firstProject.click();
-    await expect(page).toHaveURL(new RegExp(`${projectHref?.replaceAll("/", "\\/")}$`));
-    await expect(page.getByRole("link", { name: "Back to projects" })).toBeVisible();
-
-    await page.getByRole("link", { name: "Back to projects" }).click();
-    await expect(page).toHaveURL(/\/projects\/$/);
-    await expect(page.getByRole("heading", { level: 1, name: "Projects" })).toBeVisible();
-  });
-
-  test("project card body and technology labels open detail pages", async ({ page }) => {
-    await page.goto("/projects/");
-
-    const firstCard = page.locator(".project-card").first();
-    const projectHref = await firstCard.locator(".project-card__title a").getAttribute("href");
-    expect(projectHref).toMatch(/^\/projects\/[^/]+\/$/);
-
-    await clickLocatorCenter(page, firstCard.locator(".project-card__description"));
-    await expect(page).toHaveURL(new RegExp(`${projectHref?.replaceAll("/", "\\/")}$`));
-
-    await page.goto("/projects/");
-
-    await clickLocatorCenter(
-      page,
-      page.locator(".project-card").first().locator(".project-card__tech-list li").first(),
-    );
-    await expect(page).toHaveURL(new RegExp(`${projectHref?.replaceAll("/", "\\/")}$`));
-  });
-
-  test("contact links expose email, LinkedIn, and CV actions", async ({ page }) => {
+test.describe("contact", () => {
+  test("the contact page offers email, LinkedIn and the CV, without a form", async ({ page }) => {
     await page.goto("/contact/");
+    const main = page.getByRole("main");
 
-    await expect(page.getByRole("link", { name: "Email Duncan" })).toHaveAttribute(
+    await expect(main.getByRole("link", { name: "Email" })).toHaveAttribute(
       "href",
       "mailto:duncandv123@gmail.com",
     );
-    await expect(page.getByRole("link", { name: "View LinkedIn" })).toHaveAttribute(
+    await expect(main.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
       "href",
       "https://www.linkedin.com/in/duncandv",
     );
-    await expect(page.getByRole("link", { name: "View LinkedIn" })).toHaveAttribute(
-      "target",
-      "_blank",
-    );
-    await expect(page.getByRole("link", { name: "View LinkedIn" })).toHaveAttribute(
-      "rel",
-      "noopener noreferrer",
-    );
-    await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", cvHref);
-    await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
-      "download",
-      "CV-Duncan-De-Vlaminck-EN.pdf",
-    );
+    const cv = main.getByRole("link", { name: "Download my CV" });
+    await expect(cv).toHaveAttribute("href", cvHref);
+    await expect(cv).toHaveAttribute("download", "CV-Duncan-De-Vlaminck-EN.pdf");
+    await expect(page.locator("form")).toHaveCount(0);
   });
 
-  test("CV PDF is served from the static build", async ({ request }) => {
+  test("the CV is served as a PDF", async ({ request }) => {
     const response = await request.get(cvHref);
-
     expect(response.ok()).toBe(true);
     expect(response.headers()["content-type"]).toContain("application/pdf");
   });
 });
 
-test.describe("portfolio theme control", () => {
-  test("system dark preference applies dark tokens without a stored preference", async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: "dark" });
+test.describe("Optimus screens", () => {
+  test("the theme switch changes the screenshot and the larger view", async ({ page }) => {
     await page.goto("/");
+    const black = page.locator(".screen .screen-black");
+    const blue = page.locator(".screen .screen-blue");
+    await expect(black).toBeVisible();
+    await expect(blue).toBeHidden();
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(
-      page.getByRole("button", { name: "Theme: Dark. Switch to light mode" }),
-    ).toBeVisible();
-    await expectCssToken(page, "--color-page", "#101418");
-    await expectCssToken(page, "--color-text", "#edf2f7");
+    await page.getByText("Blue theme").click();
+    await expect(black).toBeHidden();
+    await expect(blue).toBeVisible();
+
+    await page.getByRole("button", { name: "View larger" }).click();
+    const dialog = page.getByRole("dialog", { name: "Optimus home screen, larger" });
+    await expect(dialog.locator(".screen-blue")).toBeVisible();
+    await expect(dialog.locator(".screen-black")).toBeHidden();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   });
 
-  test("missing or invalid stored preference falls back to system theme", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    await page.addInitScript((key) => localStorage.setItem(key, "system"), themeStorageKey);
-    await page.goto("/");
+  test("choosing an extracted field marks where it came from", async ({ page }) => {
+    await page.goto("/projects/optimus-erp-platform/");
+    const date = page.locator("mark", { hasText: "Thursday 1 April 2027" });
+    const before = await date.evaluate((mark) => getComputedStyle(mark).backgroundColor);
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(
-      page.getByRole("button", { name: "Theme: Light. Switch to dark mode" }),
-    ).toBeVisible();
-    await expectCssToken(page, "--color-page", "#f7f8fa");
+    await page.getByText("deliveryDate").click();
+    await expect(page.getByRole("radio", { name: /deliveryDate/ })).toBeChecked();
+    await expect(date).not.toHaveCSS("background-color", before);
+  });
+});
+
+test.describe("project planning demo", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/");
   });
 
-  test("manual theme toggles persist and survive reloads", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
-    await page.goto("/");
+  test("tapping a job and then a day moves it and updates the hours", async ({ page }) => {
+    const root = demo(page, "project-planning");
+    await root.locator('[data-job="c2"]').click();
+    await root.locator('[data-cell="1:4"]').click();
 
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await page.getByRole("button", { name: "Theme: Light. Switch to dark mode" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(
-      page.getByRole("button", { name: "Theme: Dark. Switch to light mode" }),
-    ).toBeVisible();
-    await expect
-      .poll(() => page.evaluate((key) => localStorage.getItem(key), themeStorageKey))
-      .toBe("dark");
-
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expectCssToken(page, "--color-page", "#101418");
-
-    await page.getByRole("button", { name: "Theme: Dark. Switch to light mode" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect(
-      page.getByRole("button", { name: "Theme: Light. Switch to dark mode" }),
-    ).toBeVisible();
-    await expect
-      .poll(() => page.evaluate((key) => localStorage.getItem(key), themeStorageKey))
-      .toBe("light");
-
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expectCssToken(page, "--color-page", "#f7f8fa");
+    await expect(root.locator('[data-cell="1:4"] [data-job="c2"]')).toBeVisible();
+    await expect(root.locator("[data-note]")).toHaveText(
+      "ELE job moved to Harbour School, Thu 01/04.",
+    );
   });
 
-  test("theme toggle is reachable and operable from the keyboard", async ({ page }) => {
-    await page.emulateMedia({ colorScheme: "light" });
+  test("a job can't move to a project without that skill", async ({ page }) => {
+    const root = demo(page, "project-planning");
+    await root.locator('[data-job="c5"]').click();
+    await root.locator('[data-cell="4:4"]').click();
+
+    await expect(root.locator('[data-cell="2:4"] [data-job="c5"]')).toHaveCount(1);
+    await expect(root.locator("[data-note]")).toContainText("Mill Apartments has no HVAC work");
+  });
+
+  test("done and cancelled jobs stay where they are", async ({ page }) => {
+    const root = demo(page, "project-planning");
+    await root.locator('[data-job="c1"]').click();
+    await expect(root.locator("[data-note]")).toContainText("That job is done");
+    await root.locator('[data-job="c9"]').click();
+    await expect(root.locator("[data-note]")).toContainText("That job is cancelled");
+  });
+
+  test("planning a skill adds a job and lowers the hours still to plan", async ({ page }) => {
+    const root = demo(page, "project-planning");
+    const skill = root.locator('[data-skill="ELE"][data-project="3"]');
+    await expect(skill).toContainText("56");
+
+    await skill.press("Enter");
+    await expect(root.locator('[data-cell="3:2"] [data-job]')).toHaveCount(1);
+    await expect(skill).toContainText("48");
+    await expect(skill).toBeFocused();
+  });
+
+  test("the filter hides other projects", async ({ page }) => {
+    const root = demo(page, "project-planning");
+    await root.getByLabel("Filter projects").fill("clinic");
+    await expect(root.locator("[data-row]")).toHaveCount(1);
+    await expect(root.locator("[data-row]")).toContainText("Linden Clinic");
+  });
+
+  test("a mouse can drag a job to another day", async ({ page, isMobile }) => {
+    test.skip(isMobile || (page.viewportSize()?.width ?? 0) < 1000, "Phones tap instead of drag.");
+    await dragTo(page, '[data-job="c2"]', '[data-cell="1:4"]');
+    await expect(page.locator('[data-cell="1:4"] [data-job="c2"]')).toBeVisible();
+    await expect(page.locator(".plan-ghost")).toHaveCount(0);
+  });
+});
+
+test.describe("job planning demo", () => {
+  test.beforeEach(async ({ page }) => {
     await page.goto("/");
+  });
 
-    const trigger = page.getByRole("button", { name: "Theme: Light. Switch to dark mode" });
-    let reachedTrigger = false;
+  test("an unassigned job can go to a technician and back", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.locator('[data-job="j10"]').click();
+    await root.locator('[data-cell="SDU:2"]').click();
+    await expect(root.locator('[data-cell="SDU:2"] [data-job="j10"]')).toBeVisible();
+    await expect(root.locator('[data-cell="SDU:2"]')).toContainText("2h / 8h");
+    await expect(root.locator("[data-unassigned]")).toContainText("3 jobs, 12:30 hours");
 
-    for (let tabIndex = 0; tabIndex < 8; tabIndex += 1) {
-      await page.keyboard.press("Tab");
+    await root.locator('[data-job="j10"]').click();
+    await root.locator("[data-unassigned]").click({ position: { x: 5, y: 5 } });
+    await expect(root.locator('[data-unassigned] [data-job="j10"]')).toBeVisible();
+  });
 
-      if (await trigger.evaluate((button) => button === document.activeElement)) {
-        reachedTrigger = true;
-        break;
-      }
-    }
+  test("arrow keys move the focused job", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    const job = root.locator('[data-job="j2"]');
+    await job.press("ArrowRight");
+    await expect(root.locator('[data-cell="LPE:4"] [data-job="j2"]')).toBeFocused();
+  });
 
-    expect(reachedTrigger).toBe(true);
+  test("planning on a day off gives a warning", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.locator('[data-job="j13"]').click();
+    await root.locator('[data-cell="KHA:3"]').click();
+    await expect(root.locator("[data-note]")).toHaveText(
+      "HEL218 is planned for Karim Haddad on Wed 31/03, but that day is leave.",
+    );
+  });
 
-    await page.keyboard.press("Enter");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(
-      page.getByRole("button", { name: "Theme: Dark. Switch to light mode" }),
-    ).toBeFocused();
+  test("filters and the start times change the cards", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.getByRole("button", { name: "HVAC", exact: true }).click();
+    await expect(root.locator('[data-job="j2"]')).toHaveCount(0);
+    await expect(root.locator('[data-job="j6"]')).toContainText("6:00");
+    await root.getByRole("button", { name: "Start", exact: true }).click();
+    await expect(root.locator('[data-job="j6"]')).toContainText("08:00");
   });
 });

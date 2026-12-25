@@ -1,0 +1,66 @@
+---
+interface Props {
+  tone: string;
+}
+
+const { tone } = Astro.props;
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { href: '/projects/', label: 'Work' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<header data-tone={tone}>
+  <div class="wrap site-header">
+    <a class="site-header__name" href="/" data-astro-prefetch>Duncan De Vlaminck</a>
+    <nav aria-label="Main">
+      {
+        navItems.map(({ href, label }) => (
+          <a
+            href={href}
+            aria-current={currentPath.startsWith(href) ? 'page' : undefined}
+            data-astro-prefetch
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.75rem;
+    padding-block: 0.875rem;
+  }
+
+  .site-header a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    text-decoration: none;
+    text-underline-offset: 0.4em;
+  }
+
+  .site-header a:hover,
+  .site-header a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+
+  .site-header__name {
+    margin-right: auto;
+    font-weight: 700;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.625rem;
+  }
+</style>

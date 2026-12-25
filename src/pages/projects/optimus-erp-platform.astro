@@ -1,0 +1,145 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-optimus-full.png';
+import Button from '../../components/Button.astro';
+import DetailList from '../../components/DetailList.astro';
+import EmailToErp from '../../components/EmailToErp.astro';
+import NextProject from '../../components/NextProject.astro';
+import OptimusGo from '../../components/OptimusGo.astro';
+import OptimusHome from '../../components/OptimusHome.astro';
+import ProjectFacts from '../../components/ProjectFacts.astro';
+import { mvEvents, optimus } from '../../data/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { createProjectGraph } from '../../utils/structuredData';
+---
+
+<BaseLayout
+  title={optimus.seoTitle}
+  description={optimus.seoDescription}
+  tone="black"
+  structuredData={createProjectGraph(optimus, Astro.site ?? Astro.url)}
+>
+  <section class="hero" data-tone="black">
+    <div class="wrap">
+      <Image
+        class="logo"
+        src={logo}
+        alt="Optimus business automation software"
+        width={470}
+        loading="eager"
+      />
+      <h1 class="h1">Keeping an ERP easy to work with</h1>
+      <OptimusHome theme="blue">
+        <p class="lead">
+          Optimus is the ERP platform by Team Solutions. Service and project companies use it for
+          sales, planning, stock, HR and invoicing. It runs on FileMaker, and I’ve worked on it since
+          January 2023.
+        </p>
+      </OptimusHome>
+      <div class="facts">
+        <ProjectFacts
+          position="Software engineer"
+          where="Team Solutions, Ternat"
+          when="2023 to now"
+          builtWith="FileMaker, JavaScript, HTML and CSS, OpenAI API, SQL, Azure"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2 list-heading">What I do on it</h2>
+    <DetailList
+      items={[
+        {
+          title: 'Planning screens',
+          text: 'I designed and built new planning for sites, projects and jobs. They run as web pages inside FileMaker, with drag and drop, filters, load indicators and changes to several jobs at once.',
+        },
+        {
+          title: 'Features and fixes',
+          text: 'I keep the FileMaker side moving too: new features, improvements and bug fixes across the platform.',
+        },
+        {
+          title: 'A new customer live',
+          text: 'I rolled Optimus out for a new customer: setup, data import, Peppol e-invoicing, quotations and print layouts.',
+        },
+        {
+          title: 'The move to Azure',
+          text: 'We’re moving customer applications from our own Belgian infrastructure to Azure. I work on data migration, FileMaker Server, API links, monitoring, backups, SSL certificates and upgrades.',
+        },
+      ]}
+    />
+    <div class="try"><Button href="/#planning">Try the planning demos</Button></div>
+  </section>
+
+  <section class="section" data-tone="grey">
+    <div class="wrap">
+      <div class="split email-intro">
+        <h2 class="h2">From an email to a record in the ERP</h2>
+        <p class="text">
+          Incoming emails are classified first. Then the OpenAI API reads invoices and order
+          confirmations and fills in a fixed JSON schema, so FileMaker always gets the same fields.
+          Below is a made-up example. Pick a field to see where it came from.
+        </p>
+      </div>
+      <EmailToErp />
+    </div>
+    <div class="wrap section">
+      <h3 class="h3 tools-heading">Tools for our own team</h3>
+      <DetailList
+        headingLevel={4}
+        items={[
+          {
+            title: 'FileMaker analyzer',
+            text: 'A web tool that compares FileMaker applications, with an MCP server so coding agents can use it too. Built with Go, Next.js and PostgreSQL.',
+          },
+          {
+            title: 'Optimus On-Call',
+            text: 'A Grok bot I set up for first- and second-line support.',
+          },
+        ]}
+      />
+    </div>
+    <OptimusGo />
+  </section>
+
+  <NextProject project={mvEvents} />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.75rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .logo {
+    width: clamp(12.5rem, 20vw, 16.5rem);
+    padding: 0.875rem 1.25rem;
+    background: var(--color-white);
+  }
+
+  h1 {
+    max-width: 62.5rem;
+    margin-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .facts {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .list-heading {
+    margin-bottom: var(--heading-gap);
+  }
+
+  .try {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-black);
+  }
+
+  .email-intro {
+    align-items: flex-end;
+  }
+
+  .tools-heading {
+    margin-bottom: 2rem;
+  }
+</style>

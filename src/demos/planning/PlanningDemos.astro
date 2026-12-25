@@ -1,0 +1,94 @@
+---
+
+import DemoFrame from './DemoFrame.astro';
+import { initialProjectJobs, initialTechnicianJobs } from './model';
+import { renderProjectGrid, renderTechnicianGrid, renderUnassigned, type TechnicianView } from './render';
+
+const projectGrid = renderProjectGrid({ jobs: initialProjectJobs, filter: '', activeProject: 2 });
+const technicianView: TechnicianView = {
+  jobs: initialTechnicianJobs,
+  filter: '',
+  skill: 'All',
+  pill: 'hours',
+};
+const skills = ['All', 'ELE', 'HVAC', 'SAN'];
+---
+
+<div class="demos">
+  <DemoFrame
+    id="project-planning"
+    title="Project planning"
+    windowTitle="Project planning"
+    hint="Try dragging a yellow job to another day."
+  >
+    <Fragment slot="description">
+      One row per project, with the hours for each skill: budgeted (B), realised (R), planned (OP)
+      and still to plan (OTP). Move a job to another day, or drag a skill onto a day to plan a new
+      one, and the numbers follow.
+    </Fragment>
+    <div class="plan-toolbar">
+      <span class="plan-week">Week 13, 2027</span>
+      <label>Filter projects <input type="search" placeholder="Try: clinic" data-filter /></label>
+    </div>
+    <div class="plan-scroll" data-grid set:html={projectGrid} />
+  </DemoFrame>
+
+  <DemoFrame
+    id="job-planning"
+    title="Job planning"
+    windowTitle="Project job planning"
+    hint="Try giving an unassigned job to a technician."
+  >
+    <Fragment slot="description">
+      The same week for each technician. The bar shows how full a day is: green below 6 hours,
+      yellow up to 8, red above that.
+    </Fragment>
+    <div class="plan-columns">
+      <div class="plan-main">
+        <div class="plan-toolbar plan-toolbar--dark">
+          <span class="plan-week">Week 13, 2027</span>
+          <div class="plan-choice" role="group" aria-label="Show on each job">
+            <button type="button" aria-pressed="false" data-pill="start">Start</button>
+            <button type="button" aria-pressed="true" data-pill="hours">Hours</button>
+          </div>
+          <div class="plan-choice" role="group" aria-label="Filter by skill">
+            {
+              skills.map((skill) => (
+                <button
+                  type="button"
+                  aria-pressed={skill === 'All' ? 'true' : 'false'}
+                  data-skill-filter={skill}
+                >
+                  {skill}
+                </button>
+              ))
+            }
+          </div>
+          <label>Search jobs <input type="search" data-filter /></label>
+        </div>
+        <div class="plan-scroll" data-grid set:html={renderTechnicianGrid(technicianView)} />
+      </div>
+      <div
+        class="plan-unassigned"
+        data-cell="unassigned:0"
+        data-unassigned
+        set:html={renderUnassigned(technicianView)}
+      />
+    </div>
+  </DemoFrame>
+</div>
+
+<script>
+  import './client';
+</script>
+
+<style>
+  .demos {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .demos > :global(*) {
+    min-width: 0;
+  }
+</style>

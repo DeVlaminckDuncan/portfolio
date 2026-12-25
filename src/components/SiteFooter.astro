@@ -1,0 +1,28 @@
+---
+import { emailHref, siteProfile } from '../data/siteProfile';
+import Button from './Button.astro';
+---
+
+<footer data-tone="black">
+  <div class="wrap section">
+    <h2 class="h2">Let’s talk.</h2>
+    <p>
+      Open to new opportunities. Based in Geraardsbergen, Belgium. I speak Dutch, English and
+      French.
+    </p>
+    <div class="actions">
+      <Button href={emailHref} variant="light">{siteProfile.email}</Button>
+      <Button href={siteProfile.linkedIn} variant="light">LinkedIn</Button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .h2 {
+    font-size: clamp(3rem, 10vw, 9.375rem);
+  }
+
+  p {
+    margin-block: 1.5rem 1.75rem;
+  }
+</style>

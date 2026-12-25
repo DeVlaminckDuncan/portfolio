@@ -1,21 +1,21 @@
 # Performance
 
-This portfolio is intentionally static-first. Local and preview builds keep
-client-side JavaScript limited to Astro's small navigation prefetch runtime, use
-no raster images, and only include a small shared stylesheet in the generated
-build. Production builds may include the approved Cloudflare Web Analytics beacon
-when `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is configured in Cloudflare Pages.
+The site is static. Pages load one small script that prefetches internal links. The
+home page also loads the planning demos, and pages with Optimus screenshots have a
+few inline lines that open the larger view. Production builds may include the
+approved Cloudflare Web Analytics beacon when
+`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is configured in Cloudflare Pages.
 
 ## Baseline
 
-The issue #19 baseline was measured with Lighthouse 13.3.0 against Astro
-preview output from `bun run build`.
+Measured with Lighthouse 13 against Astro preview output from `bun run build`.
 
-| Route | Performance | FCP | LCP | TBT | CLS | Transfer size |
+| Route | Performance | LCP | TBT | CLS | Script | Total size |
 | :--- | ---: | :--- | :--- | :--- | :--- | :--- |
-| `/` | 100 | 0.8 s | 0.8 s | 0 ms | 0 | 4 KiB |
-| `/projects/` | 100 | 0.8 s | 0.9 s | 0 ms | 0 | 4 KiB |
-| `/about/` | 100 | 0.8 s | 0.9 s | 0 ms | 0 | 6 KiB |
+| `/` | 99 | 2.0 s | 0 ms | 0 | 7.3 kB | 204 KiB |
+| `/projects/` | 100 | 1.9 s | 0 ms | 0 | 1.4 kB | 170 KiB |
+| `/projects/optimus-erp-platform/` | 100 | 1.7 s | 0 ms | 0 | 1.4 kB | 127 KiB |
+| `/about/` | 99 | 2.0 s | 0 ms | 0 | 1.4 kB | 151 KiB |
 
 ## Audit Command
 
@@ -45,32 +45,32 @@ first-run variance on shared CI runners.
 The default audit runs without the production analytics token. It fails when:
 
 - any route has a Lighthouse performance score below 90;
-- any route transfers more than 1.5 KiB of client-side JavaScript.
+- the home page transfers more than 8 kB of client-side JavaScript;
+- any other route transfers more than 1.5 kB of client-side JavaScript.
+
+The home page has its own budget because the planning demos are the main proof of
+work on the site. They have no framework or library.
 
 Lighthouse requires a local Chrome or Chromium browser. If the command cannot
 find a browser, install Chrome/Chromium locally and rerun the audit.
 
-## Asset And JavaScript Policy
+## Assets and JavaScript
 
-Keep Astro's low-JavaScript advantage. Do not add client-side JavaScript,
-animation libraries, analytics scripts, or interactive islands unless the value
-is explicit and the audit still passes. The approved default JavaScript budget is
-reserved for Astro's navigation prefetch runtime. Mobile navigation must stay
-collapsed with CSS before enhancement scripts run so first paint does not shift
-main content and inflate CLS.
+Build with HTML and CSS first. The theme switch and the email example are radio
+buttons with `:has()`, so they need no script. Add client-side JavaScript only when a
+feature can't work without it and the audit still passes.
 
-Cloudflare Web Analytics is the approved production-only exception. The shared
-Astro layout renders the official Cloudflare beacon only when
-`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is present. Leave that variable unset
-for local development, preview deployments, and static audit runs so the
-runtime budget remains focused on the Astro prefetch script by default.
+The planning grids are rendered at build time by `src/demos/planning/render.ts`. The
+browser uses the same functions after a change, so the first view needs no script.
 
-There are currently no raster images in the site. Future local raster images
-should use Astro image tooling where appropriate:
+Leave `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` unset for local development, preview
+deployments and audits, so the budget measures the site's own scripts.
 
-- store source images in `src/` when Astro should transform them;
-- render them with `astro:assets` `<Image />` or `<Picture />`;
-- prefer responsive sizes and modern formats for large visual assets;
-- keep public assets for files that should be copied as-is.
+Images live in `src/assets/` and go through `astro:assets`, which converts them to
+WebP and sets their size. Give large images `widths` and `sizes`. Only the portrait,
+logos and screenshots near the top use `loading="eager"`.
+
+The Archivo font is self-hosted from `@fontsource-variable/archivo`. The Content
+Security Policy in `public/_headers` blocks fonts from other hosts.
 
 Reference: [Astro image documentation](https://docs.astro.build/en/guides/images/).

@@ -6,7 +6,7 @@ contrast, and automated Lighthouse checks across every generated route.
 
 ## Baseline
 
-The issue #18 baseline is measured with Lighthouse 13.3.0 against Astro preview
+The baseline is measured with Lighthouse 13.3.0 against Astro preview
 output from `bun run build`.
 
 | Route | Accessibility |
@@ -38,45 +38,35 @@ missing accessible names, and form or link labeling issues.
 Lighthouse requires a local Chrome or Chromium browser. If the command cannot
 find a browser, install Chrome/Chromium locally and rerun the audit.
 
-## Manual Checks
+## Manual checks
 
 Automated checks do not replace manual review. For accessibility passes, verify:
 
 - the skip link appears on keyboard focus and moves focus to the main content;
-- header navigation, project cards, contact links, external links, and CV
-  download links are reachable and understandable with the keyboard;
-- focus outlines are visible on links and button-styled links;
-- the theme toggle is reachable by keyboard, names the current theme and toggle
-  action, and persists the selected theme;
-- each page has one `h1`, then sequential section and card headings;
-- external links that open a new tab include `rel="noopener noreferrer"`;
-- below `40rem`, primary navigation collapses behind a hamburger control with
-  `aria-expanded` / `aria-controls`, opens and closes with mouse, touch, and
-  keyboard, closes on Escape with focus returned to the menu button, and does
-  not obscure page content unexpectedly when closed.
+- focus outlines are visible on every background colour;
+- the Optimus theme switch and the extracted fields on the Optimus page work with
+  the arrow keys, because both are radio buttons;
+- the larger Optimus screenshot closes with Escape, the Close button and a click,
+  and focus returns to the button that opened it;
+- both planning demos work without dragging: tap a job and then a cell, or focus a
+  job and press an arrow key. Enter on a skill plans it on Tuesday;
+- the line under each demo announces what changed;
+- each page has one `h1`, followed by headings in order.
 
 ## Contrast
 
-The current design tokens meet WCAG AA contrast for text use in both themes:
+Text needs at least 4.5:1. Black text on Codifly's own blue (`#0a78f2`) is hard to
+read, so the Codifly page uses white text on a darker blue.
 
-| Pair | Light | Dark |
-| :--- | ---: | ---: |
-| `--color-text` on `--color-page` | 15.48:1 | 16.42:1 |
-| `--color-text-muted` on `--color-page` | 6.07:1 | 9.98:1 |
-| `--color-accent` on `--color-page` | 8.44:1 | 10.14:1 |
-| `--color-text` on `--color-surface` | 16.45:1 | 15.09:1 |
-| `--color-text-muted` on `--color-surface` | 6.45:1 | 9.17:1 |
-| `--color-accent` on `--color-surface` | 8.97:1 | 9.32:1 |
-| `--color-accent-foreground` on `--color-accent` | 8.97:1 | 9.96:1 |
-| `--color-focus` on `--color-page` | 4.44:1 | 11.58:1 |
-
-Borders are intentionally low contrast and are not used as the only way to
-communicate interactive state. Interactive elements also use text, background,
-hover, focus, or pressed-state changes.
-
-## Issue #18 Outcome
-
-The core UI dependencies for the accessibility pass are present: homepage,
-About page, projects listing page, and project detail template. The accessibility
-gate now runs in CI, and the known heading-order issue on the projects listing
-is fixed by rendering project card titles as `h2` on that page.
+| Pair | Contrast |
+| :--- | ---: |
+| Black on orange | 6.83:1 |
+| Black on white | 19.44:1 |
+| Black on grey | 17.21:1 |
+| Muted on white | 8.45:1 |
+| White on black | 19.44:1 |
+| White on Codifly dark blue | 6.09:1 |
+| M&V yellow on charcoal | 8.24:1 |
+| Black on Optimus blue | 8.71:1 |
+| White on cancelled green | 5.14:1 |
+| Focus blue on white | 3.98:1 |
