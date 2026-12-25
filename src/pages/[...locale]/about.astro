@@ -74,6 +74,15 @@ const history = [
     </div>
   </section>
 
+  <section id="ai" data-tone="black">
+    <div class="wrap section split">
+      <h2 class="h2">{about.aiTitle}</h2>
+      <div class="values">
+        {Object.values(about.ai).map((lesson) => <p>{lesson}</p>)}
+      </div>
+    </div>
+  </section>
+
   <section class="wrap section split">
     <h2 class="h2">{about.valuesTitle}</h2>
     <div class="values">

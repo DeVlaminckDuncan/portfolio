@@ -39,7 +39,10 @@ const { optimusPage } = copy;
   </section>
 
   <section class="wrap section">
-    <h2 class="h2 list-heading">{optimusPage.tasksTitle}</h2>
+    <div class="split list-heading">
+      <h2 class="h2">{optimusPage.tasksTitle}</h2>
+      <p class="text">{optimusPage.tasksText}</p>
+    </div>
     <DetailList items={Object.values(optimusPage.tasks)} />
     <div class="try"><Button href={href('/#planning')}>{optimusPage.tryDemos}</Button></div>
   </section>

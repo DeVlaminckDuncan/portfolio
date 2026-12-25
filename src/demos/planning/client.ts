@@ -40,6 +40,14 @@ const setUpChoice = (root: HTMLElement, name: string, onChoose: (value: string) 
   }
 };
 
+/** On a phone, start at today. Otherwise the first days with jobs are outside the screen. */
+const showToday = (grid: HTMLElement) => {
+  const today = grid.querySelector<HTMLElement>(".is-today");
+  const label = grid.querySelector<HTMLElement>(".plan-label");
+  if (!today || !label || !matchMedia("(max-width: 40rem)").matches) return;
+  grid.scrollLeft = today.offsetLeft - label.offsetWidth;
+};
+
 const setUpProjectPlanning = (root: HTMLElement, copy: PlanningCopy) => {
   const view: ProjectView = { copy, jobs: initialProjectJobs, filter: "", activeProject: 2 };
   const grid = required(root, "[data-grid]");
@@ -166,4 +174,5 @@ if (projectPlanning && jobPlanning && copyElement) {
   const copy: PlanningCopy = JSON.parse(copyElement.textContent ?? "");
   setUpProjectPlanning(projectPlanning, copy);
   setUpJobPlanning(jobPlanning, copy);
+  for (const root of [projectPlanning, jobPlanning]) showToday(required(root, "[data-grid]"));
 }

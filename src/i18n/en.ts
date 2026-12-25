@@ -56,11 +56,11 @@ export const en = {
     seoDescription:
       "Software engineer in Belgium who builds ERP, web and mobile software, and ships with AI. Try the planning demos and see the work.",
     title: "I’m Duncan, a software engineer who ships with AI.",
-    lead: "About five years of building ERP, web and mobile software. Right now I build planning tools and AI automation for Optimus, the ERP platform by Team Solutions.",
+    lead: "About five years of building ERP, web and mobile software. Right now I build planning tools and AI automation for Optimus, the ERP platform by Team Solutions, which has around 1,000 users.",
     seeWork: "See my work",
     optimus: {
       title: "Optimus, the ERP I work on",
-      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
+      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. Around 20 companies use it, with about 1,000 users between them. Many of those are technicians on the mobile apps. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
       link: "Read more about my work on Optimus",
     },
     planning: {
@@ -92,6 +92,7 @@ export const en = {
     agents: {
       title: "I plan and review. Agents type.",
       text: "Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents build it, mostly in Claude Code. I read the result, test it, and send it back until it’s right.",
+      link: "What AI agents taught me",
     },
   },
 
@@ -193,6 +194,15 @@ export const en = {
         text: "OpenAI API, JSON schemas, Claude Code, Claude Design, Cursor, Codex, OpenCode",
       },
     },
+    aiTitle: "What AI agents taught me",
+    ai: {
+      checking:
+        "The first models I coded with could be wrong and sound completely sure. Careful prompts helped a little. I learned to check what they told me before I used it.",
+      planning:
+        "Later I often had three or more agents running at once, each on its own GitHub issue. That showed me how much the result depends on the plan, the review and the tests.",
+      focus:
+        "Now I prefer one issue at a time. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
+    },
     valuesTitle: "What I care about",
     values: {
       people: "I want to know how people do their work before I change the screen they do it on.",
@@ -249,6 +259,8 @@ export const en = {
     when: "2023 to now",
     builtWith: "FileMaker, JavaScript, HTML and CSS, OpenAI API, SQL, Azure",
     tasksTitle: "What I do on it",
+    tasksText:
+      "Optimus is the work of a whole team. I’ve worked in nearly every part of it, but most of my work is in Operations: projects, helpdesk, maintenance, jobs, time registration and the planning around them. Some other modules I’ve barely touched.",
     tasks: {
       planning: {
         title: "Planning screens",
@@ -375,7 +387,7 @@ export const en = {
     projects: {
       title: "Project planning",
       windowTitle: "Project planning",
-      hint: "Try dragging a yellow job to another day.",
+      hint: "Drag a yellow job to another day, or tap it and then tap a day.",
       text: "One row per project, with the hours for each skill: budgeted (B), realised (R), planned (OP) and still to plan (OTP). Move a job to another day, or drag a skill onto a day to plan a new one, and the numbers follow.",
       filter: "Filter projects",
       placeholder: "Try: clinic",
@@ -383,7 +395,7 @@ export const en = {
     jobs: {
       title: "Job planning",
       windowTitle: "Project job planning",
-      hint: "Try giving an unassigned job to a technician.",
+      hint: "Drag an unassigned job to a technician, or tap it and then tap a day.",
       text: "The same week for each technician. The bar shows how full a day is: green below 6 hours, yellow up to 8, red above that.",
       pill: "Show on each job",
       start: "Start",

@@ -58,11 +58,11 @@ export const nl: Copy = {
     seoDescription:
       "Software engineer in België die ERP-, web- en mobiele software bouwt met AI. Probeer de planningsdemo’s en bekijk het werk.",
     title: "Ik ben Duncan, een software engineer die bouwt met AI.",
-    lead: "Ik bouw al ongeveer vijf jaar ERP-, web- en mobiele software. Op dit moment maak ik planningstools en AI-automatisering voor Optimus, het ERP-platform van Team Solutions.",
+    lead: "Ik bouw al ongeveer vijf jaar ERP-, web- en mobiele software. Op dit moment maak ik planningstools en AI-automatisering voor Optimus, het ERP-platform van Team Solutions, met ongeveer 1.000 gebruikers.",
     seeWork: "Bekijk mijn werk",
     optimus: {
       title: "Optimus, het ERP waaraan ik werk",
-      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
+      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Een twintigtal bedrijven werkt ermee, samen goed voor ongeveer 1.000 gebruikers. Veel van hen zijn techniekers die de mobiele apps gebruiken. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
       link: "Lees meer over mijn werk aan Optimus",
     },
     planning: {
@@ -95,6 +95,7 @@ export const nl: Copy = {
     agents: {
       title: "Ik plan en controleer. Agents typen.",
       text: "Elke wijziging begint met een geschreven plan en duidelijke regels in AGENTS.md. Agents met skills voeren ze uit, meestal in Claude Code. Ik lees het resultaat na, test het en stuur het terug tot het goed is.",
+      link: "Wat AI-agents me geleerd hebben",
     },
   },
 
@@ -196,6 +197,15 @@ export const nl: Copy = {
         text: "OpenAI API, JSON-schema’s, Claude Code, Claude Design, Cursor, Codex, OpenCode",
       },
     },
+    aiTitle: "Wat AI-agents me geleerd hebben",
+    ai: {
+      checking:
+        "De eerste modellen waarmee ik programmeerde, konden fout zijn en toch heel zeker klinken. Zorgvuldige prompts hielpen een beetje. Ik leerde om na te kijken wat ze zeiden voor ik het gebruikte.",
+      planning:
+        "Later had ik vaak drie of meer agents tegelijk aan het werk, elk aan een eigen GitHub-issue. Toen zag ik hoe hard het resultaat afhangt van het plan, de review en de tests.",
+      focus:
+        "Nu werk ik liever aan één issue tegelijk. Ik plan het, laat een agent het bouwen, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
+    },
     valuesTitle: "Wat ik belangrijk vind",
     values: {
       people:
@@ -253,6 +263,8 @@ export const nl: Copy = {
     when: "2023 tot nu",
     builtWith: "FileMaker, JavaScript, HTML en CSS, OpenAI API, SQL, Azure",
     tasksTitle: "Wat ik eraan doe",
+    tasksText:
+      "Optimus is het werk van een heel team. Ik heb in bijna elk onderdeel gewerkt, maar het meeste van mijn werk zit in Operations: projecten, helpdesk, onderhoud, jobs, tijdsregistratie en de planning errond. Aan sommige andere modules heb ik amper gewerkt.",
     tasks: {
       planning: {
         title: "Planningsschermen",
@@ -377,7 +389,7 @@ export const nl: Copy = {
     projects: {
       title: "Projectplanning",
       windowTitle: "Projectplanning",
-      hint: "Sleep eens een gele job naar een andere dag.",
+      hint: "Sleep een gele job naar een andere dag, of tik erop en tik daarna op een dag.",
       text: "Eén rij per project, met de uren per kwalificatie: gebudgetteerd (B), gerealiseerd (R), open gepland (OGP) en nog te plannen (OTP). Verplaats een job naar een andere dag, of sleep een kwalificatie naar een dag om een nieuwe job te plannen, en de cijfers volgen.",
       filter: "Filter projecten",
       placeholder: "Probeer: kliniek",
@@ -385,7 +397,7 @@ export const nl: Copy = {
     jobs: {
       title: "Jobplanning",
       windowTitle: "Projectjobplanning",
-      hint: "Geef eens een niet-toegewezen job aan een technieker.",
+      hint: "Sleep een niet-toegewezen job naar een technieker, of tik erop en tik daarna op een dag.",
       text: "Dezelfde week per technieker. De balk toont hoe vol een dag zit: groen onder 6 uur, geel tot en met 8, rood daarboven.",
       pill: "Tonen op elke job",
       start: "Start",

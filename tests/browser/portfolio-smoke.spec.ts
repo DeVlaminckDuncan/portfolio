@@ -269,6 +269,25 @@ test.describe("Optimus screens", () => {
   });
 });
 
+test.describe("planning demos on a phone", () => {
+  test.use({ viewport: { width: 390, height: 664 } });
+
+  test("both start at the first day with jobs and keep the message in view", async ({ page }) => {
+    await page.goto("/");
+    for (const [id, job] of [
+      ["project-planning", "c2"],
+      ["job-planning", "j2"],
+    ] as const) {
+      const root = demo(page, id);
+      await root.locator("[data-filter]").scrollIntoViewIfNeeded();
+      await expect(root.locator(".plan-day.is-today")).toBeInViewport({ ratio: 0.9 });
+      await root.locator(`[data-job="${job}"]`).click();
+      await expect(root.locator("[data-note]")).toHaveText("Selected. Now pick a day in the grid.");
+      await expect(root.locator("[data-note]")).toBeInViewport({ ratio: 1 });
+    }
+  });
+});
+
 test.describe("project planning demo", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");

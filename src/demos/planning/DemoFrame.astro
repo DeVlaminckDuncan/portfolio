@@ -61,4 +61,15 @@ const { planning, planningDemos } = useLocale(Astro.currentLocale).copy;
     font-size: var(--text-small);
     line-height: 1.4;
   }
+
+  /* On a phone the end of the table is off the screen, so the message stays in view. */
+  @media (max-width: 40rem) {
+    .note {
+      position: sticky;
+      z-index: 5;
+      bottom: 0;
+      padding-block: 0.625rem;
+      background: var(--color-grey);
+    }
+  }
 </style>

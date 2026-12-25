@@ -68,7 +68,8 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   <section class="section" id="planning" data-tone="grey">
     <div class="wrap planning-intro">
       <h2 class="h2">{home.planning.title}</h2>
-      <p class="text after-heading">{home.planning.text}</p>
+      <p class="lead after-heading">{copy.about.values.people}</p>
+      <p class="text">{home.planning.text}</p>
     </div>
     <PlanningDemos />
 
@@ -99,7 +100,10 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   <section data-tone="orange">
     <div class="wrap section split">
       <h2 class="h2">{home.agents.title}</h2>
-      <p class="lead">{home.agents.text}</p>
+      <div>
+        <p class="lead">{home.agents.text}</p>
+        <a class="link agents-link" href={href('/about/#ai')} data-astro-prefetch>{home.agents.link}</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -152,6 +156,10 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
 
   .after-heading {
     margin-block: 1.5rem;
+  }
+
+  .agents-link {
+    margin-top: 1.5rem;
   }
 
   .planning-intro {
