@@ -1,4 +1,5 @@
 ---
+
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import logoCodifly from '../assets/logo-codifly.png';
@@ -6,6 +7,7 @@ import logoMvEvents from '../assets/logo-mv-events.png';
 import logoOptimus from '../assets/logo-optimus-ring.png';
 import logoThatsWhy from '../assets/logo-thats-why.png';
 import { codifly, mvEvents, optimus, projectPath } from '../data/projects';
+import { useLocale } from '../i18n';
 
 interface Step {
   name: string;
@@ -20,6 +22,8 @@ interface Step {
   round?: boolean;
 }
 
+const { copy, href } = useLocale(Astro.currentLocale);
+const { timeline } = copy;
 const firstYear = 2021;
 const endYear = new Date().getFullYear() + 1;
 const years = Array.from({ length: endYear - firstYear }, (_, index) => firstYear + index);
@@ -27,7 +31,7 @@ const years = Array.from({ length: endYear - firstYear }, (_, index) => firstYea
 const steps: Step[] = [
   {
     name: 'That’s Why',
-    role: 'Internship, 2021',
+    role: timeline.thatsWhy,
     href: '/about/',
     from: 2021.085,
     to: 2021.5,
@@ -37,7 +41,7 @@ const steps: Step[] = [
   },
   {
     name: 'Codifly',
-    role: 'Web and mobile, 2021 to 2022',
+    role: timeline.codifly,
     href: projectPath(codifly),
     from: 2021.75,
     to: 2022.67,
@@ -47,7 +51,7 @@ const steps: Step[] = [
   },
   {
     name: 'M&V Events',
-    role: 'React Native app, 2022 to now',
+    role: timeline.mvEvents,
     href: projectPath(mvEvents),
     from: 2022,
     color: 'var(--color-mv-yellow)',
@@ -56,7 +60,7 @@ const steps: Step[] = [
   },
   {
     name: 'Team Solutions',
-    role: 'Optimus ERP, 2023 to now',
+    role: timeline.teamSolutions,
     href: projectPath(optimus),
     from: 2023,
     color: 'var(--color-optimus)',
@@ -69,7 +73,7 @@ const steps: Step[] = [
 const percent = (years: number) => `${((years / (endYear - firstYear)) * 100).toFixed(2)}%`;
 ---
 
-<section class="wrap timeline" aria-label="Career timeline">
+<section class="wrap timeline" aria-label={timeline.label}>
   <div class="years" aria-hidden="true">
     {years.map((year) => <span>{year}</span>)}
   </div>
@@ -77,7 +81,7 @@ const percent = (years: number) => `${((years / (endYear - firstYear)) * 100).to
     {
       steps.map((step) => (
         <li style={`margin-left: ${percent(step.from - firstYear)}`}>
-          <a href={step.href}>
+          <a href={href(step.href)}>
             <span class="label">
               <strong>{step.name}</strong> <span>{step.role}</span>
             </span>
@@ -101,10 +105,7 @@ const percent = (years: number) => `${((years / (endYear - firstYear)) * 100).to
       ))
     }
   </ol>
-  <p class="meta">
-    Before that: a professional bachelor in Multimedia &amp; Creative Technologies at Howest, 2018
-    to 2021.
-  </p>
+  <p class="meta">{timeline.before}</p>
 </section>
 
 <style>

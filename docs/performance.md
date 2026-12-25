@@ -44,7 +44,7 @@ first-run variance on shared CI runners.
 The audit runs against a local build, which has no analytics script. It fails when:
 
 - any route has a Lighthouse performance score below 90;
-- the home page transfers more than 8 kB of client-side JavaScript;
+- a home page transfers more than 8 kB of client-side JavaScript;
 - any other route transfers more than 1.5 kB of client-side JavaScript.
 
 The home page has its own budget because the planning demos are the main proof of
@@ -60,7 +60,8 @@ buttons with `:has()`, so they need no script. Add client-side JavaScript only w
 feature can't work without it and the audit still passes.
 
 The planning grids are rendered at build time by `src/demos/planning/render.ts`. The
-browser uses the same functions after a change, so the first view needs no script.
+browser uses the same functions after a change, so the first view needs no script. The page
+gives them their words as JSON, so the script is the same size in every language.
 
 Images live in `src/assets/` and go through `astro:assets`, which converts them to
 WebP and sets their size. Give large images `widths` and `sizes`. Only the portrait,

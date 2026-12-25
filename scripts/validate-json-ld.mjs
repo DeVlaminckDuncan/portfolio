@@ -187,20 +187,27 @@ for (const filePath of htmlFiles) {
   pageNodes.set(filePath, nodes);
 }
 
-const homePath = path.join(distDir, "index.html");
-assertPersonNode(pageNodes.get(homePath) ?? [], homePath);
+const languageDirs = ["", "nl", "fr"].map((language) => path.join(distDir, language));
 
-const projectDetailPages = htmlFiles.filter((filePath) => {
-  const relativePath = path.relative(distDir, filePath);
-  return (
-    relativePath.startsWith(`projects${path.sep}`) &&
-    relativePath !== path.join("projects", "index.html")
-  );
-});
-
-if (projectDetailPages.length === 0) {
-  errors.push("Expected at least one project detail page in dist/projects/*/index.html");
+for (const languageDir of languageDirs) {
+  const homePath = path.join(languageDir, "index.html");
+  assertPersonNode(pageNodes.get(homePath) ?? [], homePath);
 }
+
+const projectDetailPages = languageDirs.flatMap((languageDir) => {
+  const projectsDir = path.join(languageDir, "projects");
+  const pages = htmlFiles.filter(
+    (filePath) =>
+      filePath.startsWith(projectsDir + path.sep) &&
+      filePath !== path.join(projectsDir, "index.html"),
+  );
+
+  if (pages.length === 0) {
+    errors.push(`Expected at least one project detail page in ${projectsDir}`);
+  }
+
+  return pages;
+});
 
 for (const filePath of projectDetailPages) {
   const nodes = pageNodes.get(filePath) ?? [];

@@ -1,0 +1,27 @@
+---
+
+/** Page of one project, with its metadata in the page's language. */
+import type { ComponentProps } from 'astro/types';
+import type { Project } from '../data/projects';
+import { useLocale } from '../i18n';
+import { createProjectGraph } from '../utils/structuredData';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  project: Project;
+  tone: ComponentProps<typeof BaseLayout>['tone'];
+}
+
+const { project, tone } = Astro.props;
+const { locale, copy } = useLocale(Astro.currentLocale);
+const { seoTitle, seoDescription } = copy.projects[project.key];
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  tone={tone}
+  structuredData={createProjectGraph(project, locale, Astro.site ?? Astro.url)}
+>
+  <slot />
+</BaseLayout>

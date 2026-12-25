@@ -1,15 +1,16 @@
 ---
+
 import { emailHref, siteProfile } from '../data/siteProfile';
+import { useLocale } from '../i18n';
 import Button from './Button.astro';
+
+const { footer } = useLocale(Astro.currentLocale).copy;
 ---
 
 <footer data-tone="black">
   <div class="wrap section">
-    <h2 class="h2">Let’s talk.</h2>
-    <p>
-      Open to new opportunities. Based in Geraardsbergen, Belgium. I speak Dutch, English and
-      French.
-    </p>
+    <h2 class="h2">{footer.title}</h2>
+    <p>{footer.text}</p>
     <div class="actions">
       <Button href={emailHref} variant="light">{siteProfile.email}</Button>
       <Button href={siteProfile.linkedIn} variant="light">LinkedIn</Button>

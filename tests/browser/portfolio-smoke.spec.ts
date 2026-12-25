@@ -6,9 +6,23 @@ const projectRoutes = [
   "/projects/codifly-web-and-mobile-delivery/",
 ] as const;
 const routes = ["/", "/projects/", ...projectRoutes, "/about/", "/contact/"] as const;
-const cvHref = "/cv/CV-Duncan-De-Vlaminck-EN.pdf";
+const languages = [
+  { prefix: "", lang: "en", navigation: "Main", cv: "CV-Duncan-De-Vlaminck-EN.pdf" },
+  {
+    prefix: "/nl",
+    lang: "nl-BE",
+    navigation: "Hoofdnavigatie",
+    cv: "CV-Duncan-De-Vlaminck-NL.pdf",
+  },
+  {
+    prefix: "/fr",
+    lang: "fr-BE",
+    navigation: "Navigation principale",
+    cv: "CV-Duncan-De-Vlaminck-FR.pdf",
+  },
+] as const;
 
-const mainNavigation = (page: Page) => page.getByRole("navigation", { name: "Main" });
+const mainNavigation = (page: Page, name = "Main") => page.getByRole("navigation", { name });
 const demo = (page: Page, id: "project-planning" | "job-planning") =>
   page.locator(`[data-demo="${id}"]`);
 
@@ -27,7 +41,11 @@ const dragTo = async (page: Page, from: string, to: string) => {
 };
 
 test.describe("page health", () => {
-  for (const route of routes) {
+  const pages = languages.flatMap(({ prefix, lang, navigation }) =>
+    routes.map((route) => ({ route: `${prefix}${route}`, lang, navigation })),
+  );
+
+  for (const { route, lang, navigation } of pages) {
     test(`${route} renders without errors, broken images or horizontal overflow`, async ({
       page,
     }) => {
@@ -38,9 +56,10 @@ test.describe("page health", () => {
       page.on("pageerror", (error) => errors.push(error.message));
 
       await page.goto(route);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toBeVisible();
-      await expect(mainNavigation(page)).toBeVisible();
+      await expect(mainNavigation(page, navigation)).toBeVisible();
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -108,6 +127,83 @@ test.describe("getting around", () => {
   });
 });
 
+test.describe("languages", () => {
+  test("the language switcher keeps the page and the links keep the language", async ({ page }) => {
+    await page.goto("/projects/optimus-erp-platform/");
+    await page.getByRole("link", { name: /^NL/ }).click();
+    await expect(page).toHaveURL(/\/nl\/projects\/optimus-erp-platform\/$/);
+
+    await mainNavigation(page, "Hoofdnavigatie").getByRole("link", { name: "Over mij" }).click();
+    await expect(page).toHaveURL(/\/nl\/about\/$/);
+
+    await page.getByRole("link", { name: /^FR/ }).click();
+    await expect(page).toHaveURL(/\/fr\/about\/$/);
+    await expect(page.getByRole("link", { name: /^FR/ })).toHaveAttribute("aria-current", "true");
+
+    await page.getByRole("link", { name: /^EN/ }).click();
+    await expect(page).toHaveURL(/:\d+\/about\/$/);
+  });
+
+  test("links inside a translated page stay in that language", async ({ page }) => {
+    for (const { prefix } of languages.slice(1)) {
+      for (const route of routes) {
+        await page.goto(`${prefix}${route}`);
+        const strayLinks = await page
+          .locator('a[href^="/"]:not([hreflang]):not([download])')
+          .evaluateAll(
+            (links, start) =>
+              links
+                .map((link) => link.getAttribute("href"))
+                .filter((href) => !href?.startsWith(start)),
+            `${prefix}/`,
+          );
+        expect(strayLinks, `${prefix}${route}`).toEqual([]);
+      }
+    }
+  });
+
+  test("every page points search engines to its other languages", async ({ page }) => {
+    const site = "https://duncandevlaminck.be";
+    for (const { prefix } of languages) {
+      await page.goto(`${prefix}/about/`);
+      const alternates = await page
+        .locator('link[rel="alternate"]')
+        .evaluateAll((links) =>
+          links.map((link) => [link.getAttribute("hreflang"), link.getAttribute("href")]),
+        );
+      expect(alternates).toEqual([
+        ["en", `${site}/about/`],
+        ["nl-BE", `${site}/nl/about/`],
+        ["fr-BE", `${site}/fr/about/`],
+        ["x-default", `${site}/about/`],
+      ]);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        `${site}${prefix}/about/`,
+      );
+    }
+  });
+
+  test("the planning demos answer in the language of the page", async ({ page }) => {
+    await page.goto("/nl/");
+    let root = demo(page, "project-planning");
+    await root.locator('[data-job="c2"]').click();
+    await root.locator('[data-cell="1:4"]').click();
+    await expect(root.locator("[data-note]")).toHaveText(
+      "ELE-job verplaatst naar Havenschool, do 01/04.",
+    );
+    await expect(root.locator('[data-job="c4"]')).toContainText("7,5");
+
+    await page.goto("/fr/");
+    root = demo(page, "job-planning");
+    await root.locator('[data-job="j13"]').click();
+    await root.locator('[data-cell="KHA:3"]').click();
+    await expect(root.locator("[data-note]")).toHaveText(
+      "HEL218 est planifié pour Karim Haddad, mer. 31/03, mais un congé est prévu ce jour-là.",
+    );
+  });
+});
+
 test.describe("contact", () => {
   test("the contact page offers email, LinkedIn and the CV, without a form", async ({ page }) => {
     await page.goto("/contact/");
@@ -121,17 +217,24 @@ test.describe("contact", () => {
       "href",
       "https://www.linkedin.com/in/duncandv",
     );
-    const cv = main.getByRole("link", { name: "Download my CV" });
-    await expect(cv).toHaveAttribute("href", cvHref);
-    await expect(cv).toHaveAttribute("download", "CV-Duncan-De-Vlaminck-EN.pdf");
+    await expect(main.getByRole("link", { name: "Download my CV" })).toBeVisible();
     await expect(page.locator("form")).toHaveCount(0);
   });
 
-  test("the CV is served as a PDF", async ({ request }) => {
-    const response = await request.get(cvHref);
-    expect(response.ok()).toBe(true);
-    expect(response.headers()["content-type"]).toContain("application/pdf");
-  });
+  for (const { prefix, lang, cv } of languages) {
+    test(`the ${lang} pages offer the CV in that language as a PDF`, async ({ page, request }) => {
+      for (const route of ["/", "/about/", "/contact/"]) {
+        await page.goto(`${prefix}${route}`);
+        const link = page.getByRole("main").locator('a[href^="/cv/"]');
+        await expect(link).toHaveAttribute("href", `/cv/${cv}`);
+        await expect(link).toHaveAttribute("download", cv);
+      }
+
+      const response = await request.get(`/cv/${cv}`);
+      expect(response.ok()).toBe(true);
+      expect(response.headers()["content-type"]).toContain("application/pdf");
+    });
+  }
 });
 
 test.describe("Optimus screens", () => {

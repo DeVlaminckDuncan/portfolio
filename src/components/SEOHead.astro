@@ -1,38 +1,32 @@
 ---
+
 import { siteProfile } from '../data/siteProfile';
+import { defaultLocale, locales, useLocale, withoutLocale } from '../i18n';
 import type { JsonLdInput } from '../utils/structuredData';
 import { serializeJsonLd } from '../utils/structuredData';
 
-interface SEOImage {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
   ogType?: 'website' | 'article';
-  image?: SEOImage;
   structuredData?: JsonLdInput;
 }
 
 const siteName = siteProfile.name;
-const defaultDescription =
-  'Duncan De Vlaminck is a software engineer who builds ERP, web and mobile software, and ships with AI.';
-
-const {
-  title = siteName,
-  description = defaultDescription,
-  ogType = 'website',
-  image = siteProfile.image,
-  structuredData,
-} = Astro.props;
+const { title, description, ogType = 'website', structuredData } = Astro.props;
+const { locale, copy } = useLocale(Astro.currentLocale);
+const image = { ...siteProfile.image, ...copy.socialImage };
 
 const siteUrl = Astro.site ?? Astro.url;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const imageUrl = new URL(image.src, siteUrl);
+const path = withoutLocale(Astro.url.pathname);
+const alternates = locales.map(({ code, copy }) => ({
+  code,
+  hreflang: copy.htmlLang,
+  ogLocale: copy.ogLocale,
+  url: new URL(useLocale(code).href(path), siteUrl),
+}));
 ---
 
 <title>{title}</title>
@@ -40,12 +34,24 @@ const imageUrl = new URL(image.src, siteUrl);
 <meta name="robots" content="index, follow" />
 <meta name="generator" content={Astro.generator} />
 <link rel="canonical" href={canonicalUrl} />
+{alternates.map(({ hreflang, url }) => <link rel="alternate" hreflang={hreflang} href={url} />)}
+<link
+  rel="alternate"
+  hreflang="x-default"
+  href={alternates.find(({ code }) => code === defaultLocale)?.url}
+/>
 <link rel="sitemap" href="/sitemap-index.xml" />
 
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content={copy.ogLocale} />
+{
+  alternates
+    .filter(({ code }) => code !== locale)
+    .map(({ ogLocale }) => <meta property="og:locale:alternate" content={ogLocale} />)
+}
 <meta property="og:site_name" content={siteName} />
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:secure_url" content={imageUrl} />

@@ -1,13 +1,14 @@
 import { type BoardItem, setUpBoard } from "./board";
 import {
+  allDays,
   canPlanJobOn,
-  days,
   initialProjectJobs,
   initialTechnicianJobs,
   lockedMessage,
   type MoveResult,
   moveProjectJob,
   moveTechnicianJob,
+  type PlanningCopy,
   planSkill,
   projects,
   TODAY,
@@ -39,8 +40,8 @@ const setUpChoice = (root: HTMLElement, name: string, onChoose: (value: string) 
   }
 };
 
-const setUpProjectPlanning = (root: HTMLElement) => {
-  const view: ProjectView = { jobs: initialProjectJobs, filter: "", activeProject: 2 };
+const setUpProjectPlanning = (root: HTMLElement, copy: PlanningCopy) => {
+  const view: ProjectView = { copy, jobs: initialProjectJobs, filter: "", activeProject: 2 };
   const grid = required(root, "[data-grid]");
   const note = required(root, "[data-note]");
   const findJob = (id: string) => view.jobs.find((job) => job.id === id);
@@ -55,12 +56,13 @@ const setUpProjectPlanning = (root: HTMLElement) => {
 
   setUpBoard({
     root: required(root, "[data-board]"),
+    copy,
     announce: (message) => {
       note.textContent = message;
     },
     locked: (item) => {
       const job = item.kind === "job" ? findJob(item.id) : undefined;
-      return job ? lockedMessage(job) : null;
+      return job ? lockedMessage(copy, job) : null;
     },
     blockedRows: (item: BoardItem) => {
       const job = item.kind === "job" ? findJob(item.id) : undefined;
@@ -74,8 +76,8 @@ const setUpProjectPlanning = (root: HTMLElement) => {
       const [projectId, day] = cell.split(":").map(Number);
       const result =
         item.kind === "skill"
-          ? planSkill(view.jobs, item.code, item.projectId, projectId, day)
-          : moveProjectJob(view.jobs, item.id, projectId, day);
+          ? planSkill(copy, view.jobs, item.code, item.projectId, projectId, day)
+          : moveProjectJob(copy, view.jobs, item.id, projectId, day);
       if (result.jobs !== view.jobs) view.activeProject = projectId;
       view.jobs = result.jobs;
       note.textContent = result.message;
@@ -86,13 +88,14 @@ const setUpProjectPlanning = (root: HTMLElement) => {
       if (!job) return null;
       const project = projects[projects.findIndex(({ id }) => id === job.project) + rows];
       const day = job.day + columns;
-      return project && day in days ? `${project.id}:${day}` : null;
+      return project && day in allDays ? `${project.id}:${day}` : null;
     },
   });
 };
 
-const setUpJobPlanning = (root: HTMLElement) => {
+const setUpJobPlanning = (root: HTMLElement, copy: PlanningCopy) => {
   const view: TechnicianView = {
+    copy,
     jobs: initialTechnicianJobs,
     filter: "",
     skill: "All",
@@ -122,17 +125,19 @@ const setUpJobPlanning = (root: HTMLElement) => {
 
   setUpBoard({
     root: required(root, "[data-board]"),
+    copy,
     announce: (message) => {
       note.textContent = message;
     },
     locked: (item) => {
       const job = item.kind === "job" ? findJob(item.id) : undefined;
-      return job ? lockedMessage(job) : null;
+      return job ? lockedMessage(copy, job) : null;
     },
     drop: (item, cell) => {
       if (item.kind !== "job") return;
       const [technician, day] = cell.split(":");
       const result: MoveResult<TechnicianView["jobs"][number]> = moveTechnicianJob(
+        copy,
         view.jobs,
         item.id,
         technician === "unassigned" ? null : technician,
@@ -156,5 +161,9 @@ const setUpJobPlanning = (root: HTMLElement) => {
 
 const projectPlanning = document.querySelector<HTMLElement>("[data-demo='project-planning']");
 const jobPlanning = document.querySelector<HTMLElement>("[data-demo='job-planning']");
-if (projectPlanning) setUpProjectPlanning(projectPlanning);
-if (jobPlanning) setUpJobPlanning(jobPlanning);
+const copyElement = document.querySelector("[data-planning-copy]");
+if (projectPlanning && jobPlanning && copyElement) {
+  const copy: PlanningCopy = JSON.parse(copyElement.textContent ?? "");
+  setUpProjectPlanning(projectPlanning, copy);
+  setUpJobPlanning(jobPlanning, copy);
+}

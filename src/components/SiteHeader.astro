@@ -1,29 +1,49 @@
 ---
+
+import { localePath, locales, useLocale, withoutLocale } from '../i18n';
+
 interface Props {
   tone: string;
 }
 
 const { tone } = Astro.props;
-const currentPath = Astro.url.pathname;
+const { locale, copy, href } = useLocale(Astro.currentLocale);
+const { header } = copy;
+const currentPath = withoutLocale(Astro.url.pathname);
 const navItems = [
-  { href: '/projects/', label: 'Work' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
+  { path: '/projects/', label: header.work },
+  { path: '/about/', label: header.about },
+  { path: '/contact/', label: header.contact },
 ];
 ---
 
 <header data-tone={tone}>
   <div class="wrap site-header">
-    <a class="site-header__name" href="/" data-astro-prefetch>Duncan De Vlaminck</a>
-    <nav aria-label="Main">
+    <a class="site-header__name" href={href('/')} data-astro-prefetch>Duncan De Vlaminck</a>
+    <nav class="site-header__pages" aria-label={header.navigation}>
       {
-        navItems.map(({ href, label }) => (
+        navItems.map(({ path, label }) => (
           <a
-            href={href}
-            aria-current={currentPath.startsWith(href) ? 'page' : undefined}
+            href={href(path)}
+            aria-current={currentPath.startsWith(path) ? 'page' : undefined}
             data-astro-prefetch
           >
             {label}
+          </a>
+        ))
+      }
+    </nav>
+    <nav class="site-header__languages" aria-label={header.languages}>
+      {
+        locales.map(({ code, name, copy }) => (
+          <a
+            href={localePath(code, currentPath)}
+            hreflang={copy.htmlLang}
+            lang={copy.htmlLang}
+            aria-current={code === locale ? 'true' : undefined}
+          >
+            {code.toUpperCase()}
+            <span class="sr-only">, {name}</span>
           </a>
         ))
       }
@@ -62,5 +82,28 @@ const navItems = [
   nav {
     display: flex;
     gap: 1.625rem;
+  }
+
+  .site-header__languages {
+    gap: 0.25rem;
+    font-size: var(--text-small);
+  }
+
+  .site-header__languages a {
+    position: relative;
+    min-width: 2.25rem;
+    justify-content: center;
+  }
+
+  /* On a phone the languages stay beside the name and the pages get their own row. */
+  @media (max-width: 47.9375rem) {
+    .site-header__languages {
+      margin-right: -0.5rem;
+    }
+
+    .site-header__pages {
+      width: 100%;
+      order: 1;
+    }
   }
 </style>

@@ -1,0 +1,101 @@
+---
+
+import { Image } from 'astro:assets';
+import logo from '../../../assets/logo-optimus-full.png';
+import Button from '../../../components/Button.astro';
+import DetailList from '../../../components/DetailList.astro';
+import EmailToErp from '../../../components/EmailToErp.astro';
+import NextProject from '../../../components/NextProject.astro';
+import OptimusGo from '../../../components/OptimusGo.astro';
+import OptimusHome from '../../../components/OptimusHome.astro';
+import ProjectFacts from '../../../components/ProjectFacts.astro';
+import { mvEvents, optimus } from '../../../data/projects';
+import { getLocalePaths, useLocale } from '../../../i18n';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { copy, href } = useLocale(Astro.currentLocale);
+const { optimusPage } = copy;
+---
+
+<ProjectLayout project={optimus} tone="black">
+  <section class="hero" data-tone="black">
+    <div class="wrap">
+      <Image class="logo" src={logo} alt={optimusPage.logoAlt} width={470} loading="eager" />
+      <h1 class="h1">{optimusPage.title}</h1>
+      <OptimusHome theme="blue">
+        <p class="lead">{optimusPage.lead}</p>
+      </OptimusHome>
+      <div class="facts">
+        <ProjectFacts
+          position={optimusPage.role}
+          where="Team Solutions, Ternat"
+          when={optimusPage.when}
+          builtWith={optimusPage.builtWith}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="h2 list-heading">{optimusPage.tasksTitle}</h2>
+    <DetailList items={Object.values(optimusPage.tasks)} />
+    <div class="try"><Button href={href('/#planning')}>{optimusPage.tryDemos}</Button></div>
+  </section>
+
+  <section class="section" data-tone="grey">
+    <div class="wrap">
+      <div class="split email-intro">
+        <h2 class="h2">{optimusPage.emailTitle}</h2>
+        <p class="text">{optimusPage.emailText}</p>
+      </div>
+      <EmailToErp />
+    </div>
+    <div class="wrap section">
+      <h3 class="h3 tools-heading">{optimusPage.toolsTitle}</h3>
+      <DetailList headingLevel={4} items={Object.values(optimusPage.tools)} />
+    </div>
+    <OptimusGo />
+  </section>
+
+  <NextProject project={mvEvents} />
+</ProjectLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(2rem, 4vw, 3.75rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .logo {
+    width: clamp(12.5rem, 20vw, 16.5rem);
+    padding: 0.875rem 1.25rem;
+    background: var(--color-white);
+  }
+
+  h1 {
+    max-width: 62.5rem;
+    margin-block: clamp(1.75rem, 3vw, 2.75rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .facts {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .list-heading {
+    margin-bottom: var(--heading-gap);
+  }
+
+  .try {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-black);
+  }
+
+  .email-intro {
+    align-items: flex-end;
+  }
+
+  .tools-heading {
+    margin-bottom: 2rem;
+  }
+</style>

@@ -1,17 +1,20 @@
 ---
+
 import { type Project, projectPath } from '../data/projects';
+import { useLocale } from '../i18n';
 
 interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
+const { copy, href } = useLocale(Astro.currentLocale);
 ---
 
-<nav data-tone="orange" aria-label="Next project">
-  <a class="wrap" href={projectPath(project)} data-astro-prefetch>
-    <span>Next project</span>
-    <strong class="h3">{project.title}</strong>
+<nav data-tone="orange" aria-label={copy.nextProject}>
+  <a class="wrap" href={href(projectPath(project))} data-astro-prefetch>
+    <span>{copy.nextProject}</span>
+    <strong class="h3">{copy.projects[project.key].title}</strong>
   </a>
 </nav>
 

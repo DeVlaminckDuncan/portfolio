@@ -3,12 +3,15 @@
  * A mouse or pen drags. A tap selects an item, and a second tap on a cell drops it there.
  * Arrow keys move the focused job one cell.
  */
+import type { PlanningCopy } from "./model";
+
 export type BoardItem =
   | { kind: "job"; id: string }
   | { kind: "skill"; code: string; projectId: number };
 
 interface BoardOptions {
   root: HTMLElement;
+  copy: Pick<PlanningCopy, "selected" | "nothingSelected">;
   /** Move the item to a cell and render again. */
   drop: (item: BoardItem, cell: string) => void;
   /** Cell next to the job in the given direction, or null at the edge. */
@@ -48,7 +51,7 @@ const closest = (target: EventTarget | null, selector: string) =>
   target instanceof Element ? target.closest<HTMLElement>(selector) : null;
 
 export const setUpBoard = (options: BoardOptions) => {
-  const { root, drop, neighbour, locked, blockedRows, announce } = options;
+  const { root, copy, drop, neighbour, locked, blockedRows, announce } = options;
   let selected: BoardItem | null = null;
   let ignoreClick = false;
 
@@ -149,9 +152,7 @@ export const setUpBoard = (options: BoardOptions) => {
       const reason = locked(item);
       const alreadySelected = source.classList.contains("is-selected");
       select(reason || alreadySelected ? null : item);
-      announce(
-        reason ?? (alreadySelected ? "Nothing selected." : "Selected. Now pick a day in the grid."),
-      );
+      announce(reason ?? (alreadySelected ? copy.nothingSelected : copy.selected));
       return;
     }
 
@@ -162,7 +163,7 @@ export const setUpBoard = (options: BoardOptions) => {
   root.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && selected) {
       select(null);
-      announce("Nothing selected.");
+      announce(copy.nothingSelected);
       return;
     }
 
