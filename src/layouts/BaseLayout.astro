@@ -17,7 +17,6 @@ interface Props {
 }
 
 const { title, description, tone = 'orange', filled = false, structuredData } = Astro.props;
-const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
 ---
 
 <!doctype html>
@@ -28,14 +27,6 @@ const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYT
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
     <SEOHead title={title} description={description} structuredData={structuredData} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    {
-      cloudflareWebAnalyticsToken && (
-        <>
-          <link rel="preconnect" href="https://static.cloudflareinsights.com" crossorigin />
-          <link rel="preconnect" href="https://cloudflareinsights.com" crossorigin />
-        </>
-      )
-    }
   </head>
   <body data-tone={filled ? tone : undefined}>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -44,16 +35,6 @@ const cloudflareWebAnalyticsToken = import.meta.env.PUBLIC_CLOUDFLARE_WEB_ANALYT
       <slot />
     </main>
     {!filled && <SiteFooter />}
-    {
-      cloudflareWebAnalyticsToken && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: cloudflareWebAnalyticsToken })}
-        />
-      )
-    }
   </body>
 </html>
 

@@ -37,21 +37,21 @@ environments:
 | `BUN_VERSION` | `1.3.9` | Matches the repository `packageManager` setting. |
 | `NODE_VERSION` | `22.16.0` | Pins the Cloudflare Pages build image to the Node 22 runtime line. |
 
-Configure this variable only in the production Pages environment:
+## Web Analytics
 
-| Variable | Value | Purpose |
-| :-- | :-- | :-- |
-| `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` | Cloudflare Web Analytics site token | Enables the Cloudflare Web Analytics beacon in production builds. |
+Cloudflare adds the Web Analytics script to every page on `duncandevlaminck.be`. The
+repository has no analytics code. Adding the script to the layout as well would count
+each visit twice.
 
-Do not configure `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` in local development or
-preview deployments unless tracking scope changes in a future issue. The shared
-Astro layout only renders the analytics script when this token is present, which
-keeps local builds, preview deployments, and the default performance audit free
-of client-side analytics JavaScript.
+Local builds, preview deployments and `portfolio-a8o.pages.dev` have no analytics
+script.
 
-Keep Cloudflare Pages Web Analytics auto-injection disabled for this project.
-Analytics is integrated through repository markup so the tracking behavior stays
-explicit and duplicate beacons are avoided.
+The Content Security Policy in `public/_headers` allows the two Cloudflare hosts that
+the script uses. Keep them there while analytics is on.
+
+To change the setting, open Web Analytics in the Cloudflare dashboard and select the
+site. An API token needs the Account Settings permission: Read to view the
+setting, Write to change it.
 
 ## Custom Domain
 
@@ -62,6 +62,11 @@ these custom domains attached and active:
 | :-- | :-- | :-- | :-- |
 | `duncandevlaminck.be` | `CNAME` | `portfolio-a8o.pages.dev` | enabled |
 | `www.duncandevlaminck.be` | `CNAME` | `portfolio-a8o.pages.dev` | enabled |
+
+`https://duncandevlaminck.be` is the main address. A redirect rule in the Cloudflare
+zone, "Redirect www to the apex domain", sends every `www` request there with HTTP 301
+and keeps the path and query string. Keep the `www` DNS record proxied, because the rule
+only runs on proxied traffic.
 
 The apex `TXT` record with `v=spf1 -all` is unrelated to Pages and should stay
 in place unless email policy changes.
@@ -75,30 +80,14 @@ bun run check:ci
 bun run build
 ```
 
-For analytics changes, also verify both build modes from the repository root:
+After pushing to `main`, check that:
 
-```sh
-bun run build
-rg "static.cloudflareinsights.com" dist
-```
-
-The `rg` command must return no matches when
-`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is unset.
-
-```sh
-PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN=<production token> bun run build
-rg "static.cloudflareinsights.com" dist
-```
-
-The `rg` command must return matches in generated HTML when the production token
-is set.
-
-After pushing to `main`, verify the latest Cloudflare Pages production
-deployment succeeds and that the production URL and custom domains return HTTP
-200. Then confirm `https://duncandevlaminck.be` HTML includes
-`https://static.cloudflareinsights.com/beacon.min.js`, visit the production site
-once, and confirm recent traffic appears in Cloudflare Web Analytics after the
-data has had a few minutes to ingest.
+- the latest Cloudflare Pages production deployment succeeds;
+- `https://duncandevlaminck.be` returns HTTP 200;
+- `https://www.duncandevlaminck.be/about/?a=1` redirects to
+  `https://duncandevlaminck.be/about/?a=1` with HTTP 301;
+- a page on the production domain, opened in a browser, loads
+  `static.cloudflareinsights.com/beacon.min.js` once.
 
 ## Troubleshooting
 
