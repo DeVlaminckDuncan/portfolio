@@ -30,11 +30,18 @@ const { codiflyPage } = useLocale(Astro.currentLocale).copy;
   </section>
 
   <section class="wrap section">
-    <h2 class="h2 list-heading">{codiflyPage.tasksTitle}</h2>
-    <DetailList items={Object.values(codiflyPage.tasks)} />
+    <h2 class="h2 list-heading">{codiflyPage.projectsTitle}</h2>
+    <DetailList items={Object.values(codiflyPage.projects)} />
     <div class="note">
       <p>{codiflyPage.note}</p>
       <a class="link" href="https://codifly.be/en">{codiflyPage.visit}</a>
+    </div>
+  </section>
+
+  <section data-tone="grey">
+    <div class="wrap section">
+      <h2 class="h2 list-heading">{codiflyPage.tasksTitle}</h2>
+      <DetailList items={Object.values(codiflyPage.tasks)} />
     </div>
   </section>
 
