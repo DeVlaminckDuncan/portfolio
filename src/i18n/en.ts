@@ -60,7 +60,7 @@ export const en = {
     seeWork: "See my work",
     optimus: {
       title: "Optimus, the ERP I work on",
-      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. Around 20 companies use it, with about 1,000 users between them. Many of those are technicians on the mobile apps. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
+      text: "Service and project companies run their whole business in it, from the first quotation to the last invoice. Around 20 customers use it, with about 1,000 users between them. Many of those are technicians on the mobile apps. At Team Solutions I build new features and rebuild old FileMaker screens with JavaScript. I’m also helping move our customers’ applications from our own Belgian infrastructure to Azure.",
       link: "Read more about my work on Optimus",
     },
     planning: {

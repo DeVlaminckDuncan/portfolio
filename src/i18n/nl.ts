@@ -62,7 +62,7 @@ export const nl: Copy = {
     seeWork: "Bekijk mijn werk",
     optimus: {
       title: "Optimus, het ERP waaraan ik werk",
-      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Een twintigtal bedrijven werkt ermee, samen goed voor ongeveer 1.000 gebruikers. Veel van hen zijn techniekers die de mobiele apps gebruiken. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
+      text: "Service- en projectbedrijven regelen er hun hele werking mee, van de eerste offerte tot de laatste factuur. Een twintigtal klanten werkt ermee, samen goed voor ongeveer 1.000 gebruikers. Veel van hen zijn techniekers die de mobiele apps gebruiken. Bij Team Solutions bouw ik nieuwe functies en maak ik oude FileMaker-schermen opnieuw met JavaScript. Ik help ook om de applicaties van onze klanten te verhuizen van onze eigen Belgische infrastructuur naar Azure.",
       link: "Lees meer over mijn werk aan Optimus",
     },
     planning: {

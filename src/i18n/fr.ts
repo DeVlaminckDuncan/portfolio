@@ -65,7 +65,7 @@ export const fr: Copy = {
     seeWork: "Voir mes projets",
     optimus: {
       title: "Optimus, l’ERP sur lequel je travaille",
-      text: "Des entreprises de services et de projets y gèrent toute leur activité, du premier devis à la dernière facture. Une vingtaine d’entreprises l’utilisent, soit environ 1\u00a0000 utilisateurs, dont beaucoup de techniciens sur les applications mobiles. Chez Team Solutions, je développe de nouvelles fonctionnalités et je refais d’anciens écrans FileMaker en JavaScript. Je participe aussi à la migration des applications de nos clients de notre propre infrastructure belge vers Azure.",
+      text: "Des entreprises de services et de projets y gèrent toute leur activité, du premier devis à la dernière facture. Une vingtaine de clients l’utilisent, soit environ 1\u00a0000 utilisateurs, dont beaucoup de techniciens sur les applications mobiles. Chez Team Solutions, je développe de nouvelles fonctionnalités et je refais d’anciens écrans FileMaker en JavaScript. Je participe aussi à la migration des applications de nos clients de notre propre infrastructure belge vers Azure.",
       link: "En savoir plus sur mon travail sur Optimus",
     },
     planning: {
