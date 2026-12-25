@@ -106,9 +106,8 @@ verification steps are documented in [`docs/deployment.md`](docs/deployment.md).
 - SEO metadata and JSON-LD structured data are generated from shared profile
   and project content.
 - The repository currently has no blog, CMS, backend, authentication, or
-  deployment adapter. Cloudflare Web Analytics is available as a
-  production-only build-time integration when the Pages environment provides its
-  public token.
+  deployment adapter. Cloudflare adds its Web Analytics script to the
+  production domain, so the repository has no analytics code.
 - Documentation should stay useful for both humans and coding agents. Rules for
   coding agents are in [`AGENTS.md`](AGENTS.md).
 - Do not include private client, employer-sensitive, or non-public project

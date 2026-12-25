@@ -2,9 +2,8 @@
 
 The site is static. Pages load one small script that prefetches internal links. The
 home page also loads the planning demos, and pages with Optimus screenshots have a
-few inline lines that open the larger view. Production builds may include the
-approved Cloudflare Web Analytics beacon when
-`PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` is configured in Cloudflare Pages.
+few inline lines that open the larger view. On the production domain, Cloudflare also
+adds its Web Analytics script.
 
 ## Baseline
 
@@ -42,7 +41,7 @@ Lighthouse threshold, approved runtime byte budget, and report output. The audit
 performs one discarded Lighthouse warm-up pass before scoring routes to reduce
 first-run variance on shared CI runners.
 
-The default audit runs without the production analytics token. It fails when:
+The audit runs against a local build, which has no analytics script. It fails when:
 
 - any route has a Lighthouse performance score below 90;
 - the home page transfers more than 8 kB of client-side JavaScript;
@@ -62,9 +61,6 @@ feature can't work without it and the audit still passes.
 
 The planning grids are rendered at build time by `src/demos/planning/render.ts`. The
 browser uses the same functions after a change, so the first view needs no script.
-
-Leave `PUBLIC_CLOUDFLARE_WEB_ANALYTICS_TOKEN` unset for local development, preview
-deployments and audits, so the budget measures the site's own scripts.
 
 Images live in `src/assets/` and go through `astro:assets`, which converts them to
 WebP and sets their size. Give large images `widths` and `sizes`. Only the portrait,
