@@ -120,7 +120,7 @@ export const en = {
   optimusGo: {
     intro: {
       before:
-        "Three phone apps that go with Optimus. My part in them was small, but they show how far the platform reaches. All three are on ",
+        "Three phone apps that go with Optimus. I worked on their development for a few months in 2023, and got several customers’ Optimus applications ready for them. All three are on ",
       link: "Google Play",
       after: ", and Go Field is in the App Store too.",
     },

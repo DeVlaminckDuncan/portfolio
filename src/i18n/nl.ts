@@ -123,7 +123,7 @@ export const nl: Copy = {
   optimusGo: {
     intro: {
       before:
-        "Drie telefoonapps die bij Optimus horen. Mijn aandeel erin was klein, maar ze tonen hoe ver het platform reikt. Ze staan alle drie op ",
+        "Drie telefoonapps die bij Optimus horen. In 2023 heb ik er enkele maanden aan meegebouwd, en ik heb de Optimus-applicaties van verschillende klanten ervoor klaargemaakt. Ze staan alle drie op ",
       link: "Google Play",
       after: ", en Go Field staat ook in de App Store.",
     },

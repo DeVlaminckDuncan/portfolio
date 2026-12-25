@@ -125,7 +125,7 @@ export const fr: Copy = {
   optimusGo: {
     intro: {
       before:
-        "Trois applications mobiles qui complètent Optimus. Ma contribution était limitée, mais elles montrent jusqu’où va la plateforme. Toutes les trois sont sur ",
+        "Trois applications mobiles qui complètent Optimus. J’ai participé à leur développement pendant quelques mois en 2023, et j’ai préparé les applications Optimus de plusieurs clients à leur utilisation. Toutes les trois sont sur ",
       link: "Google Play",
       after: ", et Go Field est aussi dans l’App Store.",
     },
