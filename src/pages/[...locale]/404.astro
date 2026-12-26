@@ -1,0 +1,39 @@
+---
+
+import LinkRows from '../../components/LinkRows.astro';
+import { getLocalePaths, useLocale } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const getStaticPaths = getLocalePaths;
+
+const { copy, href } = useLocale(Astro.currentLocale);
+const { notFound } = copy;
+const rows = [
+  { ...notFound.home, href: href('/'), prefetch: true },
+  { ...notFound.work, href: href('/projects/'), prefetch: true },
+  { ...notFound.planning, href: href('/#planning'), prefetch: true },
+  { ...notFound.contact, href: href('/contact/'), prefetch: true },
+];
+---
+
+<BaseLayout title={notFound.seoTitle} description={notFound.lead} tone="black" filled notFound>
+  <div class="wrap not-found">
+    <h1 class="h1">{notFound.title}</h1>
+    <p class="lead">{notFound.lead}</p>
+    <LinkRows rows={rows} />
+  </div>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem);
+  }
+
+  h1 {
+    font-size: clamp(2.625rem, 9vw, 8.25rem);
+  }
+
+  .lead {
+    margin-block: 1.75rem clamp(2.5rem, 5vw, 4.5rem);
+  }
+</style>

@@ -48,7 +48,7 @@ const getFreePort = () =>
     });
   });
 
-const findIndexFiles = (directory) => {
+const findPageFiles = (directory) => {
   const entries = readdirSync(directory);
   const files = [];
 
@@ -57,8 +57,8 @@ const findIndexFiles = (directory) => {
     const stats = statSync(path);
 
     if (stats.isDirectory()) {
-      files.push(...findIndexFiles(path));
-    } else if (entry === "index.html") {
+      files.push(...findPageFiles(path));
+    } else if (entry === "index.html" || entry === "404.html") {
       files.push(path);
     }
   }
@@ -66,7 +66,11 @@ const findIndexFiles = (directory) => {
   return files;
 };
 
-const routeFromIndexFile = (file) => {
+const routeFromPageFile = (file) => {
+  if (file.endsWith("404.html")) {
+    return `/${relative(distDir, file).split(sep).join("/")}`;
+  }
+
   const routeDirectory = relative(distDir, dirname(file)).split(sep).join("/");
   return routeDirectory === "" ? "/" : `/${routeDirectory}/`;
 };
@@ -76,7 +80,7 @@ const discoverRoutes = () => {
     throw new Error("Missing dist/. Run `bun run build` before auditing performance.");
   }
 
-  const routes = findIndexFiles(distDir).map(routeFromIndexFile).sort();
+  const routes = findPageFiles(distDir).map(routeFromPageFile).sort();
 
   if (routes.length === 0) {
     throw new Error("No generated HTML routes found in dist/.");

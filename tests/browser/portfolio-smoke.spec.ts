@@ -42,7 +42,7 @@ const dragTo = async (page: Page, from: string, to: string) => {
 
 test.describe("page health", () => {
   const pages = languages.flatMap(({ prefix, lang, navigation }) =>
-    routes.map((route) => ({ route: `${prefix}${route}`, lang, navigation })),
+    [...routes, "/404.html"].map((route) => ({ route: `${prefix}${route}`, lang, navigation })),
   );
 
   for (const { route, lang, navigation } of pages) {
@@ -143,6 +143,38 @@ test.describe("getting around", () => {
 
     await page.getByRole("link", { name: "See the M&V Events app" }).click();
     await expect(page).toHaveURL(/\/projects\/m-v-events-mobile-app\/$/);
+  });
+});
+
+test.describe("page not found", () => {
+  test("an address that does not exist shows the 404 page", async ({ page }) => {
+    const response = await page.goto("/does-not-exist/");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page doesn’t exist.");
+
+    await page.getByRole("link", { name: /Planning demos$/ }).click();
+    await expect(page).toHaveURL(/:\d+\/#planning$/);
+    await expect(page.locator("#planning")).toBeInViewport();
+  });
+
+  test("each language has its own page, which search engines skip", async ({ page }) => {
+    for (const { prefix } of languages) {
+      await page.goto(`${prefix}/404.html`);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+      await expect(page.locator('link[rel="canonical"], link[rel="alternate"]')).toHaveCount(0);
+
+      const links = (selector: string) =>
+        page
+          .locator(selector)
+          .evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
+      expect(await links("main a")).toEqual([
+        `${prefix}/`,
+        `${prefix}/projects/`,
+        `${prefix}/#planning`,
+        `${prefix}/contact/`,
+      ]);
+      expect(await links("a[hreflang]")).toEqual(["/", "/nl/", "/fr/"]);
+    }
   });
 });
 

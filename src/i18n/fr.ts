@@ -229,6 +229,19 @@ export const fr: Copy = {
     place: "Grammont (Geraardsbergen), Belgique",
   },
 
+  notFound: {
+    seoTitle: "Page introuvable | Duncan De Vlaminck",
+    title: "Cette page n’existe pas.",
+    lead: "Le lien n’est peut-être plus à jour, ou l’adresse contient une faute de frappe. Ces pages-ci fonctionnent.",
+    home: { label: "Qui je suis et ce que je développe", text: "Accueil" },
+    work: { label: "Optimus, M&V Events et Codifly", text: "Projets" },
+    planning: {
+      label: "Deux petites versions d’outils que j’ai développés",
+      text: "Démos de planning",
+    },
+    contact: { label: "E-mail, LinkedIn et CV", text: "Contact" },
+  },
+
   work: {
     seoTitle: "Projets | Duncan De Vlaminck",
     seoDescription:

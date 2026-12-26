@@ -18,6 +18,7 @@ output from `bun run build`.
 | `/projects/codifly-web-and-mobile-delivery/` | 100 |
 | `/projects/m-v-events-mobile-app/` | 100 |
 | `/projects/optimus-erp-platform/` | 100 |
+| `/404.html` | 100 |
 
 The audit covers the Dutch and French versions of these routes too.
 
@@ -30,7 +31,7 @@ bun run audit:accessibility
 ```
 
 The command builds the site, starts `astro preview`, audits every generated
-`dist/**/index.html` route with Lighthouse, and writes JSON reports to
+`index.html` and `404.html` page in `dist/` with Lighthouse, and writes JSON reports to
 `.lighthouse/accessibility/`.
 
 The audit fails when any route has a Lighthouse accessibility score below 100.

@@ -15,10 +15,19 @@ interface Props {
   tone?: 'orange' | 'black' | 'charcoal' | 'blue';
   /** Fill the whole page with the tone and leave out the footer. */
   filled?: boolean;
+  /** For the 404 page. Search engines skip it, and the language links go to the home page. */
+  notFound?: boolean;
   structuredData?: JsonLdInput;
 }
 
-const { title, description, tone = 'orange', filled = false, structuredData } = Astro.props;
+const {
+  title,
+  description,
+  tone = 'orange',
+  filled = false,
+  notFound = false,
+  structuredData,
+} = Astro.props;
 const { copy } = useLocale(Astro.currentLocale);
 ---
 
@@ -28,12 +37,17 @@ const { copy } = useLocale(Astro.currentLocale);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
-    <SEOHead title={title} description={description} structuredData={structuredData} />
+    <SEOHead
+      title={title}
+      description={description}
+      noIndex={notFound}
+      structuredData={structuredData}
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body data-tone={filled ? tone : undefined}>
     <a class="skip-link" href="#main-content">{copy.header.skipLink}</a>
-    <SiteHeader tone={tone} />
+    <SiteHeader tone={tone} path={notFound ? '/' : undefined} />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

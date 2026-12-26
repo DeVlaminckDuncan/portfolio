@@ -25,7 +25,7 @@ bun run audit:performance
 ```
 
 The command builds the site, starts `astro preview`, audits every generated
-`dist/**/index.html` route with Lighthouse, and writes JSON reports to
+`index.html` and `404.html` page in `dist/` with Lighthouse, and writes JSON reports to
 `.lighthouse/`.
 
 CI runs the same budget audit against the `dist/` directory created by the

@@ -1,0 +1,47 @@
+---
+
+interface Props {
+  rows: { label: string; text: string; href: string; download?: string; prefetch?: boolean }[];
+}
+
+const { rows } = Astro.props;
+---
+
+<ul>
+  {
+    rows.map(({ label, text, href, download, prefetch }) => (
+      <li>
+        <a href={href} download={download} data-astro-prefetch={prefetch}>
+          <span>{label}</span>
+          <strong class="h3">{text}</strong>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    border-bottom: 2px solid;
+  }
+
+  a {
+    display: block;
+    padding-block: clamp(1.375rem, 3vw, 2.375rem);
+    border-top: 2px solid;
+    text-decoration: none;
+  }
+
+  strong {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: clamp(1.375rem, 5vw, 4.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.15em;
+  }
+</style>
