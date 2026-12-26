@@ -8,3 +8,4 @@ dependencies:
     - cursor/plugins/pstack/skills/unslop#2f87c854fe3e2fcda44ca86b46ede35aad3c46b7
     - mattpocock/skills/skills/productivity/grilling#72188b29f453b07d5759c56e303e1542cb1cea92
     - mattpocock/skills/skills/engineering/pr#72188b29f453b07d5759c56e303e1542cb1cea92
+    - pbakaus/impeccable/.claude/skills/impeccable#2160106898cabc7f9ba307d0dc02f1facd055cd2
