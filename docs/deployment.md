@@ -37,6 +37,16 @@ environments:
 | `BUN_VERSION` | `1.3.9` | Matches the repository `packageManager` setting. |
 | `NODE_VERSION` | `22.16.0` | Pins the Cloudflare Pages build image to the Node 22 runtime line. |
 
+## Pages that don't exist
+
+Cloudflare Pages answers an unknown address with HTTP 404 and the nearest `404.html`, so
+`/nl/` and `/fr/` need their own copy. Without a `404.html` in the root of `dist/`, Cloudflare
+shows the home page with HTTP 200 instead.
+
+`src/pages/[...locale]/404.astro` makes the three pages. Astro writes the Dutch and French ones
+to `404/index.html`, and a small integration in `astro.config.mjs` moves them to `404.html`.
+`astro preview` always shows the English page, so check the other two on a preview deployment.
+
 ## Web Analytics
 
 Cloudflare adds the Web Analytics script to every page on `duncandevlaminck.be`. The
@@ -84,6 +94,7 @@ After pushing to `main`, check that:
 
 - the latest Cloudflare Pages production deployment succeeds;
 - `https://duncandevlaminck.be` returns HTTP 200;
+- `https://duncandevlaminck.be/nl/test-404` shows the Dutch 404 page with HTTP 404;
 - `https://www.duncandevlaminck.be/about/?a=1` redirects to
   `https://duncandevlaminck.be/about/?a=1` with HTTP 301;
 - a page on the production domain, opened in a browser, loads

@@ -4,12 +4,13 @@ import { localePath, locales, useLocale, withoutLocale } from '../i18n';
 
 interface Props {
   tone: string;
+  /** English address that the language links lead to. Defaults to the current page. */
+  path?: string;
 }
 
-const { tone } = Astro.props;
+const { tone, path: currentPath = withoutLocale(Astro.url.pathname) } = Astro.props;
 const { locale, copy, href } = useLocale(Astro.currentLocale);
 const { header } = copy;
-const currentPath = withoutLocale(Astro.url.pathname);
 const navItems = [
   { path: '/projects/', label: header.work },
   { path: '/about/', label: header.about },

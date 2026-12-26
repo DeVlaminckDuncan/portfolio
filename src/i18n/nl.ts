@@ -227,6 +227,16 @@ export const nl: Copy = {
     place: "Geraardsbergen, België",
   },
 
+  notFound: {
+    seoTitle: "Pagina niet gevonden | Duncan De Vlaminck",
+    title: "Deze pagina bestaat niet.",
+    lead: "Misschien is de link verouderd of staat er een tikfout in het adres. Deze pagina’s werken wel.",
+    home: { label: "Wie ik ben en wat ik bouw", text: "Home" },
+    work: { label: "Optimus, M&V Events en Codifly", text: "Werk" },
+    planning: { label: "Twee kleine versies van tools die ik bouwde", text: "Planningsdemo’s" },
+    contact: { label: "E-mail, LinkedIn en cv", text: "Contact" },
+  },
+
   work: {
     seoTitle: "Werk | Duncan De Vlaminck",
     seoDescription:

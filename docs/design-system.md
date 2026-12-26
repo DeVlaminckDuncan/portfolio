@@ -53,6 +53,7 @@ and `DetailList` use the same two equal columns, so the text starts at one line 
 | `Phone` | Screenshot in a phone frame. Set `--phone-frame` and `--phone-radius` for a small one |
 | `DetailList`, `ProjectFacts`, `NextProject` | Repeating parts of the project pages |
 | `EmailToErp` | The order confirmation example |
+| `LinkRows` | Large links under each other, on the Contact and 404 pages |
 
 ## Logos
 
