@@ -45,6 +45,7 @@ The hooks in `.claude/settings.json` run Impeccable's design checks after each e
 
 Update the matching file when your change makes it wrong:
 
+- `PRODUCT.md`: read before design work. It says who the site is for and what must stay.
 - `docs/design-system.md`: read before changing colours, type, spacing or themes.
 - `docs/accessibility.md`: read before changing navigation or interactive elements. It lists the manual checks.
 - `docs/performance.md`: read before adding images or scripts.
