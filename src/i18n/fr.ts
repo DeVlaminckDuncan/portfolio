@@ -91,7 +91,7 @@ export const fr: Copy = {
     },
     mvEvents: {
       title: "M&V Events, dans les deux stores",
-      text: "Les familles cumulent des points en scannant des codes QR lors d’activités, puis les échangent contre des récompenses. Je développe l’application en React Native et TypeScript, et j’en assure la maintenance sur Google Play et l’App Store.",
+      text: "Les familles cumulent des points en scannant des codes QR lors d’activités, puis les échangent contre des récompenses. Je développe le front-end en React Native et TypeScript, et j’assure la maintenance de l’application sur Google Play et l’App Store.",
       link: "En savoir plus sur l’application",
     },
     agents: {
@@ -321,6 +321,7 @@ export const fr: Copy = {
   },
 
   mvEventsPage: {
+    role: "Développement front-end",
     logoAlt: "Logo de M&V Events",
     title: "Une carte de fidélité impossible à perdre",
     lead: "M&V Events organise des stages, des journées sportives, des ateliers et des activités en famille. Les enfants y cumulent des points. L’application remplace la carte en papier, et les points sont toujours dans la poche d’un parent.",
@@ -343,7 +344,7 @@ export const fr: Copy = {
     part: {
       app: {
         title: "L’application",
-        text: "Je développe le front-end mobile en React Native et Expo avec TypeScript\u00a0: profils, cartes, scanner, boutique et commandes.",
+        text: "Je développe le front-end mobile en React Native et Expo avec TypeScript\u00a0: profils, cartes, scanner, boutique et commandes. J’ai créé l’application avec deux amis. L’un s’est chargé du design et a un peu aidé pour le front-end, l’autre a développé le backend.",
       },
       data: {
         title: "Données et connexion",

@@ -136,13 +136,7 @@ const technicianJobButton = (job: TechnicianJob, { copy, pill }: TechnicianView)
 
 const isVisible = (job: TechnicianJob, view: TechnicianView) =>
   (view.skill === "All" || job.skill === view.skill) &&
-  (job.technician === null ||
-    matches(
-      view.filter,
-      job.number,
-      view.copy.projects[job.project].name,
-      view.copy.tasks[job.task],
-    ));
+  matches(view.filter, job.number, view.copy.projects[job.project].name, view.copy.tasks[job.task]);
 
 export const renderTechnicianGrid = (view: TechnicianView) => {
   const { copy } = view;
