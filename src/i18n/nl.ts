@@ -89,7 +89,7 @@ export const nl: Copy = {
     },
     mvEvents: {
       title: "M&V Events, in beide appstores",
-      text: "Gezinnen sparen punten door QR-codes te scannen op activiteiten en ruilen die daarna in voor beloningen. Ik bouw de app in React Native en TypeScript, en onderhoud ze op Google Play en in de App Store.",
+      text: "Gezinnen sparen punten door QR-codes te scannen op activiteiten en ruilen die daarna in voor beloningen. Ik bouw de front-end in React Native en TypeScript, en onderhoud de app op Google Play en in de App Store.",
       link: "Lees meer over de app",
     },
     agents: {
@@ -319,6 +319,7 @@ export const nl: Copy = {
   },
 
   mvEventsPage: {
+    role: "Frontend developer",
     logoAlt: "Logo van M&V Events",
     title: "Een spaarkaart die je niet kan verliezen",
     lead: "M&V Events organiseert kampen, sportdagen, workshops en gezinsactiviteiten. Kinderen sparen er punten. De app vervangt de papieren kaart, dus de punten zitten altijd in de broekzak van een ouder.",
@@ -341,7 +342,7 @@ export const nl: Copy = {
     part: {
       app: {
         title: "De app zelf",
-        text: "Ik bouw de mobiele front-end in React Native en Expo met TypeScript: profielen, kaarten, scanner, shop en bestellingen.",
+        text: "Ik bouw de mobiele front-end in React Native en Expo met TypeScript: profielen, kaarten, scanner, shop en bestellingen. Ik maakte de app met twee vrienden. De ene ontwierp ze en hielp een beetje mee aan de front-end, de andere bouwde de backend.",
       },
       data: {
         title: "Data en aanmelden",

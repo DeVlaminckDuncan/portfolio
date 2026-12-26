@@ -86,7 +86,7 @@ export const en = {
     },
     mvEvents: {
       title: "M&V Events, in both app stores",
-      text: "Families collect points by scanning QR codes at activities, then swap them for rewards. I build the app in React Native and TypeScript, and keep it running on Google Play and the App Store.",
+      text: "Families collect points by scanning QR codes at activities, then swap them for rewards. I build the front end in React Native and TypeScript, and keep the app running on Google Play and the App Store.",
       link: "Read more about the app",
     },
     agents: {
@@ -316,6 +316,7 @@ export const en = {
   },
 
   mvEventsPage: {
+    role: "Frontend developer",
     logoAlt: "M&V Events logo",
     title: "A savings card that can’t get lost",
     lead: "M&V Events runs camps, sport days, workshops and family activities. Kids collect points there. The app replaces the paper card, so the points are always in a parent’s pocket.",
@@ -338,7 +339,7 @@ export const en = {
     part: {
       app: {
         title: "The app itself",
-        text: "I build the mobile front end in React Native and Expo with TypeScript: profiles, cards, scanner, shop and orders.",
+        text: "I build the mobile front end in React Native and Expo with TypeScript: profiles, cards, scanner, shop and orders. I made the app with two friends. One designed it and helped a little on the front end, and the other built the back end.",
       },
       data: {
         title: "Data and sign-in",

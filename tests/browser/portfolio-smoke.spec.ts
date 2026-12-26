@@ -499,6 +499,14 @@ test.describe("job planning demo", () => {
     );
   });
 
+  test("the search covers planned and unassigned jobs", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.getByLabel("Search jobs").fill("clinic");
+    await expect(root.locator("[data-grid] [data-job]")).toHaveCount(2);
+    await expect(root.locator("[data-unassigned] [data-job]")).toHaveCount(1);
+    await expect(root.locator("[data-unassigned]")).toContainText("1 job, 1:30 hours");
+  });
+
   test("filters and the start times change the cards", async ({ page }) => {
     const root = demo(page, "job-planning");
     await root.getByRole("button", { name: "HVAC", exact: true }).click();
