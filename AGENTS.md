@@ -39,6 +39,8 @@ Before you write or edit site copy or documentation, read `.claude/skills/unslop
 
 `apm.yml` lists the skills and pins each one to a commit in its original repository. APM writes them to `.claude/skills/`, which git ignores. To change a skill or its version, edit `apm.yml`, run `apm install`, and commit `apm.yml` with `apm.lock.yaml`.
 
+The hooks in `.claude/settings.json` run Impeccable's design checks after each edit to a UI file and at the end of a turn. They do nothing until the skill is installed. Settings and exceptions are in `.impeccable/config.json`. Update Impeccable through `apm.yml`, not with `npx impeccable update`.
+
 ## Documentation
 
 Update the matching file when your change makes it wrong:
