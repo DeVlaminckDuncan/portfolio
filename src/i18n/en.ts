@@ -450,6 +450,7 @@ export const en = {
       cancelled: "That job is cancelled, so it stays where it is.",
     },
     selected: "Selected. Now pick a day in the grid.",
+    selectedWithKeys: "Selected. Move the job with the arrow keys.",
     nothingSelected: "Nothing selected.",
 
     projectsHeading: "Projects",

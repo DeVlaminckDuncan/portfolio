@@ -116,6 +116,25 @@ test.describe("getting around", () => {
     }
   });
 
+  test("the home page links to the demos and the email example", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: "Try the planning demos" })).toHaveAttribute(
+      "href",
+      "#planning",
+    );
+    await page.getByRole("link", { name: "From an email to a record in the ERP" }).click();
+    await expect(page).toHaveURL(/\/projects\/optimus-erp-platform\/#email$/);
+    await expect(page.locator("#email")).toBeInViewport();
+  });
+
+  test("the footer offers the CV on project pages", async ({ page }) => {
+    await page.goto("/fr/projects/m-v-events-mobile-app/");
+    await expect(page.locator('footer a[href^="/cv/"]')).toHaveAttribute(
+      "href",
+      "/cv/CV-Duncan-De-Vlaminck-FR.pdf",
+    );
+  });
+
   test("the work page links to every project", async ({ page }) => {
     await page.goto("/projects/");
     for (const route of projectRoutes) {
@@ -441,6 +460,27 @@ test.describe("job planning demo", () => {
     await root.locator('[data-job="j10"]').click();
     await root.locator("[data-unassigned]").click({ position: { x: 5, y: 5 } });
     await expect(root.locator('[data-unassigned] [data-job="j10"]')).toBeVisible();
+  });
+
+  test("a selected job can go to a day that already has one", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.locator('[data-job="j10"]').click();
+    await root.locator('[data-cell="LPE:3"] [data-job]').first().click();
+    await expect(root.locator('[data-cell="LPE:3"] [data-job="j10"]')).toBeVisible();
+  });
+
+  test("tapping another unassigned job selects that one instead", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.locator('[data-job="j10"]').click();
+    await root.locator('[data-job="j13"]').click();
+    await expect(root.locator(".is-selected")).toHaveAttribute("data-job", "j13");
+    await expect(root.locator("[data-unassigned] [data-job]")).toHaveCount(4);
+  });
+
+  test("selecting with the keyboard explains the arrow keys", async ({ page }) => {
+    const root = demo(page, "job-planning");
+    await root.locator('[data-job="j2"]').press("Enter");
+    await expect(root.locator("[data-note]")).toContainText("arrow keys");
   });
 
   test("arrow keys move the focused job", async ({ page }) => {

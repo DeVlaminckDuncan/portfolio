@@ -22,6 +22,17 @@ export const getStaticPaths = getLocalePaths;
 const { locale, copy, href } = useLocale(Astro.currentLocale);
 const cv = getCv(locale);
 const { home, mvScreens } = copy;
+const { documents, ...otherTools } = home.tools.items;
+const tools = [
+  {
+    ...documents,
+    link: {
+      label: copy.optimusPage.emailTitle,
+      href: href(`${projectPath(optimus)}#email`),
+    },
+  },
+  ...Object.values(otherTools),
+];
 const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro.url)]);
 ---
 
@@ -60,7 +71,10 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
       <OptimusHome>
         <h2 class="h2">{home.optimus.title}</h2>
         <p class="text after-heading">{home.optimus.text}</p>
-        <a class="link" href={href(projectPath(optimus))} data-astro-prefetch>{home.optimus.link}</a>
+        <div class="actions">
+          <Button href="#planning" variant="light">{copy.optimusPage.tryDemos}</Button>
+          <a class="link" href={href(projectPath(optimus))} data-astro-prefetch>{home.optimus.link}</a>
+        </div>
       </OptimusHome>
     </div>
   </section>
@@ -75,7 +89,7 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
 
     <div class="wrap section tools">
       <h3 class="h3">{home.tools.title}</h3>
-      <DetailList headingLevel={4} items={Object.values(home.tools.items)} />
+      <DetailList headingLevel={4} items={tools} />
     </div>
     <OptimusGo />
   </section>
@@ -88,12 +102,12 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
     <div class="mv-events__text">
       <h2 class="h2">{home.mvEvents.title}</h2>
       <p class="text after-heading">{home.mvEvents.text}</p>
+      <a class="link" href={href(projectPath(mvEvents))} data-astro-prefetch>{home.mvEvents.link}</a>
       <div class="actions">
         <Button href={storeLinks.mvEventsGooglePlay} variant="mv-events">Google Play</Button>
         <Button href={storeLinks.mvEventsAppStore} variant="mv-events">App Store</Button>
         <a class="link" href="https://mv-events.be/">mv-events.be</a>
       </div>
-      <a class="link" href={href(projectPath(mvEvents))} data-astro-prefetch>{home.mvEvents.link}</a>
     </div>
   </section>
 
@@ -124,12 +138,17 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
     position: relative;
     z-index: 1;
     min-width: min(100%, 18.75rem);
-    flex: 5 1 32.5rem;
+    flex: 5 1 24rem;
     padding-block: clamp(1.75rem, 3vw, 2.75rem) clamp(1.75rem, 4vw, 3.75rem);
   }
 
   .hero h1 {
     font-size: clamp(2.625rem, 6.1vw, 5.5rem);
+  }
+
+  /* The French heading is longer. This keeps the buttons on the first screen. */
+  .hero h1:lang(fr) {
+    font-size: clamp(2.375rem, 5vw, 4.5rem);
   }
 
   .hero .lead {
@@ -139,8 +158,8 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   }
 
   .hero__portrait {
-    min-width: min(100%, 18.75rem);
-    flex: 4 1 21.25rem;
+    min-width: min(100%, 16rem);
+    flex: 4 1 16rem;
   }
 
   /* The photo has a white background. Multiply turns that white into the orange behind it. */
@@ -149,6 +168,8 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
     max-width: none;
     margin-left: -4%;
     aspect-ratio: 1 / 0.98;
+    /* Hides the hard edge at the shoulder. The section cuts it off. */
+    margin-bottom: -4%;
     mix-blend-mode: multiply;
     object-fit: cover;
     object-position: bottom;
@@ -163,7 +184,11 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   }
 
   .planning-intro {
-    padding-bottom: clamp(1rem, 3vw, 3rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4rem);
+  }
+
+  .tools {
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
   .tools .h3 {
@@ -182,7 +207,7 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   .mv-events__screens {
     display: grid;
     min-width: min(100%, 18.75rem);
-    max-height: 33.75rem;
+    max-height: min(33.75rem, 78vw);
     flex: 1 1 28.75rem;
     overflow: hidden;
     gap: 1rem;
@@ -200,6 +225,6 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
   }
 
   .mv-events__text > .link {
-    margin-top: 0.875rem;
+    margin-bottom: 0.875rem;
   }
 </style>

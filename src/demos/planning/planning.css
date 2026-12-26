@@ -128,6 +128,52 @@
   overflow-x: auto;
 }
 
+/*
+ * Shows that a table continues: the right side fades until the last column, and the names get a
+ * shadow once days or skills are hidden behind them. Browsers without scroll timelines skip it.
+ */
+@property --plan-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .plan-scroll {
+    animation: plan-more-right linear both;
+    animation-timeline: --plan-scroll;
+    mask-image: linear-gradient(to left, transparent, #000000 var(--plan-fade));
+    scroll-timeline: --plan-scroll x;
+  }
+
+  .plan-label {
+    animation: plan-more-left linear both;
+    animation-timeline: --plan-scroll;
+  }
+}
+
+@keyframes plan-more-right {
+  0%,
+  90% {
+    --plan-fade: 3rem;
+  }
+
+  100% {
+    --plan-fade: 0px;
+  }
+}
+
+@keyframes plan-more-left {
+  0% {
+    box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+  }
+
+  5%,
+  100% {
+    box-shadow: 6px 0 8px -2px rgb(0 0 0 / 25%);
+  }
+}
+
 .plan-row {
   display: grid;
   border-bottom: 1px solid #c9c9c9;
@@ -191,7 +237,7 @@
   place-items: center;
   border-radius: 50%;
   background: #e0e0e0;
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
 }
 
 .plan-muted {
@@ -273,6 +319,11 @@
   position: relative;
   background: #ffffff;
   cursor: grab;
+}
+
+.plan-skills__row--button:focus-visible {
+  z-index: 2;
+  outline-offset: -3px;
 }
 
 .plan-skills__code {
@@ -506,4 +557,25 @@
 
 .is-over > .plan-load__fill {
   background: #e24b4b;
+}
+
+/* Fingers need more room than a mouse. */
+@media (pointer: coarse) {
+  .plan-chip,
+  .plan-skills__row--button {
+    min-height: 2.25rem;
+  }
+
+  .plan-skills__row--button {
+    line-height: 2.25rem;
+  }
+
+  .plan-choice button,
+  .plan-toolbar input {
+    min-height: 2.75rem;
+  }
+
+  .plan-choice button {
+    min-width: 2.75rem;
+  }
 }

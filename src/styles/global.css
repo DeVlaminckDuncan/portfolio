@@ -100,6 +100,15 @@ dd {
   margin: 0;
 }
 
+p {
+  text-wrap: pretty;
+}
+
+h3,
+h4 {
+  text-wrap: balance;
+}
+
 ul,
 ol {
   margin: 0;
@@ -176,6 +185,14 @@ input {
 .split > * {
   flex: 1 1 24rem;
   min-width: min(100%, 17rem);
+}
+
+/* DetailList has the same two columns, so text starts at one line down the page. */
+@media (min-width: 60rem) {
+  .split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Type */

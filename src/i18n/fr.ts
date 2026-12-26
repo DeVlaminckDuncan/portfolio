@@ -450,6 +450,7 @@ export const fr: Copy = {
       cancelled: "Ce job est annulé, il reste donc à sa place.",
     },
     selected: "Élément sélectionné. Choisissez maintenant un jour dans la grille.",
+    selectedWithKeys: "Élément sélectionné. Déplacez le job avec les flèches du clavier.",
     nothingSelected: "Aucune sélection.",
 
     projectsHeading: "Projets",

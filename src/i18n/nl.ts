@@ -448,6 +448,7 @@ export const nl: Copy = {
       cancelled: "Die job is geannuleerd, dus die blijft staan.",
     },
     selected: "Geselecteerd. Kies nu een dag in het rooster.",
+    selectedWithKeys: "Geselecteerd. Verplaats de job met de pijltjestoetsen.",
     nothingSelected: "Niets geselecteerd.",
 
     projectsHeading: "Projecten",

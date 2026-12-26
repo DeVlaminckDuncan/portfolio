@@ -58,9 +58,11 @@ const dayClass = (day: number) => {
 
 const dayHeadings = (copy: PlanningCopy, indexes: number[]) =>
   indexes
-    .map(
-      (day) => `<div class="plan-day ${dayClass(day)}">${dayParts(copy, day).join("<br>")}</div>`,
-    )
+    .map((day) => {
+      const lines = [...dayParts(copy, day)];
+      if (day === HOLIDAY) lines.push(copy.absences.holiday.label);
+      return `<div class="plan-day ${dayClass(day)}">${lines.join("<br>")}</div>`;
+    })
     .join("");
 
 const hourCells = (copy: PlanningCopy, { budgeted, realised, planned, toPlan }: SkillHours) => {

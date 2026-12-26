@@ -1,6 +1,6 @@
 ---
 interface Props {
-  items: { title: string; text: string }[];
+  items: { title: string; text: string; link?: { label: string; href: string } }[];
   headingLevel?: 3 | 4;
 }
 
@@ -10,10 +10,17 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
 
 <ul>
   {
-    items.map(({ title, text }) => (
+    items.map(({ title, text, link }) => (
       <li>
         <Heading>{title}</Heading>
-        <p>{text}</p>
+        <div class="detail">
+          <p>{text}</p>
+          {link && (
+            <a class="link" href={link.href} data-astro-prefetch>
+              {link.label}
+            </a>
+          )}
+        </div>
       </li>
     ))
   }
@@ -35,7 +42,16 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
     line-height: 1.2;
   }
 
-  p {
+  .detail {
     flex: 2 1 26rem;
+  }
+
+  /* Same columns as .split. */
+  @media (min-width: 60rem) {
+    li {
+      display: grid;
+      column-gap: 4.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 </style>
