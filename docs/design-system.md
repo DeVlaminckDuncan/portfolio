@@ -39,7 +39,8 @@ look and the element sets the level, so an `h2` can use `.h3`.
 ## Layout
 
 `.wrap` sets the page width and side padding. `.section` sets the vertical space.
-`.split` puts a heading beside its text and stacks them on a phone.
+`.split` puts a heading beside its text and stacks them on a phone. From 60rem, `.split`
+and `DetailList` use the same two equal columns, so the text starts at one line down the page.
 
 ## Components
 
@@ -48,8 +49,8 @@ look and the element sets the level, so an `h2` can use `.h3`.
 | `Button` | `dark`, `light`, and `mv-events` for the yellow M&V Events buttons |
 | `Timeline` | Career timeline. It adds a new year by itself when the site is rebuilt |
 | `OptimusHome` | Optimus screenshot with the theme switch and larger view |
-| `OptimusGo` | The three phone apps |
-| `Phone` | Screenshot in a phone frame |
+| `OptimusGo` | The three phone apps, beside their text on a phone |
+| `Phone` | Screenshot in a phone frame. Set `--phone-frame` and `--phone-radius` for a small one |
 | `DetailList`, `ProjectFacts`, `NextProject` | Repeating parts of the project pages |
 | `EmailToErp` | The order confirmation example |
 
@@ -69,6 +70,10 @@ made up. Keep it that way.
 Yellow is an open job, green is done and dark green is cancelled, as in Optimus. The
 dark green is `#008000`, slightly darker than in Optimus, so white text is readable.
 Done and cancelled jobs can't be moved.
+
+A fade on the right shows that a table continues, and a shadow beside the names shows that
+something is hidden behind them. Both are CSS scroll timelines. Browsers without them show
+neither.
 
 ## Sharing image
 

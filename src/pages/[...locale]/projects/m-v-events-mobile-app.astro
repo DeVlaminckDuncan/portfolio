@@ -9,13 +9,14 @@ import Button from '../../../components/Button.astro';
 import DetailList from '../../../components/DetailList.astro';
 import NextProject from '../../../components/NextProject.astro';
 import Phone from '../../../components/Phone.astro';
+import ProjectFacts from '../../../components/ProjectFacts.astro';
 import { codifly, mvEvents, storeLinks } from '../../../data/projects';
 import { getLocalePaths, useLocale } from '../../../i18n';
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
 
 export const getStaticPaths = getLocalePaths;
 
-const { mvEventsPage, mvScreens } = useLocale(Astro.currentLocale).copy;
+const { about, mvEventsPage, mvScreens } = useLocale(Astro.currentLocale).copy;
 const steps = [
   { ...mvEventsPage.steps.scan, image: scanScreen, alt: mvScreens.scan },
   { ...mvEventsPage.steps.cards, image: cardsScreen, alt: mvScreens.cards },
@@ -36,6 +37,12 @@ const steps = [
         </div>
       </div>
       <Image class="logo" src={logo} alt={mvEventsPage.logoAlt} loading="eager" />
+      <div class="facts">
+        <ProjectFacts
+          when={about.history.mvEvents.when}
+          builtWith="React Native, Expo, TypeScript, GraphQL, Apollo"
+        />
+      </div>
     </div>
   </section>
 
@@ -96,17 +103,21 @@ const steps = [
     flex: none;
   }
 
+  .facts {
+    width: 100%;
+    margin-top: clamp(0.5rem, 2vw, 1.75rem);
+  }
+
   ol {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 3rem 2.5rem;
+    display: grid;
+    gap: 3rem clamp(1.5rem, 3vw, 2.5rem);
     margin-top: 3rem;
   }
 
-  li {
-    max-width: 22.5rem;
-    flex: 1 1 15.5rem;
+  @media (min-width: 40rem) {
+    ol {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .screen {

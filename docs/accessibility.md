@@ -51,7 +51,8 @@ Automated checks do not replace manual review. For accessibility passes, verify:
 - the larger Optimus screenshot closes with Escape, the Close button and a click,
   and focus returns to the button that opened it;
 - both planning demos work without dragging: tap a job and then a cell, or focus a
-  job and press an arrow key. Enter on a skill plans it on Tuesday;
+  job and press an arrow key. Enter on a job names the arrow keys, and Enter on a skill
+  plans it on Tuesday. A selected job can also go to a day that already has jobs;
 - on a phone, hold a job and drag it in both demos. Swiping must still scroll the page,
   and holding must not select text. Check this on a real iPhone, because the browser
   tests only send real touches in Chromium;

@@ -11,7 +11,7 @@ Measured with Lighthouse 13 against Astro preview output from `bun run build`.
 
 | Route | Performance | LCP | TBT | CLS | Script | Total size |
 | :--- | ---: | :--- | :--- | :--- | :--- | :--- |
-| `/` | 99 | 2.0 s | 0 ms | 0 | 7.3 kB | 204 KiB |
+| `/` | 99 | 2.0 s | 0 ms | 0 | 7.8 kB | 207 KiB |
 | `/projects/` | 100 | 1.9 s | 0 ms | 0 | 1.4 kB | 170 KiB |
 | `/projects/optimus-erp-platform/` | 100 | 1.7 s | 0 ms | 0 | 1.4 kB | 127 KiB |
 | `/about/` | 99 | 2.0 s | 0 ms | 0 | 1.4 kB | 151 KiB |

@@ -25,14 +25,17 @@ interface Step {
 const { copy, href } = useLocale(Astro.currentLocale);
 const { timeline } = copy;
 const firstYear = 2021;
-const endYear = new Date().getFullYear() + 1;
+const today = new Date();
+const endYear = today.getFullYear() + 1;
+/** Today as a decimal year. Current work ends here, not at the end of the year. */
+const now = today.getFullYear() + (today.getMonth() * 30.4 + today.getDate()) / 366;
 const years = Array.from({ length: endYear - firstYear }, (_, index) => firstYear + index);
 
 const steps: Step[] = [
   {
     name: 'That’s Why',
     role: timeline.thatsWhy,
-    href: '/about/',
+    href: '/about/#history',
     from: 2021.085,
     to: 2021.5,
     color: 'var(--color-thats-why)',
@@ -88,7 +91,7 @@ const percent = (years: number) => `${((years / (endYear - firstYear)) * 100).to
             <span
               class="bar"
               style={`background: ${step.color}; width: ${(
-                (((step.to ?? endYear) - step.from) / (endYear - step.from)) * 100
+                (((step.to ?? now) - step.from) / (endYear - step.from)) * 100
               ).toFixed(2)}%`}
             >
               <Image

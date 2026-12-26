@@ -11,7 +11,7 @@ export type BoardItem =
 
 interface BoardOptions {
   root: HTMLElement;
-  copy: Pick<PlanningCopy, "selected" | "nothingSelected">;
+  copy: Pick<PlanningCopy, "selected" | "selectedWithKeys" | "nothingSelected">;
   /** Move the item to a cell and render again. */
   drop: (item: BoardItem, cell: string) => void;
   /** Cell next to the job in the given direction, or null at the edge. */
@@ -217,16 +217,27 @@ export const setUpBoard = (options: BoardOptions) => {
     if (ignoreClick) return;
     const source = closest(event.target, itemSelector);
 
+    const cell = closest(event.target, "[data-cell]");
+
+    // A day that already has jobs is still a day to drop on. Unassigned jobs can only be selected.
+    if (selected && cell && source && !cell.contains(find(selected))) {
+      if (!cell.matches("[data-unassigned]")) {
+        place(selected, cell.dataset.cell ?? "");
+        return;
+      }
+    }
+
     if (source) {
       const item = readItem(source);
       const reason = locked(item);
       const alreadySelected = source.classList.contains("is-selected");
       select(reason || alreadySelected ? null : item);
-      announce(reason ?? (alreadySelected ? copy.nothingSelected : copy.selected));
+      // A click from the keyboard has no click count.
+      const selectedMessage = event.detail === 0 ? copy.selectedWithKeys : copy.selected;
+      announce(reason ?? (alreadySelected ? copy.nothingSelected : selectedMessage));
       return;
     }
 
-    const cell = closest(event.target, "[data-cell]");
     if (selected && cell) place(selected, cell.dataset.cell ?? "");
   });
 

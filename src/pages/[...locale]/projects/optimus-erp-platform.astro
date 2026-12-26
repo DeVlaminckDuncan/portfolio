@@ -47,15 +47,15 @@ const { optimusPage } = copy;
     <div class="try"><Button href={href('/#planning')}>{optimusPage.tryDemos}</Button></div>
   </section>
 
-  <section class="section" data-tone="grey">
+  <section class="section" id="email" data-tone="grey">
     <div class="wrap">
-      <div class="split email-intro">
+      <div class="split">
         <h2 class="h2">{optimusPage.emailTitle}</h2>
         <p class="text">{optimusPage.emailText}</p>
       </div>
       <EmailToErp />
     </div>
-    <div class="wrap section">
+    <div class="wrap section tools">
       <h3 class="h3 tools-heading">{optimusPage.toolsTitle}</h3>
       <DetailList headingLevel={4} items={Object.values(optimusPage.tools)} />
     </div>
@@ -94,8 +94,8 @@ const { optimusPage } = copy;
     border-top: 1px solid var(--color-black);
   }
 
-  .email-intro {
-    align-items: flex-end;
+  .tools {
+    padding-bottom: clamp(2rem, 4vw, 3.5rem);
   }
 
   .tools-heading {

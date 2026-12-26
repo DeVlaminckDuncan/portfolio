@@ -16,7 +16,7 @@ const { src, alt, loading = 'lazy' } = Astro.props;
 <style>
   .phone {
     width: 100%;
-    border: 7px solid #111111;
-    border-radius: 30px;
+    border: var(--phone-frame, 7px) solid #111111;
+    border-radius: var(--phone-radius, 30px);
   }
 </style>

@@ -3,8 +3,8 @@
 import { useLocale } from '../i18n';
 
 interface Props {
-  position: string;
-  where: string;
+  position?: string;
+  where?: string;
   when: string;
   builtWith: string;
 }
@@ -16,7 +16,7 @@ const facts = [
   [projectFacts.where, where],
   [projectFacts.when, when],
   [projectFacts.builtWith, builtWith],
-];
+].filter(([, value]) => value);
 ---
 
 <dl>

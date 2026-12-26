@@ -50,7 +50,7 @@ const items: WorkItem[] = [
   },
   {
     ...work.thatsWhy,
-    href: '/about/',
+    href: '/about/#history',
     color: 'var(--color-thats-why)',
     picture: logoThatsWhy,
   },
@@ -121,6 +121,11 @@ const items: WorkItem[] = [
     gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
     padding-block: clamp(2rem, 4vw, 3.5rem);
     border-top: 1px solid var(--color-black);
+  }
+
+  article:first-child {
+    padding-top: 0;
+    border-top: 0;
   }
 
   /* The link covers the whole project, picture included. */
