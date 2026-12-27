@@ -93,7 +93,7 @@ export const en = {
       title: "I plan and review. Agents type.",
       text: "Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents build it, mostly in Claude Code. I read the result, test it, and send it back until it’s right.",
       link: "What AI agents taught me",
-      exampleLink: "See one change from start to finish",
+      exampleLink: "See how I rebuilt this site with Claude",
     },
   },
 
@@ -204,28 +204,27 @@ export const en = {
       focus:
         "Now I mostly work on one issue at a time, or two or three when they’re small. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
     },
-    exampleTitle: "One change, start to finish",
+    exampleTitle: "How I rebuilt this site",
     exampleLead:
-      "In December 2026 this site got a Dutch and a French version. The issue, the code and the correction are public on GitHub.",
+      "In December 2026 I redesigned this portfolio with Claude. The code is public on GitHub.",
     example: {
-      issue: {
-        title: "The issue was already there",
-        text: "I opened it in May 2026, for the previous version of this site. It still applied: translate the main pages, and never let a missing translation mix two languages on a page unnoticed. In December I asked Claude to build it.",
-        link: "Issue 42",
+      plan: {
+        title: "I made the plan",
+        text: "Claude first had to study the old site and ask me questions. Then came a prototype, and only after that the code. I kept the tech stack and ruled out a contact form that needs a backend.",
+      },
+      prototype: {
+        title: "I chose from a prototype",
+        text: "Claude made four designs. I combined parts of three and reviewed two more versions. The first planning demo didn’t work like the real tools, so I pointed Claude to their code and had it made again.",
       },
       build: {
-        title: "The agent built it",
-        text: "Claude Code translated the pages and both planning demos. It put each language in its own file, and the build stops when a translation is missing.",
-        link: "Pull request 50",
+        title: "Claude built the site",
+        text: "Claude Code turned the prototype into the pages and demos you see here. The automatic tests ran in the engines of Chrome, Firefox and Safari. I went through the preview before it went live.",
+        link: "Pull request 48",
       },
-      review: {
-        title: "I found a wrong word",
-        text: "All the checks passed. The agent had asked me to look at its French word for a job, “intervention”. In Optimus that means a helpdesk ticket. I asked for “job” or “action” instead, and for a CV in each language.",
-      },
-      merge: {
-        title: "The agent corrected it",
-        text: "It looked up the term in the real planning tools, changed the word to “job” and added the CVs. The checks passed again. I approved the result, and Claude merged it.",
-        link: "The correction",
+      test: {
+        title: "I tested it on my phone",
+        text: "After the launch I held a job in a planning demo to drag it, and my phone selected the text instead. Claude fixed that and added a test. I tried it again on my phone before the fix went live.",
+        link: "The fix for phones",
       },
     },
     valuesTitle: "What I care about",

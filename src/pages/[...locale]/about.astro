@@ -15,17 +15,17 @@ const { locale, copy, href } = useLocale(Astro.currentLocale);
 const cv = getCv(locale);
 const { about } = copy;
 const { teamSolutions, thatsWhy, howest, school } = about.history;
-const { issue, build, review, merge } = about.example;
+const { plan, prototype, build, test } = about.example;
 const repository = 'https://github.com/DeVlaminckDuncan/portfolio';
 const example = [
-  { ...issue, link: { label: issue.link, href: `${repository}/issues/42` } },
-  { ...build, link: { label: build.link, href: `${repository}/pull/50` } },
-  review,
+  plan,
+  prototype,
+  { ...build, link: { label: build.link, href: `${repository}/pull/48` } },
   {
-    ...merge,
+    ...test,
     link: {
-      label: merge.link,
-      href: `${repository}/pull/50/commits/d8cb0757894650d563e6c3ea87f51936d25ee49b`,
+      label: test.link,
+      href: `${repository}/pull/51/commits/9d9577853d5c887abf1fc28fcdfcdcff432a4bb4`,
     },
   },
 ];

@@ -96,7 +96,7 @@ export const nl: Copy = {
       title: "Ik plan en controleer. Agents typen.",
       text: "Elke wijziging begint met een geschreven plan en duidelijke regels in AGENTS.md. Agents met skills voeren ze uit, meestal in Claude Code. Ik lees het resultaat na, test het en stuur het terug tot het goed is.",
       link: "Wat AI-agents me geleerd hebben",
-      exampleLink: "Bekijk één wijziging van begin tot eind",
+      exampleLink: "Bekijk hoe ik deze site met Claude vernieuwde",
     },
   },
 
@@ -207,28 +207,27 @@ export const nl: Copy = {
       focus:
         "Nu werk ik meestal aan één issue tegelijk, of aan twee of drie als ze klein zijn. Ik maak een plan, laat een agent het uitvoeren, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
     },
-    exampleTitle: "Eén wijziging, van begin tot eind",
+    exampleTitle: "Hoe ik deze site vernieuwde",
     exampleLead:
-      "In december 2026 kreeg deze site een Nederlandse en een Franse versie. De issue, de code en de verbetering staan openbaar op GitHub.",
+      "In december 2026 heb ik dit portfolio met Claude opnieuw ontworpen. De code staat openbaar op GitHub.",
     example: {
-      issue: {
-        title: "De issue stond al klaar",
-        text: "Ik maakte ze aan in mei 2026, voor de vorige versie van deze site. Ze klopte nog: vertaal de belangrijkste pagina’s, en laat een ontbrekende vertaling nooit ongemerkt twee talen op één pagina zetten. In december vroeg ik Claude om het te bouwen.",
-        link: "Issue 42",
+      plan: {
+        title: "Ik maakte het plan",
+        text: "Claude moest eerst de oude site bekijken en me vragen stellen. Daarna kwam een prototype, en pas dan de code. Ik behield de technologie en wilde geen contactformulier waar een backend voor nodig is.",
+      },
+      prototype: {
+        title: "Ik koos uit een prototype",
+        text: "Claude maakte vier ontwerpen. Ik combineerde delen van drie ervan en bekeek daarna nog twee versies. De eerste planningsdemo werkte niet zoals de echte tools, dus verwees ik Claude naar de code daarvan en liet ik de demo opnieuw maken.",
       },
       build: {
-        title: "De agent bouwde het",
-        text: "Claude Code vertaalde de pagina’s en de twee planningsdemo’s. Elke taal kreeg een eigen bestand, en de build stopt als er een vertaling ontbreekt.",
-        link: "Pull request 50",
+        title: "Claude bouwde de site",
+        text: "Claude Code maakte van het prototype de pagina’s en demo’s die je hier ziet. De automatische tests liepen in de engines van Chrome, Firefox en Safari. Ik bekeek de preview voor alles live ging.",
+        link: "Pull request 48",
       },
-      review: {
-        title: "Ik vond een fout woord",
-        text: "Alle controles waren geslaagd. De agent had me gevraagd om het Franse woord voor een job na te kijken, “intervention”. In Optimus is dat een helpdeskticket. Ik vroeg om er “job” of “action” van te maken, en om een cv in elke taal.",
-      },
-      merge: {
-        title: "De agent verbeterde het",
-        text: "Die zocht de term op in de echte planningstools, veranderde het woord in “job” en voegde de cv’s toe. De controles slaagden opnieuw. Ik keurde het resultaat goed en Claude voerde de merge uit.",
-        link: "De verbetering",
+      test: {
+        title: "Ik testte op mijn gsm",
+        text: "Na de lancering hield ik een job in een planningsdemo ingedrukt om die te verslepen, maar mijn gsm selecteerde de tekst. Claude loste dat op en voegde een test toe. Ik probeerde het opnieuw op mijn gsm voor de oplossing live ging.",
+        link: "De oplossing voor gsm’s",
       },
     },
     valuesTitle: "Wat ik belangrijk vind",

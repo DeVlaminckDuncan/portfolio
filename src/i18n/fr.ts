@@ -98,7 +98,7 @@ export const fr: Copy = {
       title: "Je planifie et je relis. Les agents tapent.",
       text: "Chaque modification commence par un plan écrit et des règles claires dans AGENTS.md. Des agents équipés de skills la réalisent, le plus souvent dans Claude Code. Je lis le résultat, je le teste et je le renvoie jusqu’à ce qu’il soit bon.",
       link: "Ce que les agents IA m’ont appris",
-      exampleLink: "Suivre une modification du début à la fin",
+      exampleLink: "Voir comment j’ai refait ce site avec Claude",
     },
   },
 
@@ -209,28 +209,27 @@ export const fr: Copy = {
       focus:
         "Aujourd’hui, je travaille le plus souvent sur une seule issue à la fois, ou sur deux ou trois si elles sont petites. Je fais un plan, je laisse un agent le réaliser, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
     },
-    exampleTitle: "Une modification, du début à la fin",
+    exampleTitle: "Comment j’ai refait ce site",
     exampleLead:
-      "En décembre 2026, ce site a reçu une version néerlandaise et une version française. L’issue, le code et la correction sont publics sur GitHub.",
+      "En décembre 2026, j’ai repensé ce portfolio avec Claude. Le code est public sur GitHub.",
     example: {
-      issue: {
-        title: "L’issue existait déjà",
-        text: "Je l’avais créée en mai 2026, pour la version précédente de ce site. Elle restait valable\u00a0: traduire les pages principales, et ne jamais laisser une traduction manquante mélanger deux langues sur une page sans que cela se remarque. En décembre, j’ai demandé à Claude de la réaliser.",
-        link: "Issue 42",
+      plan: {
+        title: "J’ai fait le plan",
+        text: "Claude devait d’abord étudier l’ancien site et me poser des questions. Ensuite venait un prototype, et seulement après, le code. J’ai gardé les technologies et exclu un formulaire de contact qui demande un backend.",
+      },
+      prototype: {
+        title: "J’ai choisi à partir d’un prototype",
+        text: "Claude a créé quatre designs. J’ai combiné des éléments de trois d’entre eux, puis j’ai relu deux autres versions. La première démo de planning ne fonctionnait pas comme les vrais outils. J’ai donc renvoyé Claude vers leur code et je l’ai fait refaire.",
       },
       build: {
-        title: "L’agent l’a réalisée",
-        text: "Claude Code a traduit les pages et les deux démos de planning. Chaque langue a son propre fichier, et le build s’arrête s’il manque une traduction.",
-        link: "Pull request 50",
+        title: "Claude a développé le site",
+        text: "Claude Code a transformé le prototype en pages et en démos, celles que vous voyez ici. Les tests automatiques ont tourné dans les moteurs de Chrome, Firefox et Safari. J’ai parcouru l’aperçu avant la mise en ligne.",
+        link: "Pull request 48",
       },
-      review: {
-        title: "J’ai trouvé un mot incorrect",
-        text: "Tous les contrôles étaient réussis. L’agent m’avait demandé de vérifier le mot français qu’il utilisait pour un job, «\u00a0intervention\u00a0». Dans Optimus, ce mot désigne un ticket de helpdesk. J’ai demandé de le remplacer par «\u00a0job\u00a0» ou «\u00a0action\u00a0», et d’ajouter un CV dans chaque langue.",
-      },
-      merge: {
-        title: "L’agent l’a corrigé",
-        text: "Il a cherché le terme dans les vrais outils de planning, a remplacé le mot par «\u00a0job\u00a0» et a ajouté les CV. Les contrôles ont de nouveau réussi. J’ai approuvé le résultat et Claude a fait le merge.",
-        link: "La correction",
+      test: {
+        title: "J’ai testé sur mon téléphone",
+        text: "Après le lancement, j’ai maintenu le doigt sur un job dans une démo de planning pour le déplacer, mais mon téléphone a sélectionné le texte. Claude a corrigé cela et a ajouté un test. J’ai réessayé sur mon téléphone avant la mise en ligne de la correction.",
+        link: "La correction pour téléphones",
       },
     },
     valuesTitle: "Ce qui compte pour moi",
