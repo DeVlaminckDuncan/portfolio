@@ -96,6 +96,7 @@ export const nl: Copy = {
       title: "Ik plan en controleer. Agents typen.",
       text: "Elke wijziging begint met een geschreven plan en duidelijke regels in AGENTS.md. Agents met skills voeren ze uit, meestal in Claude Code. Ik lees het resultaat na, test het en stuur het terug tot het goed is.",
       link: "Wat AI-agents me geleerd hebben",
+      exampleLink: "Bekijk hoe ik deze site met Claude vernieuwde",
     },
   },
 
@@ -205,6 +206,29 @@ export const nl: Copy = {
         "Later had ik vaak drie of meer agents tegelijk aan het werk, elk aan een eigen GitHub-issue. Toen zag ik hoe hard het resultaat afhangt van het plan, de review en de tests.",
       focus:
         "Nu werk ik meestal aan één issue tegelijk, of aan twee of drie als ze klein zijn. Ik maak een plan, laat een agent het uitvoeren, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
+    },
+    exampleTitle: "Hoe ik deze site vernieuwde",
+    exampleLead:
+      "In december 2026 heb ik dit portfolio met Claude opnieuw ontworpen. De code staat openbaar op GitHub.",
+    example: {
+      plan: {
+        title: "Ik maakte het plan",
+        text: "Claude moest eerst de oude site bekijken en me vragen stellen. Daarna kwam een prototype, en pas dan de code. Ik behield de technologie en wilde geen contactformulier waar een backend voor nodig is.",
+      },
+      prototype: {
+        title: "Ik koos uit een prototype",
+        text: "Claude maakte vier ontwerpen. Ik combineerde delen van drie ervan en bekeek daarna nog twee versies. De eerste planningsdemo werkte niet zoals de echte tools, dus verwees ik Claude naar de code daarvan en liet ik de demo opnieuw maken.",
+      },
+      build: {
+        title: "Claude bouwde de site",
+        text: "Claude Code maakte van het prototype de pagina’s en demo’s die je hier ziet. De automatische tests liepen in de engines van Chrome, Firefox en Safari. Ik bekeek de preview voor alles live ging.",
+        link: "Pull request 48",
+      },
+      test: {
+        title: "Ik testte op mijn gsm",
+        text: "Na de lancering hield ik een job in een planningsdemo ingedrukt om die te verslepen, maar mijn gsm selecteerde de tekst. Claude loste dat op en voegde een test toe. Ik probeerde het opnieuw op mijn gsm voor de oplossing live ging.",
+        link: "De oplossing voor gsm’s",
+      },
     },
     valuesTitle: "Wat ik belangrijk vind",
     values: {

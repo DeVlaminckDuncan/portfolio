@@ -2,13 +2,16 @@
 interface Props {
   items: { title: string; text: string; link?: { label: string; href: string } }[];
   headingLevel?: 3 | 4;
+  /** For steps that happen in this order. */
+  ordered?: boolean;
 }
 
-const { items, headingLevel = 3 } = Astro.props;
+const { items, headingLevel = 3, ordered = false } = Astro.props;
+const List = ordered ? 'ol' : 'ul';
 const Heading = `h${headingLevel}` as 'h3' | 'h4';
 ---
 
-<ul>
+<List>
   {
     items.map(({ title, text, link }) => (
       <li>
@@ -24,7 +27,7 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
       </li>
     ))
   }
-</ul>
+</List>
 
 <style>
   li {

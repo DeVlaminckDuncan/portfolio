@@ -93,6 +93,7 @@ export const en = {
       title: "I plan and review. Agents type.",
       text: "Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents build it, mostly in Claude Code. I read the result, test it, and send it back until it’s right.",
       link: "What AI agents taught me",
+      exampleLink: "See how I rebuilt this site with Claude",
     },
   },
 
@@ -202,6 +203,29 @@ export const en = {
         "Later I often had three or more agents running at once, each on its own GitHub issue. That showed me how much the result depends on the plan, the review and the tests.",
       focus:
         "Now I mostly work on one issue at a time, or two or three when they’re small. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
+    },
+    exampleTitle: "How I rebuilt this site",
+    exampleLead:
+      "In December 2026 I redesigned this portfolio with Claude. The code is public on GitHub.",
+    example: {
+      plan: {
+        title: "I made the plan",
+        text: "Claude first had to study the old site and ask me questions. Then came a prototype, and only after that the code. I kept the tech stack and ruled out a contact form that needs a backend.",
+      },
+      prototype: {
+        title: "I chose from a prototype",
+        text: "Claude made four designs. I combined parts of three and reviewed two more versions. The first planning demo didn’t work like the real tools, so I pointed Claude to their code and had it made again.",
+      },
+      build: {
+        title: "Claude built the site",
+        text: "Claude Code turned the prototype into the pages and demos you see here. The automatic tests ran in the engines of Chrome, Firefox and Safari. I went through the preview before it went live.",
+        link: "Pull request 48",
+      },
+      test: {
+        title: "I tested it on my phone",
+        text: "After the launch I held a job in a planning demo to drag it, and my phone selected the text instead. Claude fixed that and added a test. I tried it again on my phone before the fix went live.",
+        link: "The fix for phones",
+      },
     },
     valuesTitle: "What I care about",
     values: {

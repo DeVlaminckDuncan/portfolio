@@ -98,6 +98,7 @@ export const fr: Copy = {
       title: "Je planifie et je relis. Les agents tapent.",
       text: "Chaque modification commence par un plan écrit et des règles claires dans AGENTS.md. Des agents équipés de skills la réalisent, le plus souvent dans Claude Code. Je lis le résultat, je le teste et je le renvoie jusqu’à ce qu’il soit bon.",
       link: "Ce que les agents IA m’ont appris",
+      exampleLink: "Voir comment j’ai refait ce site avec Claude",
     },
   },
 
@@ -207,6 +208,29 @@ export const fr: Copy = {
         "Plus tard, j’avais souvent trois agents ou plus en parallèle, chacun sur sa propre issue GitHub. J’ai alors vu à quel point le résultat dépend du plan, de la relecture et des tests.",
       focus:
         "Aujourd’hui, je travaille le plus souvent sur une seule issue à la fois, ou sur deux ou trois si elles sont petites. Je fais un plan, je laisse un agent le réaliser, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
+    },
+    exampleTitle: "Comment j’ai refait ce site",
+    exampleLead:
+      "En décembre 2026, j’ai repensé ce portfolio avec Claude. Le code est public sur GitHub.",
+    example: {
+      plan: {
+        title: "J’ai fait le plan",
+        text: "Claude devait d’abord étudier l’ancien site et me poser des questions. Ensuite venait un prototype, et seulement après, le code. J’ai gardé les technologies et exclu un formulaire de contact qui demande un backend.",
+      },
+      prototype: {
+        title: "J’ai choisi à partir d’un prototype",
+        text: "Claude a créé quatre designs. J’ai combiné des éléments de trois d’entre eux, puis j’ai relu deux autres versions. La première démo de planning ne fonctionnait pas comme les vrais outils. J’ai donc renvoyé Claude vers leur code et je l’ai fait refaire.",
+      },
+      build: {
+        title: "Claude a développé le site",
+        text: "Claude Code a transformé le prototype en pages et en démos, celles que vous voyez ici. Les tests automatiques ont tourné dans les moteurs de Chrome, Firefox et Safari. J’ai parcouru l’aperçu avant la mise en ligne.",
+        link: "Pull request 48",
+      },
+      test: {
+        title: "J’ai testé sur mon téléphone",
+        text: "Après le lancement, j’ai maintenu le doigt sur un job dans une démo de planning pour le déplacer, mais mon téléphone a sélectionné le texte. Claude a corrigé cela et a ajouté un test. J’ai réessayé sur mon téléphone avant la mise en ligne de la correction.",
+        link: "La correction pour téléphones",
+      },
     },
     valuesTitle: "Ce qui compte pour moi",
     values: {
