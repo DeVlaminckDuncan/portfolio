@@ -212,8 +212,8 @@ export const nl: Copy = {
       "In december 2026 kreeg deze site een Nederlandse en een Franse versie. De issue, de code en de verbetering staan openbaar op GitHub.",
     example: {
       issue: {
-        title: "Ik maakte een issue aan",
-        text: "Daarin stond welke pagina’s vertaald moesten worden en wat er moest werken. Eén regel was dat een ontbrekende vertaling nooit ongemerkt twee talen op één pagina mocht zetten.",
+        title: "De issue stond al klaar",
+        text: "Ik maakte ze aan in mei 2026, voor de vorige versie van deze site. Ze klopte nog: vertaal de belangrijkste pagina’s, en laat een ontbrekende vertaling nooit ongemerkt twee talen op één pagina zetten. In december vroeg ik Claude om het te bouwen.",
         link: "Issue 42",
       },
       build: {

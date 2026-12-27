@@ -209,8 +209,8 @@ export const en = {
       "In December 2026 this site got a Dutch and a French version. The issue, the code and the correction are public on GitHub.",
     example: {
       issue: {
-        title: "I opened an issue",
-        text: "It listed the pages to translate and what had to work. One rule was that a missing translation could never put two languages on one page unnoticed.",
+        title: "The issue was already there",
+        text: "I opened it in May 2026, for the previous version of this site. It still applied: translate the main pages, and never let a missing translation mix two languages on a page unnoticed. In December I asked Claude to build it.",
         link: "Issue 42",
       },
       build: {

@@ -214,8 +214,8 @@ export const fr: Copy = {
       "En décembre 2026, ce site a reçu une version néerlandaise et une version française. L’issue, le code et la correction sont publics sur GitHub.",
     example: {
       issue: {
-        title: "J’ai créé une issue",
-        text: "Elle indiquait les pages à traduire et ce qui devait fonctionner. Une des règles\u00a0: une traduction manquante ne pouvait jamais mélanger deux langues sur une page sans que cela se remarque.",
+        title: "L’issue existait déjà",
+        text: "Je l’avais créée en mai 2026, pour la version précédente de ce site. Elle restait valable\u00a0: traduire les pages principales, et ne jamais laisser une traduction manquante mélanger deux langues sur une page sans que cela se remarque. En décembre, j’ai demandé à Claude de la réaliser.",
         link: "Issue 42",
       },
       build: {
