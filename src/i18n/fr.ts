@@ -283,7 +283,7 @@ export const fr: Copy = {
     tasks: {
       planning: {
         title: "Écrans de planning",
-        text: "J’ai conçu et développé un nouveau planning pour les sites, les projets et les jobs. Les écrans sont des pages web intégrées à FileMaker, avec glisser-déposer, filtres, indicateurs de charge et modification de plusieurs jobs à la fois.",
+        text: "J’ai conçu et développé un nouveau planning pour les sites, les projets et les jobs. Les écrans sont des pages web intégrées à FileMaker.",
       },
       features: {
         title: "Fonctionnalités et corrections",
@@ -296,6 +296,31 @@ export const fr: Copy = {
       azure: {
         title: "Le passage à Azure",
         text: "Nous migrons les applications des clients de notre propre infrastructure belge vers Azure. Je travaille sur la migration des données, FileMaker Server, les liaisons API, le monitoring, les sauvegardes, les certificats SSL et les mises à niveau.",
+      },
+    },
+    planningTitle: "Pourquoi j’ai refait les écrans de planning",
+    planningText:
+      "Sur ces écrans, les planificateurs décident qui fait quel job, et quand. Les anciens avaient atteint les limites des outils avec lesquels ils étaient faits.",
+    planningStory: {
+      before: {
+        title: "Les anciens écrans",
+        text: "Ils étaient faits uniquement avec FileMaker et xmCHART, un plug-in FileMaker qui dessine des graphiques. L’interface était vieillissante et on ne pouvait pas faire glisser un job vers un autre jour.",
+      },
+      choice: {
+        title: "Pourquoi un web viewer",
+        text: "Un web viewer affiche une page web dans une fenêtre FileMaker. J’ai ainsi pu développer le planning en HTML, CSS et JavaScript, sans les limites des modèles et des graphiques de FileMaker. Les planificateurs l’ouvrent toujours dans Optimus.",
+      },
+      webSide: {
+        title: "Écrire la partie web",
+        text: "La partie web n’était pas trop difficile, mais elle a pris du temps. Au début, j’écrivais le code à la main. Les agents de code étaient encore récents et les modèles d’IA étaient loin d’être aussi bons qu’aujourd’hui. J’ai commencé à utiliser l’IA quelques mois plus tard.",
+      },
+      hardPart: {
+        title: "Le plus difficile, c’était FileMaker",
+        text: "Échanger les données, enregistrer les modifications et garder le tout rapide a demandé du travail. Une modification dans le web viewer devait aussi arriver dans la fiche du job de la même manière qu’une modification dans FileMaker. Les entrées automatiques, les déclencheurs et les scripts créaient parfois des différences. Même le clic droit posait problème, car le menu contextuel d’Optimus avait priorité sur celui de la page web.",
+      },
+      now: {
+        title: "Les nouveaux écrans",
+        text: "Les planificateurs font glisser un job vers un autre jour ou un autre technicien, et filtrent ce qu’ils voient. Des indicateurs de charge montrent à quel point une journée est remplie. Ils peuvent aussi modifier plusieurs jobs à la fois.",
       },
     },
     tryDemos: "Essayer les démos de planning",

@@ -127,6 +127,17 @@ test.describe("getting around", () => {
     await expect(page.locator("#email")).toBeInViewport();
   });
 
+  test("the home page links to the story of the planning screens", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("link", { name: "Why I rebuilt the planning screens" }).click();
+    await expect(page).toHaveURL(/\/projects\/optimus-erp-platform\/#planning$/);
+    await expect(page.locator("#planning")).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Try the planning demos" })).toHaveAttribute(
+      "href",
+      "/#planning",
+    );
+  });
+
   test("the footer offers the CV on project pages", async ({ page }) => {
     await page.goto("/fr/projects/m-v-events-mobile-app/");
     await expect(page.locator('footer a[href^="/cv/"]')).toHaveAttribute(

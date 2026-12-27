@@ -278,7 +278,7 @@ export const nl: Copy = {
     tasks: {
       planning: {
         title: "Planningsschermen",
-        text: "Ik heb een nieuwe planning ontworpen en gebouwd voor sites, projecten en jobs. De schermen draaien als webpagina’s in FileMaker, met drag-and-drop, filters, bezettingsbalken en wijzigingen aan meerdere jobs tegelijk.",
+        text: "Ik heb een nieuwe planning ontworpen en gebouwd voor sites, projecten en jobs. De schermen draaien als webpagina’s in FileMaker.",
       },
       features: {
         title: "Functies en bugfixes",
@@ -291,6 +291,31 @@ export const nl: Copy = {
       azure: {
         title: "De overstap naar Azure",
         text: "We verhuizen de applicaties van klanten van onze eigen Belgische infrastructuur naar Azure. Ik werk aan datamigratie, FileMaker Server, API-koppelingen, monitoring, back-ups, SSL-certificaten en upgrades.",
+      },
+    },
+    planningTitle: "Waarom ik de plannings\u00adschermen opnieuw heb gebouwd",
+    planningText:
+      "Planners beslissen op deze schermen wie welke job doet, en wanneer. De oude schermen botsten op de grenzen van de tools waarmee ze gemaakt waren.",
+    planningStory: {
+      before: {
+        title: "De oude schermen",
+        text: "Ze waren gebouwd met alleen FileMaker en xmCHART, een FileMaker-plug-in die grafieken tekent. De interface was verouderd en je kon een job niet naar een andere dag slepen.",
+      },
+      choice: {
+        title: "Waarom een webviewer",
+        text: "Een webviewer toont een webpagina in een FileMaker-venster. Zo kon ik de planning bouwen met HTML, CSS en JavaScript, zonder de beperkingen van FileMaker-lay-outs en grafieken. Planners openen ze nog altijd in Optimus.",
+      },
+      webSide: {
+        title: "De webkant schrijven",
+        text: "De webkant was niet al te moeilijk, maar kostte wel tijd. In het begin schreef ik de code met de hand. Coding agents waren nog nieuw en de AI-modellen waren lang niet zo goed als die van vandaag. Enkele maanden later begon ik AI te gebruiken.",
+      },
+      hardPart: {
+        title: "Het moeilijkste was FileMaker",
+        text: "Data ophalen en terugsturen, wijzigingen bewaren en alles snel houden vroeg veel werk. Een wijziging in de webviewer moest ook op dezelfde manier in het jobrecord terechtkomen als een wijziging in FileMaker. Door auto-enter-velden, veldtriggers en scripts was er soms een verschil. Zelfs rechtsklikken was een probleem, omdat het rechtsklikmenu van Optimus voorrang kreeg op dat van de webpagina.",
+      },
+      now: {
+        title: "De nieuwe schermen",
+        text: "Planners slepen een job naar een andere dag of technieker en filteren wat ze zien. Bezettingsbalken tonen hoe vol een dag zit. Ze kunnen ook meerdere jobs tegelijk wijzigen.",
       },
     },
     tryDemos: "Probeer de planningsdemo’s",
