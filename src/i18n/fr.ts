@@ -312,7 +312,7 @@ export const fr: Copy = {
       },
       webSide: {
         title: "Écrire la partie web",
-        text: "La partie web n’était pas trop difficile, mais elle a pris du temps. Au début, j’écrivais le code à la main. Je n’ai commencé à utiliser l’IA que quelques mois plus tard.",
+        text: "La partie web n’était pas trop difficile, mais elle a pris du temps. Au début, j’écrivais le code à la main. Les agents de code étaient encore récents et les modèles d’IA étaient loin d’être aussi bons qu’aujourd’hui. J’ai commencé à utiliser l’IA quelques mois plus tard.",
       },
       hardPart: {
         title: "Le plus difficile, c’était FileMaker",

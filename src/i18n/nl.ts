@@ -307,7 +307,7 @@ export const nl: Copy = {
       },
       webSide: {
         title: "De webkant schrijven",
-        text: "De webkant was niet al te moeilijk, maar kostte wel tijd. In het begin schreef ik de code met de hand. Pas enkele maanden later begon ik AI te gebruiken.",
+        text: "De webkant was niet al te moeilijk, maar kostte wel tijd. In het begin schreef ik de code met de hand. Coding agents waren nog nieuw en de AI-modellen waren lang niet zo goed als die van vandaag. Enkele maanden later begon ik AI te gebruiken.",
       },
       hardPart: {
         title: "Het moeilijkste was FileMaker",

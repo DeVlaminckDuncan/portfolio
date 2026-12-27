@@ -303,7 +303,7 @@ export const en = {
       },
       webSide: {
         title: "Writing the web side",
-        text: "The web side wasn’t too difficult, but it took time. I wrote the code by hand at first and only started using AI a few months later.",
+        text: "The web side wasn’t too difficult, but it took time. I wrote the code by hand at first. Coding agents were still new, and the AI models were nowhere near as good as today’s. I started using AI a few months later.",
       },
       hardPart: {
         title: "The hard part was FileMaker",
