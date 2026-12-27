@@ -93,6 +93,7 @@ export const en = {
       title: "I plan and review. Agents type.",
       text: "Every change starts with a written plan and clear rules in AGENTS.md. Skill-based agents build it, mostly in Claude Code. I read the result, test it, and send it back until it’s right.",
       link: "What AI agents taught me",
+      exampleLink: "See one change from start to finish",
     },
   },
 
@@ -202,6 +203,30 @@ export const en = {
         "Later I often had three or more agents running at once, each on its own GitHub issue. That showed me how much the result depends on the plan, the review and the tests.",
       focus:
         "Now I mostly work on one issue at a time, or two or three when they’re small. I plan it, let an agent build it, then review and test the result. The planning and the checking matter most.",
+    },
+    exampleTitle: "One change, start to finish",
+    exampleLead:
+      "In December 2026 this site got a Dutch and a French version. The issue, the code and the correction are public on GitHub.",
+    example: {
+      issue: {
+        title: "I opened an issue",
+        text: "It listed the pages to translate and what had to work. One rule was that a missing translation could never put two languages on one page unnoticed.",
+        link: "Issue 42",
+      },
+      build: {
+        title: "The agent built it",
+        text: "Claude Code translated the pages and both planning demos. It put each language in its own file, and the build stops when a translation is missing.",
+        link: "Pull request 50",
+      },
+      review: {
+        title: "I found a wrong word",
+        text: "All the checks passed. The agent had asked me to look at its French word for a job, “intervention”. In Optimus that means a helpdesk ticket. I asked for “job” or “action” instead, and for a CV in each language.",
+      },
+      merge: {
+        title: "The agent corrected it",
+        text: "It looked up the term in the real planning tools, changed the word to “job” and added the CVs. The checks passed again. I approved the result, and Claude merged it.",
+        link: "The correction",
+      },
     },
     valuesTitle: "What I care about",
     values: {

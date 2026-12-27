@@ -98,6 +98,7 @@ export const fr: Copy = {
       title: "Je planifie et je relis. Les agents tapent.",
       text: "Chaque modification commence par un plan écrit et des règles claires dans AGENTS.md. Des agents équipés de skills la réalisent, le plus souvent dans Claude Code. Je lis le résultat, je le teste et je le renvoie jusqu’à ce qu’il soit bon.",
       link: "Ce que les agents IA m’ont appris",
+      exampleLink: "Suivre une modification du début à la fin",
     },
   },
 
@@ -207,6 +208,30 @@ export const fr: Copy = {
         "Plus tard, j’avais souvent trois agents ou plus en parallèle, chacun sur sa propre issue GitHub. J’ai alors vu à quel point le résultat dépend du plan, de la relecture et des tests.",
       focus:
         "Aujourd’hui, je travaille le plus souvent sur une seule issue à la fois, ou sur deux ou trois si elles sont petites. Je fais un plan, je laisse un agent le réaliser, puis je relis et je teste le résultat. Le plan et la vérification comptent le plus.",
+    },
+    exampleTitle: "Une modification, du début à la fin",
+    exampleLead:
+      "En décembre 2026, ce site a reçu une version néerlandaise et une version française. L’issue, le code et la correction sont publics sur GitHub.",
+    example: {
+      issue: {
+        title: "J’ai créé une issue",
+        text: "Elle indiquait les pages à traduire et ce qui devait fonctionner. Une des règles\u00a0: une traduction manquante ne pouvait jamais mélanger deux langues sur une page sans que cela se remarque.",
+        link: "Issue 42",
+      },
+      build: {
+        title: "L’agent l’a réalisée",
+        text: "Claude Code a traduit les pages et les deux démos de planning. Chaque langue a son propre fichier, et le build s’arrête s’il manque une traduction.",
+        link: "Pull request 50",
+      },
+      review: {
+        title: "J’ai trouvé un mot incorrect",
+        text: "Tous les contrôles étaient réussis. L’agent m’avait demandé de vérifier le mot français qu’il utilisait pour un job, «\u00a0intervention\u00a0». Dans Optimus, ce mot désigne un ticket de helpdesk. J’ai demandé de le remplacer par «\u00a0job\u00a0» ou «\u00a0action\u00a0», et d’ajouter un CV dans chaque langue.",
+      },
+      merge: {
+        title: "L’agent l’a corrigé",
+        text: "Il a cherché le terme dans les vrais outils de planning, a remplacé le mot par «\u00a0job\u00a0» et a ajouté les CV. Les contrôles ont de nouveau réussi. J’ai approuvé le résultat et Claude a fait le merge.",
+        link: "La correction",
+      },
     },
     valuesTitle: "Ce qui compte pour moi",
     values: {

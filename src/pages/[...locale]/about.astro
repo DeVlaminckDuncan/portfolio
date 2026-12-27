@@ -15,6 +15,20 @@ const { locale, copy, href } = useLocale(Astro.currentLocale);
 const cv = getCv(locale);
 const { about } = copy;
 const { teamSolutions, thatsWhy, howest, school } = about.history;
+const { issue, build, review, merge } = about.example;
+const repository = 'https://github.com/DeVlaminckDuncan/portfolio';
+const example = [
+  { ...issue, link: { label: issue.link, href: `${repository}/issues/42` } },
+  { ...build, link: { label: build.link, href: `${repository}/pull/50` } },
+  review,
+  {
+    ...merge,
+    link: {
+      label: merge.link,
+      href: `${repository}/pull/50/commits/d8cb0757894650d563e6c3ea87f51936d25ee49b`,
+    },
+  },
+];
 const history = [
   { ...teamSolutions, href: href(projectPath(optimus)) },
   { ...about.history.mvEvents, href: href(projectPath(mvEvents)) },
@@ -83,6 +97,14 @@ const history = [
     </div>
   </section>
 
+  <section id="example" data-tone="orange">
+    <div class="wrap section">
+      <h2 class="h2">{about.exampleTitle}</h2>
+      <p class="lead example-lead">{about.exampleLead}</p>
+      <DetailList items={example} ordered />
+    </div>
+  </section>
+
   <section class="wrap section split">
     <h2 class="h2">{about.valuesTitle}</h2>
     <div class="values">
@@ -136,6 +158,10 @@ const history = [
 
   .list-heading {
     margin-bottom: var(--heading-gap);
+  }
+
+  .example-lead {
+    margin-block: 1.5rem var(--heading-gap);
   }
 
   li {

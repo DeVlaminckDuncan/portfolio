@@ -41,6 +41,7 @@ Visitors read the site on a phone or a computer and can download a CV in the lan
 - Project pages for Optimus ERP, the M&V Events app and Codifly, with copy in `src/i18n/`.
 - Screenshots of Optimus, Optimus Go and the M&V Events app.
 - Two planning demos in `src/demos/planning/`.
+- One change to this site on the About page, from issue to merge, with links to the public record on GitHub.
 - CVs in three languages in `public/cv/`.
 - The site has no testimonials. Don't invent any, and don't invent numbers.
 

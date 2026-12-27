@@ -96,6 +96,7 @@ export const nl: Copy = {
       title: "Ik plan en controleer. Agents typen.",
       text: "Elke wijziging begint met een geschreven plan en duidelijke regels in AGENTS.md. Agents met skills voeren ze uit, meestal in Claude Code. Ik lees het resultaat na, test het en stuur het terug tot het goed is.",
       link: "Wat AI-agents me geleerd hebben",
+      exampleLink: "Bekijk één wijziging van begin tot eind",
     },
   },
 
@@ -205,6 +206,30 @@ export const nl: Copy = {
         "Later had ik vaak drie of meer agents tegelijk aan het werk, elk aan een eigen GitHub-issue. Toen zag ik hoe hard het resultaat afhangt van het plan, de review en de tests.",
       focus:
         "Nu werk ik meestal aan één issue tegelijk, of aan twee of drie als ze klein zijn. Ik maak een plan, laat een agent het uitvoeren, en daarna controleer en test ik het resultaat. Het plannen en het controleren zijn het belangrijkst.",
+    },
+    exampleTitle: "Eén wijziging, van begin tot eind",
+    exampleLead:
+      "In december 2026 kreeg deze site een Nederlandse en een Franse versie. De issue, de code en de verbetering staan openbaar op GitHub.",
+    example: {
+      issue: {
+        title: "Ik maakte een issue aan",
+        text: "Daarin stond welke pagina’s vertaald moesten worden en wat er moest werken. Eén regel was dat een ontbrekende vertaling nooit ongemerkt twee talen op één pagina mocht zetten.",
+        link: "Issue 42",
+      },
+      build: {
+        title: "De agent bouwde het",
+        text: "Claude Code vertaalde de pagina’s en de twee planningsdemo’s. Elke taal kreeg een eigen bestand, en de build stopt als er een vertaling ontbreekt.",
+        link: "Pull request 50",
+      },
+      review: {
+        title: "Ik vond een fout woord",
+        text: "Alle controles waren geslaagd. De agent had me gevraagd om het Franse woord voor een job na te kijken, “intervention”. In Optimus is dat een helpdeskticket. Ik vroeg om er “job” of “action” van te maken, en om een cv in elke taal.",
+      },
+      merge: {
+        title: "De agent verbeterde het",
+        text: "Die zocht de term op in de echte planningstools, veranderde het woord in “job” en voegde de cv’s toe. De controles slaagden opnieuw. Ik keurde het resultaat goed en Claude voerde de merge uit.",
+        link: "De verbetering",
+      },
     },
     valuesTitle: "Wat ik belangrijk vind",
     values: {
