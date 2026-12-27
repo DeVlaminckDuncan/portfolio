@@ -298,7 +298,7 @@ export const en = {
     tasks: {
       planning: {
         title: "Planning screens",
-        text: "I designed and built new planning for sites, projects and jobs. They run as web pages inside FileMaker, with drag and drop, filters, load indicators and changes to several jobs at once.",
+        text: "I designed and built new planning for sites, projects and jobs. They run as web pages inside FileMaker.",
       },
       features: {
         title: "Features and fixes",
@@ -311,6 +311,31 @@ export const en = {
       azure: {
         title: "The move to Azure",
         text: "We’re moving customer applications from our own Belgian infrastructure to Azure. I work on data migration, FileMaker Server, API links, monitoring, backups, SSL certificates and upgrades.",
+      },
+    },
+    planningTitle: "Why I rebuilt the planning screens",
+    planningText:
+      "Planners use these screens to decide who does which job, and when. The old ones had reached the limits of the tools they were built with.",
+    planningStory: {
+      before: {
+        title: "The old screens",
+        text: "They were built with only FileMaker and xmCHART, a FileMaker plugin that draws charts. The interface was dated and you couldn’t drag a job to another day.",
+      },
+      choice: {
+        title: "Why a web viewer",
+        text: "A web viewer shows a web page inside a FileMaker window. That let me build the planning with HTML, CSS and JavaScript, without the limits of FileMaker layouts and charts. Planners still open it in Optimus.",
+      },
+      webSide: {
+        title: "Writing the web side",
+        text: "The web side wasn’t too difficult, but it took time. I wrote the code by hand at first. Coding agents were still new, and the AI models were nowhere near as good as today’s. I started using AI a few months later.",
+      },
+      hardPart: {
+        title: "The hard part was FileMaker",
+        text: "Getting data in and out, saving changes and keeping it fast all took work. A change in the web viewer also had to end up in the job record the same way as a change in FileMaker. Auto-enter fields, field triggers and scripts sometimes made the two differ. Even right-clicking was a problem, because the Optimus right-click menu took priority over the one in the web page.",
+      },
+      now: {
+        title: "The new screens",
+        text: "Planners drag a job to another day or technician, and filter what they see. Load indicators show how full a day is. They can also change several jobs at once.",
       },
     },
     tryDemos: "Try the planning demos",

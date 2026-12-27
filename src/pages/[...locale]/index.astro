@@ -84,6 +84,9 @@ const structuredData = createJsonLdGraph([createPersonJsonLd(Astro.site ?? Astro
       <h2 class="h2">{home.planning.title}</h2>
       <p class="lead after-heading">{copy.about.values.people}</p>
       <p class="text">{home.planning.text}</p>
+      <a class="link" href={href(`${projectPath(optimus)}#planning`)} data-astro-prefetch>
+        {copy.optimusPage.planningTitle}
+      </a>
     </div>
     <PlanningDemos />
 

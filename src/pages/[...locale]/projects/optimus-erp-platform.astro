@@ -17,6 +17,11 @@ export const getStaticPaths = getLocalePaths;
 
 const { copy, href } = useLocale(Astro.currentLocale);
 const { optimusPage } = copy;
+const { planning, ...otherTasks } = optimusPage.tasks;
+const tasks = [
+  { ...planning, link: { label: optimusPage.planningTitle, href: '#planning' } },
+  ...Object.values(otherTasks),
+];
 ---
 
 <ProjectLayout project={optimus} tone="black">
@@ -43,8 +48,18 @@ const { optimusPage } = copy;
       <h2 class="h2">{optimusPage.tasksTitle}</h2>
       <p class="text">{optimusPage.tasksText}</p>
     </div>
-    <DetailList items={Object.values(optimusPage.tasks)} />
-    <div class="try"><Button href={href('/#planning')}>{optimusPage.tryDemos}</Button></div>
+    <DetailList items={tasks} />
+  </section>
+
+  <section id="planning" data-tone="orange">
+    <div class="wrap section">
+      <div class="split list-heading">
+        <h2 class="h2">{optimusPage.planningTitle}</h2>
+        <p class="lead">{optimusPage.planningText}</p>
+      </div>
+      <DetailList items={Object.values(optimusPage.planningStory)} />
+      <div class="try"><Button href={href('/#planning')}>{optimusPage.tryDemos}</Button></div>
+    </div>
   </section>
 
   <section class="section" id="email" data-tone="grey">
