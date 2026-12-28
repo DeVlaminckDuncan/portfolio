@@ -21,26 +21,23 @@ const screens = [
 <div class="optimus-home">
   <div class="text">
     <slot />
-    <div class="controls">
-      <fieldset>
-        <legend class="sr-only">{optimusHome.theme}</legend>
-        {
-          screens.map(({ id, label }) => (
-            <label>
-              <input
-                class="sr-only"
-                type="radio"
-                name="optimus-theme"
-                value={id}
-                checked={id === theme}
-              />
-              <span>{label}</span>
-            </label>
-          ))
-        }
-      </fieldset>
-      <button class="link" type="button" data-open-screens>{optimusHome.viewLarger}</button>
-    </div>
+    <fieldset>
+      <legend class="sr-only">{optimusHome.theme}</legend>
+      {
+        screens.map(({ id, label }) => (
+          <label>
+            <input
+              class="sr-only"
+              type="radio"
+              name="optimus-theme"
+              value={id}
+              checked={id === theme}
+            />
+            <span>{label}</span>
+          </label>
+        ))
+      }
+    </fieldset>
   </div>
   <button class="screen" type="button" aria-label={optimusHome.openLabel} data-open-screens>
     {
@@ -54,10 +51,18 @@ const screens = [
         />
       ))
     }
+    <svg class="zoom" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15.5 15.5 21 21M7 10h6M10 7v6"></path>
+      <circle cx="10" cy="10" r="7"></circle>
+    </svg>
   </button>
 
   <dialog aria-label={optimusHome.dialogLabel} data-screens>
-    <form method="dialog"><button type="submit">{optimusHome.close}</button></form>
+    <form method="dialog">
+      <button type="submit" aria-label={optimusHome.close}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"></path></svg>
+      </button>
+    </form>
     {
       screens.map(({ id, label, src }) => (
         <Image class={`screen-${id}`} src={src} alt={`${optimusHome.alt}, ${label.toLowerCase()}`} />
@@ -69,10 +74,9 @@ const screens = [
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('[data-screens]');
 
-  for (const button of document.querySelectorAll('[data-open-screens]')) {
-    button.addEventListener('click', () => dialog?.showModal());
-  }
-
+  document
+    .querySelector('[data-open-screens]')
+    ?.addEventListener('click', () => dialog?.showModal());
   dialog?.addEventListener('click', () => dialog.close());
 </script>
 
@@ -88,17 +92,9 @@ const screens = [
     flex: 1 1 21rem;
   }
 
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    margin-top: 2rem;
-  }
-
   fieldset {
     display: flex;
-    margin: 0;
+    margin: 2rem 0 0;
     padding: 0;
     border: 0;
   }
@@ -144,20 +140,43 @@ const screens = [
     cursor: pointer;
   }
 
-  .link {
-    font-size: var(--text-small);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+  svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2;
   }
 
   .screen {
     min-width: min(100%, 18.75rem);
+    position: relative;
     flex: 2 1 32.5rem;
-    cursor: zoom-in;
   }
 
   .screen img {
     width: 100%;
+  }
+
+  .zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 3rem;
+    padding: 0.75rem;
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+
+  /* Touch screens have no hover, so there the icon always shows. */
+  @media (hover: hover) {
+    .screen:hover {
+      outline: 3px solid var(--color-optimus);
+    }
+
+    .screen:not(:hover, :focus-visible) .zoom {
+      opacity: 0;
+    }
   }
 
   dialog {
@@ -165,14 +184,15 @@ const screens = [
     max-width: none;
     height: 100%;
     max-height: none;
-    padding: 0 0 1.5rem;
+    padding: 4.5rem 0 1.5rem;
     border: 0;
-    background: var(--color-black);
+    background: none;
     cursor: zoom-out;
+    overscroll-behavior: contain;
   }
 
   dialog::backdrop {
-    background: none;
+    background: rgb(13 13 13 / 0.75);
   }
 
   dialog .screen-black,
@@ -184,20 +204,19 @@ const screens = [
   }
 
   dialog button {
-    position: sticky;
-    left: 0.75rem;
-    min-height: 2.875rem;
-    margin: 0.75rem;
-    padding-inline: 1.25rem;
-    background: var(--color-white);
-    color: var(--color-black);
-    font-weight: 600;
+    position: fixed;
+    z-index: 1;
+    top: 0.75rem;
+    right: clamp(0.75rem, 2vw, 1.5rem);
+    width: 3rem;
+    padding: 0.75rem;
+    background: var(--color-black);
+    color: var(--color-white);
   }
 
-  dialog form {
-    position: sticky;
-    z-index: 1;
-    top: 0;
+  dialog button:hover {
+    background: var(--color-white);
+    color: var(--color-black);
   }
 
   .optimus-home:has([value='black']:checked) .screen-blue,

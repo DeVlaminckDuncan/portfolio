@@ -115,7 +115,6 @@ export const nl: Copy = {
     theme: "Thema van Optimus",
     black: "Zwart thema",
     blue: "Blauw thema",
-    viewLarger: "Groter bekijken",
     openLabel: "Het startscherm van Optimus groter bekijken",
     dialogLabel: "Startscherm van Optimus, groter",
     close: "Sluiten",

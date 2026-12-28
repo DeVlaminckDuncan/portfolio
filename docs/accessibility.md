@@ -49,7 +49,7 @@ Automated checks do not replace manual review. For accessibility passes, verify:
 - focus outlines are visible on every background colour;
 - the Optimus theme switch and the extracted fields on the Optimus page work with
   the arrow keys, because both are radio buttons;
-- the larger Optimus screenshot closes with Escape, the Close button and a click,
+- the larger Optimus screenshot closes with Escape, the close button and a click,
   and focus returns to the button that opened it;
 - both planning demos work without dragging: tap a job and then a cell, or focus a
   job and press an arrow key. Enter on a job names the arrow keys, and Enter on a skill
