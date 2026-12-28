@@ -311,12 +311,20 @@ test.describe("Optimus screens", () => {
     await expect(black).toBeHidden();
     await expect(blue).toBeVisible();
 
-    await page.getByRole("button", { name: "View larger" }).click();
+    await page.getByRole("button", { name: "View the Optimus home screen larger" }).click();
     const dialog = page.getByRole("dialog", { name: "Optimus home screen, larger" });
     await expect(dialog.locator(".screen-blue")).toBeVisible();
     await expect(dialog.locator(".screen-black")).toBeHidden();
 
     await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+  });
+
+  test("the close button closes the larger view", async ({ page }) => {
+    await page.goto("/projects/optimus-erp-platform/");
+    await page.getByRole("button", { name: "View the Optimus home screen larger" }).click();
+    const dialog = page.getByRole("dialog", { name: "Optimus home screen, larger" });
+    await dialog.getByRole("button", { name: "Close" }).click();
     await expect(dialog).toBeHidden();
   });
 
@@ -328,6 +336,24 @@ test.describe("Optimus screens", () => {
     await page.getByText("deliveryDate").click();
     await expect(page.getByRole("radio", { name: /deliveryDate/ })).toBeChecked();
     await expect(date).not.toHaveCSS("background-color", before);
+  });
+
+  test("choosing words in the email selects their field", async ({ page }) => {
+    await page.goto("/projects/optimus-erp-platform/");
+    for (const [words, field] of [
+      ["Mertens Pumps", "supplier"],
+      ["4 x Circulation pump CP-32", "lines[0]"],
+      ["10 x Gasket set 32 mm", "lines[1]"],
+      ["Thursday 1 April 2027", "deliveryDate"],
+      ["€ 918.00", "totalExclVat"],
+      ["OC-20418", "reference"],
+    ] as const) {
+      const mark = page.locator("mark", { hasText: words });
+      await mark.click();
+      await expect(page.getByRole("radio", { name: field })).toBeChecked();
+      await page.mouse.move(0, 0);
+      await expect(mark).toHaveCSS("background-color", "rgb(123, 181, 213)");
+    }
   });
 });
 

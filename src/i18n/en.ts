@@ -112,7 +112,6 @@ export const en = {
     theme: "Optimus theme",
     black: "Black theme",
     blue: "Blue theme",
-    viewLarger: "View larger",
     openLabel: "View the Optimus home screen larger",
     dialogLabel: "Optimus home screen, larger",
     close: "Close",

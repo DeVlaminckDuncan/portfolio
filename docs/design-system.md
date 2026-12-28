@@ -58,8 +58,8 @@ and `DetailList` use the same two equal columns, so the text starts at one line 
 ## Logos
 
 Use the Optimus ring where space is tight, such as the timeline, and the full
-"Optimus business automation software" logo where it is readable. The full logo needs
-a white background.
+"Optimus business automation software" logo where it is readable. The full logo has
+no drop shadow, so it works on black and on white without a box behind it.
 
 ## Planning demos
 

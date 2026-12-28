@@ -117,7 +117,6 @@ export const fr: Copy = {
     theme: "Thème d’Optimus",
     black: "Thème noir",
     blue: "Thème bleu",
-    viewLarger: "Agrandir",
     openLabel: "Agrandir l’écran d’accueil d’Optimus",
     dialogLabel: "Écran d’accueil d’Optimus, agrandi",
     close: "Fermer",
